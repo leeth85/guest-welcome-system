@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm New | Christ United Methodist Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,500,100&display=swap">
+<style>
+/* Same fonts and colors as christumc.cc */
+/* Headings: Loubag (the church's own font file on its Wix site). Where it can't load, Fraunces stands in. Labels: Montserrat Medium, as on the site. */
+@font-face{font-family:'Loubag';src:local('Loubag'),url('https://static.wixstatic.com/ufonts/304f46_d5620314b39e4f8d99120af963c97a77/woff2/file.woff2') format('woff2');font-display:swap}
+:root{--ink:#141414;--red:#A20000;--red-dark:#7A0000;--cream:#FFFAFA;--line:#ECE3E1;--muted:#3D3A36;--soft:#5C5853;--display:'Loubag',Fraunces,Georgia,serif;--label:Montserrat,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:var(--red)}a:hover{color:var(--red-dark)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{margin:0;font-family:var(--label);font-size:17px;font-weight:500;color:var(--red)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,6vw,66px)}
+h2{font-size:clamp(34px,4.5vw,48px)}
+h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.2}
+.lead{font-size:19px;color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:3px;font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:Montserrat,sans-serif}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark);color:#fff}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink);background:transparent}.btn-line:hover{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);background:var(--cream)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+header img{height:54px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-family:var(--label);font-size:17px;font-weight:500}
+nav a{color:var(--ink);text-decoration:none}
+section{padding:88px 0}
+.hero{background:#FFFFFF}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero .text{flex:1 1 440px;display:flex;flex-direction:column;gap:20px}
+.hero .video{flex:1 1 440px}
+.vid{aspect-ratio:16/9;background:#3A3633;border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none}
+.vid span{color:#D6D2CC;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* connect card */
+.connect .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.connect .intro{flex:1 1 340px;display:flex;flex-direction:column;gap:16px}
+@media (min-width:1100px){.connect .wrap{flex-wrap:nowrap}.connect .intro{position:sticky;top:24px;flex:0 0 360px}}
+.card{flex:1 1 520px;border:1px solid var(--line);border-radius:8px;padding:32px;background:#fff}
+form{display:flex;flex-direction:column;gap:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+label,.legend{font-size:15px;font-weight:600}
+.req{color:var(--red)}
+.hint{font-size:13px;color:var(--soft);font-weight:400}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #A8A29A;border-radius:4px;min-height:48px;width:100%;background:#fff}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #F0B3B3;border-color:var(--red)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;font-weight:500;cursor:pointer}
+.choice input{width:18px;height:18px;accent-color:var(--red)}
+.hidden{display:none}
+.error{color:var(--red);font-size:14px;font-weight:600}
+.thanks{display:none;text-align:center;padding:32px 8px}
+.thanks h3{font-size:28px;margin-bottom:8px}
+.hp{position:absolute;left:-9999px}
+/* journey */
+.journey{background:#FDF3F3;color:var(--ink);border-top:1px solid #F4DADC;border-bottom:1px solid #F4DADC}
+.journey .lead{color:var(--muted)}
+.steps{list-style:none;margin:44px 0 0;padding:0;max-width:780px;counter-reset:st;position:relative}
+.steps li{counter-increment:st;position:relative;padding:0 0 30px 76px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-size:22px;display:flex;align-items:center;justify-content:center;z-index:1}
+.steps li::after{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:#EBC4C4}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::after{display:none}
+.steps .card{background:#fff;border:1px solid #F0D9DB;border-radius:8px;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+.day{font-family:var(--label);font-size:14px;font-weight:600;color:var(--red)}
+.steps h3{font-size:24px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.from{font-size:13px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.from::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.steps li.jane::before{background:#24597A}
+.steps li.jane .day{color:#24597A}
+@media (max-width:640px){.steps li{padding-left:60px}.steps li::before{width:40px;height:40px;font-size:18px}.steps li::after{left:19px;top:40px}}
+/* ggg */
+.ggg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.ggg article{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.num{font-family:var(--display);font-size:40px;color:var(--red);line-height:1}
+.ggg .gather{--c:#A20000;--tint:#FFF4F3}
+.ggg .grow{--c:#9A5B00;--tint:#FFF7EA}
+.ggg .go{--c:#24597A;--tint:#F1F6FA}
+.ggg article{border-top-color:var(--c);background:var(--tint)}
+.ggg article .num,.ggg article a{color:var(--c)}
+.ggg p{margin:0;color:var(--muted)}
+/* videos */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px}
+.videos a{position:relative;display:flex;flex-direction:column;gap:10px;border-radius:10px;padding:24px 24px 22px;text-decoration:none;color:#FFF7F2;min-height:170px;background:#2B1D1D;transition:transform .15s ease,background .15s ease}
+.videos a:hover{background:#3A2525;transform:translateY(-2px)}
+.videos a::after{content:"";position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;background:#A20000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat}
+.tag{font-family:var(--label);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#F2A3A3}
+.vt{font-family:var(--display);font-size:26px;line-height:1.15;flex-grow:1;padding-right:52px}
+.watch{font-size:14px;font-weight:600;color:#E3CFC9}
+/* membership */
+.member{background:#FFFFFF}
+.mgrid{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;margin-top:8px}
+.mgrid .text{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
+.mgrid ol{flex:1 1 420px;margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.mgrid ol li{counter-increment:s;background:#fff;border:2px solid #24597A;border-radius:10px;padding:18px 20px 18px 64px;position:relative}
+.mgrid ol li::before{content:counter(s);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:#24597A;color:#fff;font-family:var(--display);font-size:20px;display:flex;align-items:center;justify-content:center}
+.mgrid ol li strong{display:block}
+.jvid{display:flex;align-items:center;gap:16px;background:#24597A;color:#fff;border-radius:8px;padding:18px 20px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.35}
+.jvid:hover{background:#1C4761}
+.vid-player-box{border-radius:8px;overflow:hidden;background:#141414;box-shadow:0 10px 28px rgba(20,20,20,.12);border:1px solid var(--line)}
+.vid-player-box video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#000}
+.vid-caption{padding:10px 14px;background:#fff;font-family:var(--label);font-size:13.5px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.jvid-box{border:2px solid #24597A;border-radius:10px;overflow:hidden;background:#141414}
+.jvid-box video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#000}
+.jvid-caption{padding:11px 16px;background:#24597A;color:#fff;font-family:var(--label);font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.mgrid ol li{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px;line-height:1.55}
+.mgrid ol li strong{color:var(--ink);font-size:18px}
+.mform{max-width:760px;margin:40px 0 0;background:#fff;border:1px solid var(--line);border-top:4px solid #24597A;border-radius:8px;padding:28px}
+.mform[hidden]{display:none}
+.faq{display:flex;flex-wrap:wrap;gap:32px;margin-top:64px}
+.faqcol{flex:1 1 400px;display:flex;flex-direction:column;gap:12px;border-radius:12px;padding:32px}
+.faqcol.mem{background:#FFF1F0;border-top:5px solid #A20000}
+.faqh{font-family:var(--display);font-size:36px;line-height:1.15;margin:0 0 8px}
+.faqcol.mem .faqh{color:#A20000}
+.faqcol.bap .faqh{color:#24597A}
+.faqlead{margin:0 0 8px;font-size:16px;line-height:1.6;color:var(--ink)}
+.faqcol.bap{background:#EEF5FA;border-top:5px solid #24597A}
+.faqcol.bap .eyebrow{color:#24597A}
+details{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+details summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
+details[open] summary{margin-bottom:8px}
+details p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+footer{background:#F4F1EC;color:var(--muted);padding:56px 0;font-size:15px;border-top:3px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+footer h3{color:var(--ink);font-size:17px;margin-bottom:6px}
+footer a{color:var(--red)}
+footer div{display:flex;flex-direction:column;gap:2px}
+@media (max-width:640px){section{padding:64px 0}.card{padding:22px}.connect .intro{position:static}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="text">
+<p class="eyebrow">Welcome</p>
+<h1>We're so glad you're here.</h1>
+<p class="lead">Whether it's your first Sunday or you've been coming for a while, we'd love to get to know you. Fill out our connect card and Pastor Caleb will send you a short hello.</p>
+<div class="row">
+<a class="btn btn-red" href="#connect">Fill out the connect card</a>
+<a class="btn btn-line" href="#next">What happens next?</a>
+</div>
+</div>
+<div class="video">
+<div class="vid-player-box">
+<video id="calebVid" controls playsinline preload="metadata" poster="https://leeth85.github.io/guest-welcome-system/assets/videos/caleb-poster.jpg">
+  <source src="https://leeth85.github.io/guest-welcome-system/assets/videos/caleb-welcome.mp4" type="video/mp4">
+</video>
+<div class="vid-caption">
+  <span>A welcome from Pastor Caleb Hong</span>
+  <span style="color:var(--red)">1:02</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="connect" id="connect">
+<div class="wrap">
+<div class="intro">
+<p class="eyebrow">Connect card</p>
+<h2>Let us know you came</h2>
+<p class="lead">It takes about a minute. We'll never share your information, and you can stop our emails any time.</p>
+<p class="hint" style="font-size:15px">Already filled one out? Fill it out again when you come back. We'd love to know you returned.</p>
+</div>
+<div class="card">
+<form id="cc" novalidate>
+<div class="two">
+<div class="field"><label for="first">First name <span class="req">*</span></label><input id="first" name="first" type="text" autocomplete="given-name" required></div>
+<div class="field"><label for="last">Last name <span class="req">*</span></label><input id="last" name="last" type="text" autocomplete="family-name" required></div>
+</div>
+<div class="two">
+<div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="address">Mailing address <span class="hint">(optional, so we can send you a note)</span></label><input id="address" name="address" type="text" autocomplete="street-address"></div>
+
+<fieldset>
+<legend class="legend">How should we stay in touch? <span class="req">*</span> <span class="hint">(choose one or both)</span></legend>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="contact" value="Email" checked> Email</label>
+<label class="choice"><input type="checkbox" name="contact" value="Text messages"> Text messages</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend class="legend">Is this your first time with us? <span class="req">*</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="visit" value="First time" required> First time</label>
+<label class="choice"><input type="radio" name="visit" value="I've been a few times"> I've been a few times</label>
+<label class="choice"><input type="radio" name="visit" value="I'm a regular, just updating my info"> I'm a regular, just updating my info</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend class="legend">I'd love to learn more about... <span class="hint">(check any)</span></legend>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="interest" value="Kids (birth to 5th grade)"> Kids (birth to 5th grade)</label>
+<label class="choice"><input type="checkbox" name="interest" value="Youth (6th to 12th grade)"> Youth (6th to 12th grade)</label>
+<label class="choice"><input type="checkbox" name="interest" value="Young adults"> Young adults</label>
+<label class="choice"><input type="checkbox" name="interest" value="Adult groups and classes"> Adult groups and classes</label>
+<label class="choice"><input type="checkbox" name="interest" value="Outreach programs"> Outreach programs</label>
+<label class="choice"><input type="checkbox" name="interest" value="Worship and music"> Worship and music</label>
+<label class="choice"><input type="checkbox" name="interest" value="Just looking for now"> Just looking for now</label>
+</div>
+</fieldset>
+
+<div class="field hidden" id="kidsfield"><label for="kids">Kids' names and ages <span class="hint">(so our children's leaders can greet them by name)</span></label><input id="kids" name="kids" type="text"></div>
+<div class="field"><label for="heard">How did you hear about us?</label><input id="heard" name="heard" type="text"></div>
+<div class="field"><label for="prayer">How can we pray for you? <span class="hint">(only our pastors see this)</span></label><textarea id="prayer" name="prayer"></textarea></div>
+<label class="choice" style="align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5"><input type="checkbox" id="consent" style="margin-top:3px;flex:0 0 auto"> <span><b>Permission <span class="req">*</span></b><br>Yes, Christ UMC may contact me the way I chose above. I can reply STOP at any time. Message and data rates may apply to texts.</span></label>
+<input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="error" id="err" role="alert"></p>
+<button class="btn btn-red" type="submit" id="send">Send my connect card</button>
+</form>
+<div class="thanks" id="thanks" role="status">
+<h3>Thank you, <span id="tname"></span>!</h3>
+<p class="lead">Watch for a hello from Pastor Caleb in the next few minutes. If you chose email and don't see it, peek in your Promotions folder.</p>
+<p><a href="#next">See what happens next</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="journey" id="next">
+<div class="wrap">
+<p class="eyebrow">What happens next</p>
+<h2>A few short notes over your first couple of weeks</h2>
+<p class="lead" style="margin-top:14px;max-width:760px">About one note every other day, by email, text, or both. Every note comes from a real person, so you can just reply. And you can reply STOP any time.</p>
+<ol class="steps">
+<li><div class="card"><span class="day">Right away</span><h3>A welcome from Pastor Caleb</h3><p>A thank-you note and a one-minute video from our senior pastor.</p></div></li>
+<li><div class="card"><span class="day">Next</span><h3>What to expect on Sunday</h3><p>Service times, which door to use, what to wear, and what happens for kids.</p></div></li>
+<li><div class="card"><span class="day">Then</span><h3>The ministries you checked</h3><p>One note for each ministry you checked, with a short video. Tap "I'm interested" and the leader will reach out to you personally.</p></div></li>
+<li><div class="card"><span class="day">Then</span><h3>How we make a difference</h3><p>Short stories of our outreach programs in Rockford and around the world, and how to try one once.</p></div></li>
+<li class="jane"><div class="card"><span class="day">Then</span><h3>Making Christ UMC your home</h3><p>Clear, simple steps to membership, if and when you're ready.</p></div></li>
+<li><div class="card"><span class="day">Last</span><h3>Two quick questions</h3><p>One minute of honest feedback helps us welcome the next person better.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="eyebrow">Our way of life</p>
+<h2 style="margin-top:12px">Gather. Grow. Go.</h2>
+<div class="ggg">
+<article class="gather"><span class="num">01</span><h3 style="font-size:28px">Gather</h3><p>Worship with us on Sunday. The 8:00 service is casual and smaller, with Communion every week. The 10:00 service is traditional, with Kid's Worship and nursery care.</p><a href="https://www.christumc.cc/worship" style="font-weight:600">See Sunday worship</a></article>
+<article class="grow"><span class="num">02</span><h3 style="font-size:28px">Grow</h3><p>Find a smaller circle: kids, youth, young adults, Sunday school classes, and groups that meet through the week.</p><a href="https://www.christumc.cc/connect" style="font-weight:600">Find a group</a></article>
+<article class="go"><span class="num">03</span><h3 style="font-size:28px">Go</h3><p>Make a Gospel impact through your words and actions, here in Rockford and around the world.</p><a href="#videos" style="font-weight:600">Watch the stories</a></article>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0" id="videos">
+<div class="wrap">
+<p class="eyebrow">Making a Difference</p>
+<h2 style="margin-top:12px">See what God is doing here</h2>
+<div class="videos">
+<a href="https://youtu.be/HwoVWqIneOk"><span class="tag">Kids</span><span class="vt">Vacation Bible School</span><span class="watch">Watch (3:36)</span></a>
+<a href="https://youtu.be/3hG6WCW9Sg0"><span class="tag">Youth</span><span class="vt">Workcamp</span><span class="watch">Watch (4:56)</span></a>
+<a href="https://youtu.be/BA4Xw2MuoMY"><span class="tag">Serving Rockford</span><span class="vt">Thanksgiving Baskets</span><span class="watch">Watch (4:24)</span></a>
+<a href="https://youtu.be/nbbeJJYt7RA"><span class="tag">Serving Rockford</span><span class="vt">Christmas Angel Gifts</span><span class="watch">Watch (3:31)</span></a>
+<a href="https://youtu.be/AfR3BrWDt6U"><span class="tag">United Women in Faith</span><span class="vt">G4G Ghana</span><span class="watch">Watch (3:46)</span></a>
+<a href="https://youtu.be/ewvCy4xYI78"><span class="tag">Missions</span><span class="vt">Win-Win Ministry, Tanzania</span><span class="watch">Watch (3:26)</span></a>
+</div>
+</div>
+</section>
+
+<section class="member" id="membership">
+<div class="wrap">
+<div class="mgrid">
+<div class="text">
+<p class="eyebrow">When you're ready</p>
+<h2>Making Christ UMC your home</h2>
+<p class="lead">Membership is how you say, "This is my church family." Members promise to support the church with their prayers, presence, gifts, service, and witness. Our New Member Class meets every two to three months.</p>
+<div class="jvid-box">
+<video id="janeVid" controls playsinline preload="metadata" poster="https://leeth85.github.io/guest-welcome-system/assets/videos/jane-poster.jpg">
+  <source src="https://leeth85.github.io/guest-welcome-system/assets/videos/jane-bradford-welcome.mp4" type="video/mp4">
+</video>
+<div class="jvid-caption">
+  <span>Why membership matters: Pastor Jane Bradford</span>
+  <span style="opacity:.88;font-size:13px">1:02</span>
+</div>
+</div>
+<div class="row"><button class="btn btn-red" type="button" id="mopen">I'm interested in membership</button></div>
+<p class="hint" style="font-size:15px">A short form opens right here and goes straight to Pastor Jane. She'll reach out personally within a few days. No commitment yet. Prefer email? Write to Pastor Jane at <a href="mailto:jbradford@christumc.cc">jbradford@christumc.cc</a>.</p>
+</div>
+<ol>
+<li><strong>Have coffee with Pastor Jane</strong>A friendly, no-pressure conversation about your faith journey, your questions, and which way of joining fits you best. Nothing to prepare.</li>
+<li><strong>Come to the New Member Class</strong>One two-hour class, offered every two to three months. Meet our pastors and other new members, hear Christ UMC's story, and learn what United Methodists believe about God's grace, baptism, and the life of a disciple.</li>
+<li><strong>Choose your path</strong>Join by profession of faith, with baptism if you haven't been baptized, or by transfer from another church. See the questions below.</li>
+<li><strong>Join on Membership Sunday</strong>During worship you'll profess your faith in Jesus Christ and take the membership vows, and the whole congregation will promise to support you.</li>
+</ol>
+</div>
+
+<div class="mform card" id="mform" hidden>
+<form id="mf" novalidate>
+<h3 style="font-size:26px;margin-bottom:6px">I'm interested in membership</h3>
+<p class="hint" style="font-size:15px;margin:0 0 16px">Pastor Jane will get this right away and reach out within a few days.</p>
+<div class="two">
+<div class="field"><label for="mname">Your name <span class="req">*</span></label><input id="mname" type="text" autocomplete="name"></div>
+<div class="field"><label for="memail">Email <span class="req">*</span></label><input id="memail" type="email" autocomplete="email"></div>
+</div>
+<div class="field"><label for="mphone">Phone <span class="hint">(optional)</span></label><input id="mphone" type="tel" autocomplete="tel"></div>
+<fieldset>
+<legend class="legend">What would you like to do? <span class="hint">(check any)</span></legend>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="mpath" value="Join by profession of faith"> Join by profession of faith</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Transfer my membership from another church"> Transfer from another church</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Be baptized"> Be baptized</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Have my child baptized"> Have my child baptized</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Reaffirm my baptism"> Reaffirm my baptism</label>
+<label class="choice"><input type="checkbox" name="mpath" value="I just have questions"> I just have questions</label>
+</div>
+</fieldset>
+<div class="field"><label for="mchurch">Your previous church, if transferring <span class="hint">(name and city)</span></label><input id="mchurch" type="text"></div>
+<div class="field"><label for="mnote">Anything you'd like Pastor Jane to know?</label><textarea id="mnote"></textarea></div>
+<p class="error" id="merr" role="alert"></p>
+<button class="btn btn-red" type="submit" id="msend">Send to Pastor Jane</button>
+</form>
+<div class="thanks" id="mthanks" role="status"><h3>Thank you!</h3><p class="lead">Pastor Jane will reach out to you in the next few days.</p></div>
+</div>
+
+<div class="faq">
+<div class="faqcol mem">
+<h2 class="faqh">Questions about membership</h2>
+<details open><summary>What do United Methodists believe?</summary><p>We believe God's grace is at work in every part of our lives. God's love reaches us before we even know it (prevenient grace), forgives us and makes us new when we trust Jesus Christ (justifying grace), and keeps shaping us to love God and neighbor more each day (sanctifying grace). Our faith rests on Scripture, read with the help of the church's tradition, our reason, and our experience. Membership is how we say yes to growing in that grace together.</p></details>
+<details><summary>What does "profession of faith" mean?</summary><p>It means you publicly make the promises of baptism your own: you turn away from sin and evil, you accept the freedom and power God gives to resist evil and injustice, and you confess Jesus Christ as your Savior, trust in his grace, and promise to serve him as Lord. Then you promise to be part of Christ's church here. It's how you join if you've never been a church member, or if it has been a long time.</p></details>
+<details><summary>What is a transfer?</summary><p>If you're already a member of another church, United Methodist or another denomination, you can bring your membership with you. Tell us the church's name and city, and we'll ask them for a certificate of membership. Then you'll take our membership vows here. If your old church can't be reached, you can simply reaffirm your faith when you join.</p></details>
+<details><summary>What's the difference between the two?</summary><p>A transfer moves a membership you already have. A profession of faith begins one. Both rest on the same foundation: the promises of baptism and your trust in Jesus Christ. Either way, you're fully part of the family.</p></details>
+<details><summary>What do members promise?</summary><p>To be loyal to Christ through The United Methodist Church, and to support Christ UMC with their prayers, presence, gifts, service, and witness. In everyday words: pray for the church, show up, give generously, help out, and let your life point to Jesus.</p></details>
+<details><summary>Do I have to be a member to get involved?</summary><p>Not at all. Everyone is welcome to worship, join a group, serve, and receive Communion. United Methodists practice an open table: all who love Christ and seek to follow him are invited. Membership is for when you're ready to call Christ UMC home.</p></details>
+<details><summary>How long does it take?</summary><p>The New Member Class is one two-hour session, offered every two to three months. You can join on the Membership Sunday that follows. Pastor Jane will help you find the next dates.</p></details>
+</div>
+<div class="faqcol bap">
+<h2 class="faqh">Interested in baptism?</h2>
+<p class="faqlead">In baptism, God claims us as his own and welcomes us into Christ's church. It's a sacrament, a means of grace: God acts first, and we respond in faith. We baptize people of every age, from babies to adults. Check "Be baptized" or "Have my child baptized" in the form, and Pastor Jane will walk with you.</p>
+<details open><summary>I was baptized in another church. Do I need to be baptized again?</summary><p>No. United Methodists recognize any Christian baptism with water in the name of the Father, the Son, and the Holy Spirit. Because baptism is God's work and God's promises don't fail, it is given once. When you join, you can reaffirm your baptism and remember that you belong to God.</p></details>
+<details><summary>How is baptism connected to joining the church?</summary><p>Baptism is the doorway into Christ's church. If you haven't been baptized, you'll be baptized and profess your faith on the same day. If you were baptized as a child, professing your faith is your own "yes" to the promises made for you.</p></details>
+<details><summary>I'm not sure if I was baptized.</summary><p>That's common. Talk with Pastor Jane (<a href="mailto:jbradford@christumc.cc">jbradford@christumc.cc</a>). She'll help you find out and choose the right next step.</p></details>
+<details><summary>Can my children be baptized?</summary><p>Yes. We baptize infants and children because grace is God's gift before we can earn or understand it. Parents promise to raise them in the faith, and the congregation promises to help. As teens, they make these promises their own in confirmation.</p></details>
+<details><summary>What happens at a baptism?</summary><p>It happens during Sunday worship. You (or you as parents) answer the baptismal promises, the pastor baptizes with water in the name of the Father, the Son, and the Holy Spirit, and the whole congregation promises to surround you with love and support. Family and friends are welcome.</p></details>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSdY-0lpGgcEoe4F5Dz2yXp7mBLsZwED8UEiS2lmRQoriozSlg/formResponse';
+var E={first:'entry.563815682',last:'entry.1725727239',email:'entry.1154807075',phone:'entry.1854774922',contact:'entry.2030979660',address:'entry.1687137866',visit:'entry.1817723369',interest:'entry.961047980',kids:'entry.1435875209',heard:'entry.1349968761',prayer:'entry.304219223',consent:'entry.1856895984'};
+var CONSENT='Yes, Christ UMC may contact me the way I chose above. I can reply STOP at any time. Message and data rates may apply to texts.';
+var f=document.getElementById('cc'),err=document.getElementById('err'),send=document.getElementById('send');
+var kidsBox=f.querySelector('input[value^="Kids"]');
+kidsBox.addEventListener('change',function(){document.getElementById('kidsfield').classList.toggle('hidden',!kidsBox.checked);});
+function v(id){return document.getElementById(id).value.trim();}
+f.addEventListener('submit',function(ev){
+ev.preventDefault();err.textContent='';
+if(v('website'))return;
+var visit=f.querySelector('input[name=visit]:checked');
+if(!v('first')||!v('last')){err.textContent='Please add your first and last name.';return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){err.textContent='Please check your email address.';document.getElementById('email').focus();return;}
+var contacts=[].slice.call(f.querySelectorAll('input[name=contact]:checked')).map(function(c){return c.value;});
+if(!contacts.length){err.textContent='Please choose email, text, or both.';return;}
+if(contacts.indexOf('Text messages')!==-1&&!v('phone')){err.textContent='Please add your mobile number so we can text you.';document.getElementById('phone').focus();return;}
+if(!visit){err.textContent='Please tell us if this is your first time.';return;}
+if(!document.getElementById('consent').checked){err.textContent='Please check the permission box so we can stay in touch.';return;}
+var p=new URLSearchParams();
+['first','last','email','phone','address','kids','heard','prayer'].forEach(function(k){if(v(k))p.append(E[k],v(k));});
+contacts.forEach(function(c){p.append(E.contact,c);});
+p.append(E.visit,visit.value);
+p.append(E.consent,CONSENT);
+f.querySelectorAll('input[name=interest]:checked').forEach(function(c){p.append(E.interest,c.value);});
+send.disabled=true;send.textContent='Sending...';
+fetch(FORM,{method:'POST',mode:'no-cors',body:p}).then(function(){
+document.getElementById('tname').textContent=v('first');
+f.style.display='none';document.getElementById('thanks').style.display='block';
+}).catch(function(){
+send.disabled=false;send.textContent='Send my connect card';
+err.textContent='Something went wrong. Please try again, or email info@christumc.cc.';
+});
+});
+})();
+
+(function(){
+var IFORM='https://docs.google.com/forms/d/e/1FAIpQLSdn4tkv5zb3tUXaytS-bT5OXhMXlcQINakgPjulTtT3_-PW7g';
+var IE={name:'entry.1718425723',email:'entry.169601162',ministry:'entry.1447549043',phone:'entry.1951493870',note:'entry.1769171738'};
+var ready=Object.keys(IE).every(function(k){return /^entry\.\d+$/.test(IE[k]);});
+var box=document.getElementById('mform'),mf=document.getElementById('mf'),me=document.getElementById('merr'),ms=document.getElementById('msend');
+document.getElementById('mopen').addEventListener('click',function(){
+if(!ready){window.open(IFORM+'/viewform','_blank');return;}
+box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('mname').focus();});
+function v(id){return document.getElementById(id).value.trim();}
+mf.addEventListener('submit',function(ev){
+ev.preventDefault();me.textContent='';
+if(!v('mname')){me.textContent='Please add your name.';return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('memail'))){me.textContent='Please check your email address.';return;}
+var paths=[].slice.call(mf.querySelectorAll('input[name=mpath]:checked')).map(function(c){return c.value;});
+var note=[paths.length?'Wants to: '+paths.join(', '):'',v('mchurch')?'Previous church: '+v('mchurch'):'',v('mnote')].filter(Boolean).join(' | ');
+var p=new URLSearchParams();
+p.append(IE.name,v('mname'));p.append(IE.email,v('memail'));p.append(IE.ministry,'Membership');
+if(v('mphone'))p.append(IE.phone,v('mphone'));if(note)p.append(IE.note,note);
+ms.disabled=true;ms.textContent='Sending...';
+fetch(IFORM+'/formResponse',{method:'POST',mode:'no-cors',body:p}).then(function(){mf.style.display='none';document.getElementById('mthanks').style.display='block';})
+.catch(function(){ms.disabled=false;ms.textContent='Send to Pastor Jane';me.textContent='Something went wrong. Please try again, or email info@christumc.cc.';});
+});
+})();
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));e.preventDefault();if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});</script>
+<script>
+(function(){
+  var c=document.getElementById('calebVid'),j=document.getElementById('janeVid');
+  if(c&&j){
+    c.addEventListener('play',function(){if(!j.paused)j.pause();});
+    j.addEventListener('play',function(){if(!c.paused)c.pause();});
+  }
+})();
+</script>
+</body>
+</html>
