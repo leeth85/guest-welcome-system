@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm New | Christ United Methodist Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,500,100&display=swap">
+<style>
+/* Same fonts and colors as christumc.cc */
+/* Headings: Loubag (the church's own font file on its Wix site). Where it can't load, Fraunces stands in. Labels: Montserrat Medium, as on the site. */
+@font-face{font-family:'Loubag';src:local('Loubag'),url('https://static.wixstatic.com/ufonts/304f46_d5620314b39e4f8d99120af963c97a77/woff2/file.woff2') format('woff2');font-display:swap}
+:root{--ink:#141414;--red:#A20000;--red-dark:#7A0000;--cream:#FFFAFA;--line:#ECE3E1;--muted:#3D3A36;--soft:#5C5853;--display:'Loubag',Fraunces,Georgia,serif;--label:Montserrat,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:var(--red)}a:hover{color:var(--red-dark)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{margin:0;font-family:var(--label);font-size:17px;font-weight:500;color:var(--red)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,6vw,66px)}
+h2{font-size:clamp(34px,4.5vw,48px)}
+h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.2}
+.lead{font-size:19px;color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:3px;font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:Montserrat,sans-serif}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark);color:#fff}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink);background:transparent}.btn-line:hover{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);background:var(--cream)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+header img{height:54px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-family:var(--label);font-size:17px;font-weight:500}
+nav a{color:var(--ink);text-decoration:none}
+section{padding:88px 0}
+.hero{background:#FFFFFF}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero .text{flex:1 1 440px;display:flex;flex-direction:column;gap:20px}
+.hero .video{flex:1 1 440px}
+.vid{aspect-ratio:16/9;background:#3A3633;border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none}
+.vid span{color:#D6D2CC;font-size:14px}
+.vfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.vplayer{display:block;width:100%;aspect-ratio:16/9;background:#2B1D1D;border-radius:10px;object-fit:cover}
+.vfig figcaption{font-size:14px;color:var(--muted);font-weight:600}
+.vwrap{position:relative}
+.unmute{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#A20000;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:600 15px Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.unmute:hover{background:#7f0000}
+.unmute.jane{background:#24597A}
+.unmute.jane:hover{background:#1C4761}
+.jfig .vplayer{border:3px solid #24597A}
+.jfig figcaption{color:#24597A}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* connect card */
+.connect .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.connect .intro{flex:1 1 340px;display:flex;flex-direction:column;gap:16px}
+@media (min-width:1100px){.connect .wrap{flex-wrap:nowrap}.connect .intro{position:sticky;top:24px;flex:0 0 360px}}
+.card{flex:1 1 520px;border:1px solid var(--line);border-radius:8px;padding:32px;background:#fff}
+form{display:flex;flex-direction:column;gap:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+label,.legend{font-size:15px;font-weight:600}
+.req{color:var(--red)}
+.hint{font-size:13px;color:var(--soft);font-weight:400}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #A8A29A;border-radius:4px;min-height:48px;width:100%;background:#fff}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #F0B3B3;border-color:var(--red)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;font-weight:500;cursor:pointer}
+.choice input{width:18px;height:18px;accent-color:var(--red)}
+.hidden{display:none}
+.error{color:var(--red);font-size:14px;font-weight:600}
+.thanks{display:none;text-align:center;padding:32px 8px}
+.thanks h3{font-size:28px;margin-bottom:8px}
+.hp{position:absolute;left:-9999px}
+/* journey */
+.journey{background:#FDF3F3;color:var(--ink);border-top:1px solid #F4DADC;border-bottom:1px solid #F4DADC}
+.journey .lead{color:var(--muted)}
+.steps{list-style:none;margin:44px 0 0;padding:0;max-width:780px;counter-reset:st;position:relative}
+.steps li{counter-increment:st;position:relative;padding:0 0 30px 76px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-size:22px;display:flex;align-items:center;justify-content:center;z-index:1}
+.steps li::after{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:#EBC4C4}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::after{display:none}
+.steps .card{background:#fff;border:1px solid #F0D9DB;border-radius:8px;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+.day{font-family:var(--label);font-size:14px;font-weight:600;color:var(--red)}
+.steps h3{font-size:24px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.from{font-size:13px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.from::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.steps li.jane::before{background:#24597A}
+.steps li.jane .day{color:#24597A}
+@media (max-width:640px){.steps li{padding-left:60px}.steps li::before{width:40px;height:40px;font-size:18px}.steps li::after{left:19px;top:40px}}
+/* ggg */
+.ggg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.ggg article{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.num{font-family:var(--display);font-size:40px;color:var(--red);line-height:1}
+.ggg .gather{--c:#A20000;--tint:#FFF4F3}
+.ggg .grow{--c:#9A5B00;--tint:#FFF7EA}
+.ggg .go{--c:#24597A;--tint:#F1F6FA}
+.ggg article{border-top-color:var(--c);background:var(--tint)}
+.ggg article .num,.ggg article a{color:var(--c)}
+.ggg p{margin:0;color:var(--muted)}
+/* videos */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px}
+.videos a{position:relative;display:flex;flex-direction:column;gap:10px;border-radius:10px;padding:24px 24px 22px;text-decoration:none;color:#FFF7F2;min-height:170px;background:#2B1D1D;transition:transform .15s ease,background .15s ease}
+.videos a:hover{background:#3A2525;transform:translateY(-2px)}
+.videos a::after{content:"";position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;background:#A20000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat}
+.tag{font-family:var(--label);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#F2A3A3}
+.vt{font-family:var(--display);font-size:26px;line-height:1.15;flex-grow:1;padding-right:52px}
+.watch{font-size:14px;font-weight:600;color:#E3CFC9}
+/* membership */
+.member{background:#FFFFFF}
+.mgrid{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;margin-top:8px}
+.mgrid .text{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
+.mgrid ol{flex:1 1 420px;margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.mgrid ol li{counter-increment:s;background:#fff;border:2px solid #24597A;border-radius:10px;padding:18px 20px 18px 64px;position:relative}
+.mgrid ol li::before{content:counter(s);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:#24597A;color:#fff;font-family:var(--display);font-size:20px;display:flex;align-items:center;justify-content:center}
+.mgrid ol li strong{display:block}
+.jvid{display:flex;align-items:center;gap:16px;background:#24597A;color:#fff;border-radius:8px;padding:18px 20px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.35}
+.jvid:hover{background:#1C4761}
+.mgrid ol li{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px;line-height:1.55}
+.mgrid ol li strong{color:var(--ink);font-size:18px}
+.mform{max-width:760px;margin:40px 0 0;background:#fff;border:1px solid var(--line);border-top:4px solid #24597A;border-radius:8px;padding:28px}
+.mform[hidden]{display:none}
+.faq{display:flex;flex-wrap:wrap;gap:32px;margin-top:64px}
+.faqcol{flex:1 1 400px;display:flex;flex-direction:column;gap:12px;border-radius:12px;padding:32px}
+.faqcol.mem{background:#FFF1F0;border-top:5px solid #A20000}
+.faqh{font-family:var(--display);font-size:36px;line-height:1.15;margin:0 0 8px}
+.faqcol.mem .faqh{color:#A20000}
+.faqcol.bap .faqh{color:#24597A}
+.faqlead{margin:0 0 8px;font-size:16px;line-height:1.6;color:var(--ink)}
+.faqcol.bap{background:#EEF5FA;border-top:5px solid #24597A}
+.faqcol.bap .eyebrow{color:#24597A}
+details{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+details summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
+details[open] summary{margin-bottom:8px}
+details p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+footer{background:#F4F1EC;color:var(--muted);padding:56px 0;font-size:15px;border-top:3px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+footer h3{color:var(--ink);font-size:17px;margin-bottom:6px}
+footer a{color:var(--red)}
+footer div{display:flex;flex-direction:column;gap:2px}
+@media (max-width:640px){section{padding:64px 0}.card{padding:22px}.connect .intro{position:static}}
+</style>
+</head>
+<body>
+<div style="background:#24597A;color:#fff;text-align:center;padding:10px 16px;font:600 14px Montserrat,Arial,sans-serif">Team preview of the new I'm New page. Please look around, but don't submit the forms. They're live.</div>
+
+
+<header>
+<div class="wrap">
+<a href="https://www.christumc.cc"><img src="data:image/png;base64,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" alt="Christ United Methodist Church, Gather, Grow, Go"></a>
+<nav aria-label="Main">
+<a href="https://www.christumc.cc/worship">Worship</a>
+<a href="https://www.christumc.cc/connect">Connect</a>
+<a href="https://www.christumc.cc/giving">Give</a>
+<a class="btn btn-red" href="#connect">I'm New</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="text">
+<p class="eyebrow">Welcome</p>
+<h1>We're so glad you're here.</h1>
+<p class="lead">Whether it's your first Sunday or you've been coming for a while, we'd love to get to know you. Fill out our connect card and Pastor Caleb will send you a short hello.</p>
+<div class="row">
+<a class="btn btn-red" href="#connect">Fill out the connect card</a>
+<a class="btn btn-line" href="#next">What happens next?</a>
+</div>
+</div>
+<div class="video">
+<figure class="vfig">
+<div class="vwrap"><video class="vplayer" id="calebv" poster="../assets/videos/caleb-poster.jpg" autoplay muted playsinline controls preload="auto" src="../assets/videos/caleb-welcome.mp4" aria-label="A welcome video from Pastor Caleb Hong"></video><button type="button" class="unmute" id="unmute"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Tap to hear Pastor Caleb</button></div>
+<figcaption>A welcome from Pastor Caleb Hong</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="connect" id="connect">
+<div class="wrap">
+<div class="intro">
+<p class="eyebrow">Connect card</p>
+<h2>Let us know you came</h2>
+<p class="lead">It takes about a minute. We'll never share your information, and you can stop our emails any time.</p>
+<p class="hint" style="font-size:15px">Already filled one out? Fill it out again when you come back. We'd love to know you returned.</p>
+</div>
+<div class="card">
+<form id="cc" novalidate>
+<div class="two">
+<div class="field"><label for="first">First name <span class="req">*</span></label><input id="first" name="first" type="text" autocomplete="given-name" required></div>
+<div class="field"><label for="last">Last name <span class="req">*</span></label><input id="last" name="last" type="text" autocomplete="family-name" required></div>
+</div>
+<div class="two">
+<div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="address">Mailing address <span class="hint">(optional, so we can send you a note)</span></label><input id="address" name="address" type="text" autocomplete="street-address"></div>
+
+<fieldset>
+<legend class="legend">How should we stay in touch? <span class="req">*</span> <span class="hint">(choose one or both)</span></legend>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="contact" value="Email" checked> Email</label>
+<label class="choice"><input type="checkbox" name="contact" value="Text messages"> Text messages</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend class="legend">Is this your first time with us? <span class="req">*</span></legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="visit" value="First time" required> First time</label>
+<label class="choice"><input type="radio" name="visit" value="I've been a few times"> I've been a few times</label>
+<label class="choice"><input type="radio" name="visit" value="I'm a regular, just updating my info"> I'm a regular, just updating my info</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend class="legend">I'd love to learn more about... <span class="hint">(check any)</span></legend>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="interest" value="Kids (birth to 5th grade)"> Kids (birth to 5th grade)</label>
+<label class="choice"><input type="checkbox" name="interest" value="Youth (6th to 12th grade)"> Youth (6th to 12th grade)</label>
+<label class="choice"><input type="checkbox" name="interest" value="Young adults"> Young adults</label>
+<label class="choice"><input type="checkbox" name="interest" value="Adult groups and classes"> Adult groups and classes</label>
+<label class="choice"><input type="checkbox" name="interest" value="Outreach programs"> Outreach programs</label>
+<label class="choice"><input type="checkbox" name="interest" value="Worship and music"> Worship and music</label>
+<label class="choice"><input type="checkbox" name="interest" value="Just looking for now"> Just looking for now</label>
+</div>
+</fieldset>
+
+<div class="field hidden" id="kidsfield"><label for="kids">Kids' names and ages <span class="hint">(so our children's leaders can greet them by name)</span></label><input id="kids" name="kids" type="text"></div>
+<div class="field"><label for="heard">How did you hear about us?</label><input id="heard" name="heard" type="text"></div>
+<div class="field"><label for="prayer">How can we pray for you? <span class="hint">(only our pastors see this)</span></label><textarea id="prayer" name="prayer"></textarea></div>
+<label class="choice" style="align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5"><input type="checkbox" id="consent" style="margin-top:3px;flex:0 0 auto"> <span><b>Permission <span class="req">*</span></b><br>Yes, Christ UMC may contact me the way I chose above. I can reply STOP at any time. Message and data rates may apply to texts.</span></label>
+<input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="error" id="err" role="alert"></p>
+<button class="btn btn-red" type="submit" id="send">Send my connect card</button>
+</form>
+<div class="thanks" id="thanks" role="status">
+<h3>Thank you, <span id="tname"></span>!</h3>
+<p class="lead">Watch for a hello from Pastor Caleb in the next few minutes. If you chose email and don't see it, peek in your Promotions folder.</p>
+<p><a href="#next">See what happens next</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="journey" id="next">
+<div class="wrap">
+<p class="eyebrow">What happens next</p>
+<h2>A few short notes over your first couple of weeks</h2>
+<p class="lead" style="margin-top:14px;max-width:760px">About one note every other day, by email, text, or both. Every note comes from a real person, so you can just reply. And you can reply STOP any time.</p>
+<ol class="steps">
+<li><div class="card"><span class="day">Right away</span><h3>A welcome from Pastor Caleb</h3><p>A thank-you note and a one-minute video from our senior pastor.</p></div></li>
+<li><div class="card"><span class="day">Next</span><h3>What to expect on Sunday</h3><p>Service times, which door to use, what to wear, and what happens for kids.</p></div></li>
+<li><div class="card"><span class="day">Then</span><h3>The ministries you checked</h3><p>One note for each ministry you checked, with a short video. Tap "I'm interested" and the leader will reach out to you personally.</p></div></li>
+<li><div class="card"><span class="day">Then</span><h3>How we make a difference</h3><p>Short stories of our outreach programs in Rockford and around the world, and how to try one once.</p></div></li>
+<li class="jane"><div class="card"><span class="day">Then</span><h3>Making Christ UMC your home</h3><p>Clear, simple steps to membership, if and when you're ready.</p></div></li>
+<li><div class="card"><span class="day">Last</span><h3>Two quick questions</h3><p>One minute of honest feedback helps us welcome the next person better.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="eyebrow">Our way of life</p>
+<h2 style="margin-top:12px">Gather. Grow. Go.</h2>
+<div class="ggg">
+<article class="gather"><span class="num">01</span><h3 style="font-size:28px">Gather</h3><p>Worship with us on Sunday. The 8:00 service is casual and smaller, with Communion every week. The 10:00 service is traditional, with Kid's Worship and nursery care.</p><a href="https://www.christumc.cc/worship" style="font-weight:600">See Sunday worship</a></article>
+<article class="grow"><span class="num">02</span><h3 style="font-size:28px">Grow</h3><p>Find a smaller circle: kids, youth, young adults, Sunday school classes, and groups that meet through the week.</p><a href="https://www.christumc.cc/connect" style="font-weight:600">Find a group</a></article>
+<article class="go"><span class="num">03</span><h3 style="font-size:28px">Go</h3><p>Make a Gospel impact through your words and actions, here in Rockford and around the world.</p><a href="#videos" style="font-weight:600">Watch the stories</a></article>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0" id="videos">
+<div class="wrap">
+<p class="eyebrow">Making a Difference</p>
+<h2 style="margin-top:12px">See what God is doing here</h2>
+<div class="videos">
+<a href="https://youtu.be/HwoVWqIneOk"><span class="tag">Kids</span><span class="vt">Vacation Bible School</span><span class="watch">Watch (3:36)</span></a>
+<a href="https://youtu.be/3hG6WCW9Sg0"><span class="tag">Youth</span><span class="vt">Workcamp</span><span class="watch">Watch (4:56)</span></a>
+<a href="https://www.youtube.com/watch?v=U9UgObMUnfc"><span class="tag">Worship</span><span class="vt" style="font-size:21px">Intergenerational Worship</span><span class="watch">Watch</span></a>
+<a href="https://www.youtube.com/watch?v=JvcKzoiBEtk"><span class="tag">Discipleship</span><span class="vt">Discipleship Testimonies</span><span class="watch">Watch</span></a>
+<a href="https://youtu.be/BA4Xw2MuoMY"><span class="tag">Serving Rockford</span><span class="vt">Thanksgiving Baskets</span><span class="watch">Watch (4:24)</span></a>
+<a href="https://youtu.be/nbbeJJYt7RA"><span class="tag">Serving Rockford</span><span class="vt">Christmas Angel Gifts</span><span class="watch">Watch (3:31)</span></a>
+<a href="https://www.youtube.com/watch?v=NGCR-Fp0mEE"><span class="tag">Serving Rockford</span><span class="vt">Layette Project</span><span class="watch">Watch</span></a>
+<a href="https://youtu.be/AfR3BrWDt6U"><span class="tag">United Women in Faith</span><span class="vt">G4G Ghana</span><span class="watch">Watch (3:46)</span></a>
+</div>
+</div>
+</section>
+
+<section class="member" id="membership">
+<div class="wrap">
+<div class="mgrid">
+<div class="text">
+<p class="eyebrow">When you're ready</p>
+<h2>Making Christ UMC your home</h2>
+<p class="lead">Membership is how you say, "This is my church family." Members promise to support the church with their prayers, presence, gifts, service, and witness. Our New Member Class meets every two to three months.</p>
+<figure class="vfig jfig">
+<div class="vwrap"><video class="vplayer" id="janev" poster="../assets/videos/jane-poster.jpg" muted playsinline controls preload="metadata" src="../assets/videos/jane-bradford-welcome.mp4#t=0.5" aria-label="Pastor Jane Bradford on why membership matters"></video><button type="button" class="unmute jane" id="unmutej"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Tap to hear Pastor Jane</button></div>
+<figcaption>Why membership matters: a message from Pastor Jane Bradford</figcaption>
+</figure>
+<div class="row"><button class="btn btn-red" type="button" id="mopen">I'm interested in membership</button></div>
+<p class="hint" style="font-size:15px">A short form opens right here and goes straight to Pastor Jane. She'll reach out personally within a few days. No commitment yet. Prefer email? Write to Pastor Jane at <a href="mailto:jbradford@christumc.cc">jbradford@christumc.cc</a>.</p>
+</div>
+<ol>
+<li><strong>Have coffee with Pastor Jane</strong>A friendly, no-pressure conversation about your faith journey, your questions, and which way of joining fits you best. Nothing to prepare.</li>
+<li><strong>Come to the New Member Class</strong>One two-hour class, offered every two to three months. Meet our pastors and other new members, hear Christ UMC's story, and learn what United Methodists believe about God's grace, baptism, and the life of a disciple.</li>
+<li><strong>Choose your path</strong>Join by profession of faith, with baptism if you haven't been baptized, or by transfer from another church. See the questions below.</li>
+<li><strong>Join on Membership Sunday</strong>During worship you'll profess your faith in Jesus Christ and take the membership vows, and the whole congregation will promise to support you.</li>
+</ol>
+</div>
+
+<div class="mform card" id="mform" hidden>
+<form id="mf" novalidate>
+<h3 style="font-size:26px;margin-bottom:6px">I'm interested in membership</h3>
+<p class="hint" style="font-size:15px;margin:0 0 16px">Pastor Jane will get this right away and reach out within a few days.</p>
+<div class="two">
+<div class="field"><label for="mname">Your name <span class="req">*</span></label><input id="mname" type="text" autocomplete="name"></div>
+<div class="field"><label for="memail">Email <span class="req">*</span></label><input id="memail" type="email" autocomplete="email"></div>
+</div>
+<div class="field"><label for="mphone">Phone <span class="hint">(optional)</span></label><input id="mphone" type="tel" autocomplete="tel"></div>
+<fieldset>
+<legend class="legend">What would you like to do? <span class="hint">(check any)</span></legend>
+<div class="choices">
+<label class="choice"><input type="checkbox" name="mpath" value="Join by profession of faith"> Join by profession of faith</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Transfer my membership from another church"> Transfer from another church</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Be baptized"> Be baptized</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Have my child baptized"> Have my child baptized</label>
+<label class="choice"><input type="checkbox" name="mpath" value="Reaffirm my baptism"> Reaffirm my baptism</label>
+<label class="choice"><input type="checkbox" name="mpath" value="I just have questions"> I just have questions</label>
+</div>
+</fieldset>
+<div class="field"><label for="mchurch">Your previous church, if transferring <span class="hint">(name and city)</span></label><input id="mchurch" type="text"></div>
+<div class="field"><label for="mnote">Anything you'd like Pastor Jane to know?</label><textarea id="mnote"></textarea></div>
+<p class="error" id="merr" role="alert"></p>
+<button class="btn btn-red" type="submit" id="msend">Send to Pastor Jane</button>
+</form>
+<div class="thanks" id="mthanks" role="status"><h3>Thank you!</h3><p class="lead">Pastor Jane will reach out to you in the next few days.</p></div>
+</div>
+
+<div class="faq">
+<div class="faqcol mem">
+<h2 class="faqh">Questions about membership</h2>
+<details open><summary>What do United Methodists believe?</summary><p>We believe God's grace is at work in every part of our lives. God's love reaches us before we even know it (prevenient grace), forgives us and makes us new when we trust Jesus Christ (justifying grace), and keeps shaping us to love God and neighbor more each day (sanctifying grace). Our faith rests on Scripture, read with the help of the church's tradition, our reason, and our experience. Membership is how we say yes to growing in that grace together.</p></details>
+<details><summary>What does "profession of faith" mean?</summary><p>It means you publicly make the promises of baptism your own: you turn away from sin and evil, you accept the freedom and power God gives to resist evil and injustice, and you confess Jesus Christ as your Savior, trust in his grace, and promise to serve him as Lord. Then you promise to be part of Christ's church here. It's how you join if you've never been a church member, or if it has been a long time.</p></details>
+<details><summary>What is a transfer?</summary><p>If you're already a member of another church, United Methodist or another denomination, you can bring your membership with you. Tell us the church's name and city, and we'll ask them for a certificate of membership. Then you'll take our membership vows here. If your old church can't be reached, you can simply reaffirm your faith when you join.</p></details>
+<details><summary>What's the difference between the two?</summary><p>A transfer moves a membership you already have. A profession of faith begins one. Both rest on the same foundation: the promises of baptism and your trust in Jesus Christ. Either way, you're fully part of the family.</p></details>
+<details><summary>What do members promise?</summary><p>To be loyal to Christ through The United Methodist Church, and to support Christ UMC with their prayers, presence, gifts, service, and witness. In everyday words: pray for the church, show up, give generously, help out, and let your life point to Jesus.</p></details>
+<details><summary>Do I have to be a member to get involved?</summary><p>Not at all. Everyone is welcome to worship, join a group, serve, and receive Communion. United Methodists practice an open table: all who love Christ and seek to follow him are invited. Membership is for when you're ready to call Christ UMC home.</p></details>
+<details><summary>How long does it take?</summary><p>The New Member Class is one two-hour session, offered every two to three months. You can join on the Membership Sunday that follows. Pastor Jane will help you find the next dates.</p></details>
+</div>
+<div class="faqcol bap">
+<h2 class="faqh">Interested in baptism?</h2>
+<p class="faqlead">In baptism, God claims us as his own and welcomes us into Christ's church. It's a sacrament, a means of grace: God acts first, and we respond in faith. We baptize people of every age, from babies to adults. Check "Be baptized" or "Have my child baptized" in the form, and Pastor Jane will walk with you.</p>
+<details open><summary>I was baptized in another church. Do I need to be baptized again?</summary><p>No. United Methodists recognize any Christian baptism with water in the name of the Father, the Son, and the Holy Spirit. Because baptism is God's work and God's promises don't fail, it is given once. When you join, you can reaffirm your baptism and remember that you belong to God.</p></details>
+<details><summary>How is baptism connected to joining the church?</summary><p>Baptism is the doorway into Christ's church. If you haven't been baptized, you'll be baptized and profess your faith on the same day. If you were baptized as a child, professing your faith is your own "yes" to the promises made for you.</p></details>
+<details><summary>I'm not sure if I was baptized.</summary><p>That's common. Talk with Pastor Jane (<a href="mailto:jbradford@christumc.cc">jbradford@christumc.cc</a>). She'll help you find out and choose the right next step.</p></details>
+<details><summary>Can my children be baptized?</summary><p>Yes. We baptize infants and children because grace is God's gift before we can earn or understand it. Parents promise to raise them in the faith, and the congregation promises to help. As teens, they make these promises their own in confirmation.</p></details>
+<details><summary>What happens at a baptism?</summary><p>It happens during Sunday worship. You (or you as parents) answer the baptismal promises, the pastor baptizes with water in the name of the Father, the Son, and the Holy Spirit, and the whole congregation promises to surround you with love and support. Family and friends are welcome.</p></details>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><h3>Christ United Methodist Church</h3><span>4509 Highcrest Road, Rockford, IL 61107</span><span>(815) 399-5910 · <a href="mailto:info@christumc.cc">info@christumc.cc</a></span></div>
+<div><h3>Sunday worship</h3><span>8:00 AM · Dining room, door #6</span><span>10:00 AM · Sanctuary, door #2</span><span><a href="https://www.youtube.com/@christumc4509">Watch online</a></span></div>
+<div><h3>Need prayer?</h3><span>Our pastors read every request.</span><span><a href="mailto:info@christumc.cc?subject=Prayer%20request">Send a prayer request</a></span></div>
+</div>
+</footer>
+
+<script>
+(function(){
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSdY-0lpGgcEoe4F5Dz2yXp7mBLsZwED8UEiS2lmRQoriozSlg/formResponse';
+var E={first:'entry.563815682',last:'entry.1725727239',email:'entry.1154807075',phone:'entry.1854774922',contact:'entry.2030979660',address:'entry.1687137866',visit:'entry.1817723369',interest:'entry.961047980',kids:'entry.1435875209',heard:'entry.1349968761',prayer:'entry.304219223',consent:'entry.1856895984'};
+var CONSENT='Yes, Christ UMC may contact me the way I chose above. I can reply STOP at any time. Message and data rates may apply to texts.';
+var f=document.getElementById('cc'),err=document.getElementById('err'),send=document.getElementById('send');
+var kidsBox=f.querySelector('input[value^="Kids"]');
+kidsBox.addEventListener('change',function(){document.getElementById('kidsfield').classList.toggle('hidden',!kidsBox.checked);});
+function v(id){return document.getElementById(id).value.trim();}
+f.addEventListener('submit',function(ev){
+ev.preventDefault();err.textContent='';
+if(v('website'))return;
+var visit=f.querySelector('input[name=visit]:checked');
+if(!v('first')||!v('last')){err.textContent='Please add your first and last name.';return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){err.textContent='Please check your email address.';document.getElementById('email').focus();return;}
+var contacts=[].slice.call(f.querySelectorAll('input[name=contact]:checked')).map(function(c){return c.value;});
+if(!contacts.length){err.textContent='Please choose email, text, or both.';return;}
+if(contacts.indexOf('Text messages')!==-1&&!v('phone')){err.textContent='Please add your mobile number so we can text you.';document.getElementById('phone').focus();return;}
+if(!visit){err.textContent='Please tell us if this is your first time.';return;}
+if(!document.getElementById('consent').checked){err.textContent='Please check the permission box so we can stay in touch.';return;}
+var p=new URLSearchParams();
+['first','last','email','phone','address','kids','heard','prayer'].forEach(function(k){if(v(k))p.append(E[k],v(k));});
+contacts.forEach(function(c){p.append(E.contact,c);});
+p.append(E.visit,visit.value);
+p.append(E.consent,CONSENT);
+f.querySelectorAll('input[name=interest]:checked').forEach(function(c){p.append(E.interest,c.value);});
+send.disabled=true;send.textContent='Sending...';
+fetch(FORM,{method:'POST',mode:'no-cors',body:p}).then(function(){
+document.getElementById('tname').textContent=v('first');
+f.style.display='none';document.getElementById('thanks').style.display='block';
+}).catch(function(){
+send.disabled=false;send.textContent='Send my connect card';
+err.textContent='Something went wrong. Please try again, or email info@christumc.cc.';
+});
+});
+})();
+
+(function(){
+var IFORM='https://docs.google.com/forms/d/e/1FAIpQLSdn4tkv5zb3tUXaytS-bT5OXhMXlcQINakgPjulTtT3_-PW7g';
+var IE={name:'entry.1718425723',email:'entry.169601162',ministry:'entry.1447549043',phone:'entry.1951493870',note:'entry.1769171738'};
+var ready=Object.keys(IE).every(function(k){return /^entry\.\d+$/.test(IE[k]);});
+var box=document.getElementById('mform'),mf=document.getElementById('mf'),me=document.getElementById('merr'),ms=document.getElementById('msend');
+document.getElementById('mopen').addEventListener('click',function(){
+if(!ready){window.open(IFORM+'/viewform','_blank');return;}
+box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('mname').focus();});
+function v(id){return document.getElementById(id).value.trim();}
+mf.addEventListener('submit',function(ev){
+ev.preventDefault();me.textContent='';
+if(!v('mname')){me.textContent='Please add your name.';return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('memail'))){me.textContent='Please check your email address.';return;}
+var paths=[].slice.call(mf.querySelectorAll('input[name=mpath]:checked')).map(function(c){return c.value;});
+var note=[paths.length?'Wants to: '+paths.join(', '):'',v('mchurch')?'Previous church: '+v('mchurch'):'',v('mnote')].filter(Boolean).join(' | ');
+var p=new URLSearchParams();
+p.append(IE.name,v('mname'));p.append(IE.email,v('memail'));p.append(IE.ministry,'Membership');
+if(v('mphone'))p.append(IE.phone,v('mphone'));if(note)p.append(IE.note,note);
+ms.disabled=true;ms.textContent='Sending...';
+fetch(IFORM+'/formResponse',{method:'POST',mode:'no-cors',body:p}).then(function(){mf.style.display='none';document.getElementById('mthanks').style.display='block';})
+.catch(function(){ms.disabled=false;ms.textContent='Send to Pastor Jane';me.textContent='Something went wrong. Please try again, or email info@christumc.cc.';});
+});
+})();
+</script>
+<script>document.querySelectorAll('video.vplayer').forEach(function(v){v.addEventListener('error',function(){var a=document.createElement('a');a.className='vid';a.href=v.currentSrc||v.getAttribute('src');a.target='_blank';a.rel='noopener';a.innerHTML='<svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#fff" stroke-width="2"/><path d="M26 21 45 32 26 43Z" fill="#fff"/></svg><span>Watch the video</span>';v.replaceWith(a);},true);});</script>
+<script>(function(){var v=document.getElementById('calebv'),b=document.getElementById('unmute');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=false;v.currentTime=0;v.play();b.remove();});
+v.addEventListener('volumechange',function(){if(!v.muted&&b.parentNode)b.remove();});
+v.addEventListener('ended',function(){if(b.parentNode)b.remove();});v.addEventListener('error',function(){if(b.parentNode)b.remove();},true);})();</script>
+<script>(function(){var v=document.getElementById('janev'),b=document.getElementById('unmutej');if(!v)return;
+var heard=false;
+if(b){b.addEventListener('click',function(){heard=true;v.muted=false;v.currentTime=0;v.play();b.remove();});
+v.addEventListener('volumechange',function(){if(!v.muted){heard=true;if(b.parentNode)b.remove();}});
+v.addEventListener('error',function(){if(b.parentNode)b.remove();},true);}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting&&e.intersectionRatio>=0.5){if(v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+else if(!heard&&!v.paused){v.pause();}});},{threshold:[0,0.5]}).observe(v);}})();</script>
+</body>
+</html>
