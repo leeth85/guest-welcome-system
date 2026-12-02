@@ -571,7 +571,7 @@
         <span>Guest Welcome System</span>
       </a>
       <nav class="nav-links">
-        <a href="#quiet-goodbye">Why Guests Leave</a>
+        <a href="#real-church">Real Church Videos</a>
         <a href="#two-weeks">The Two Weeks</a>
         <a href="#how-it-fits">How It Fits</a>
         <a href="#compare">Compare</a>
@@ -716,20 +716,20 @@
             <div class="stage-vignette"></div>
             <canvas id="vfxCanvas"></canvas>
 
-            <!-- Interactive 1-Minute Pastor Welcome Video Modal -->
+            <!-- Interactive Real 1-Minute Pastor Welcome Video Modal -->
             <div id="videoModal">
-              <div class="modal-card">
+              <div class="modal-card" style="max-width:440px;">
                 <div style="background:#1A1E3A;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
-                  <span>Pastor Dan Miller · Day 0 Welcome Note</span>
+                  <span>Real Example · Christ UMC (1:02)</span>
                   <button id="closeVideoBtn" type="button" style="background:none;border:none;color:#fff;font-size:15px;cursor:pointer;">✕</button>
                 </div>
-                <div style="padding:14px;display:flex;align-items:center;gap:14px;">
-                  <img src="./assets/pastor_dan.jpg" style="width:82px;height:82px;border-radius:12px;object-fit:cover;border:2px solid #1A1E3A;" alt="Pastor Dan" />
-                  <div>
-                    <p style="margin:0;font-size:12.5px;font-weight:700;line-height:1.4;color:#1A1E3A;">
-                      "So glad you were with us today, Sam! Reply anytime if you have a question about Sunday school or parking next week."
-                    </p>
-                    <div style="margin-top:10px;font-size:11.5px;font-family:monospace;font-weight:800;color:#F26430;">▶ Unlisted YouTube · 1:02</div>
+                <div style="padding:12px;">
+                  <video id="heroModalVideo" controls playsinline preload="metadata" poster="./assets/videos/caleb-poster.jpg" style="width:100%;aspect-ratio:16/9;border-radius:10px;border:2px solid #1A1E3A;background:#000;display:block;">
+                    <source src="./assets/videos/caleb-welcome.mp4" type="video/mp4" />
+                  </video>
+                  <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
+                    <span>Rev. Caleb Hong · Lead Pastor</span>
+                    <a href="#real-church" id="jumpMoreVideos" style="color:var(--coral);text-decoration:underline;">See both videos ↓</a>
                   </div>
                 </div>
               </div>
@@ -843,6 +843,59 @@
           <h4>Your team always knows who to call.</h4>
           <p>An alert with a to-do list, texts already written, and a Monday summary of anyone not yet followed up.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL CHURCH SHOWCASE: CHRIST UNITED METHODIST CHURCH (2 LIVE 1-MIN VIDEOS) -->
+  <section class="band" id="real-church" style="border-bottom: 2px solid var(--line);">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">🎥 Real Congregation Example · Christ UMC</span>
+        <h2>See what a real 60-second church welcome video looks like</h2>
+        <p>No studio lighting or camera crew needed. Filmed simply in good church light—watch how <strong>Christ United Methodist Church</strong> (Rockford, IL) personally welcomes every new guest through both their Lead Pastor and Minister of Congregational Care.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="neo-card" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div style="border-radius:14px;overflow:hidden;border:2px solid var(--ink);aspect-ratio:16/9;background:#0F1328;">
+            <video class="real-showcase-vid" controls playsinline preload="metadata" poster="./assets/videos/caleb-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="./assets/videos/caleb-welcome.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:18px;font-weight:900;">Rev. Caleb Hong</strong>
+              <span style="font-size:11.5px;font-weight:800;background:#FFF3D6;border:1.5px solid var(--ink);padding:3px 10px;border-radius:999px;">Day 0 · Lead Pastor Welcome (1:02)</span>
+            </div>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft);font-weight:500;">
+              Sent within minutes of a first-time guest filling out the Sunday connect card—warm, personal, and unhurried.
+            </p>
+          </div>
+        </div>
+
+        <div class="neo-card" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div style="border-radius:14px;overflow:hidden;border:2px solid var(--ink);aspect-ratio:16/9;background:#0F1328;">
+            <video class="real-showcase-vid" controls playsinline preload="metadata" poster="./assets/videos/jane-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="./assets/videos/jane-bradford-welcome.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:18px;font-weight:900;">Rev. Jane Bradford</strong>
+              <span style="font-size:11.5px;font-weight:800;background:#E6F7F8;border:1.5px solid var(--ink);padding:3px 10px;border-radius:999px;">Congregational Care Note (1:02)</span>
+            </div>
+            <p style="margin:6px 0 0;font-size:14px;color:var(--ink-soft);font-weight:500;">
+              Shows guests the real face behind pastoral care &amp; hospitality—paired with a one-tap "I'm interested" button.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:26px;">
+        <a href="./christ-umc.html?guest=Sam" target="_blank" rel="noopener" class="neo-btn neo-btn-secondary">
+          ⛪ Open Christ UMC's Live Guest Welcome Page →
+        </a>
       </div>
     </div>
   </section>
@@ -1562,10 +1615,31 @@
     tracks.forEach((tr) => tr.addEventListener("click", () => goToScene(Number(tr.dataset.idx), true)));
 
     const videoModal = document.getElementById("videoModal");
-    document.getElementById("openVideoBtn").addEventListener("click", () => { toggleSound(true); audio.setDuck(true); setPaused(true); videoModal.classList.add("open"); });
-    const closeVModal = () => { videoModal.classList.remove("open"); audio.setDuck(false); setPaused(false); };
+    const heroModalVideo = document.getElementById("heroModalVideo");
+    document.getElementById("openVideoBtn").addEventListener("click", () => {
+      if (audio.enabled) audio.disable();
+      updateSoundButtons();
+      setPaused(true);
+      videoModal.classList.add("open");
+      heroModalVideo.play().catch(() => {});
+    });
+    const closeVModal = () => {
+      heroModalVideo.pause();
+      videoModal.classList.remove("open");
+      setPaused(false);
+    };
     document.getElementById("closeVideoBtn").addEventListener("click", closeVModal);
+    document.getElementById("jumpMoreVideos").addEventListener("click", closeVModal);
     videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeVModal(); });
+
+    // Auto-mute BGM & pause other videos whenever a real showcase video plays
+    const allRealVids = [heroModalVideo, ...Array.from(document.querySelectorAll(".real-showcase-vid"))];
+    allRealVids.forEach((v) => {
+      v.addEventListener("play", () => {
+        if (audio.enabled) { audio.disable(); updateSoundButtons(); }
+        allRealVids.forEach((other) => { if (other !== v && !other.paused) other.pause(); });
+      });
+    });
 
     // 60fps Canvas VFX
     const canvas = document.getElementById("vfxCanvas"), ctx = canvas.getContext("2d");
