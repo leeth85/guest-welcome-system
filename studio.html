@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Church Guest Welcome System — B2B Promo Motion Studio (+ Audio)</title>
+  <style>
+    :root {
+      --ink: #1A1E3A;
+      --coral: #F26430;
+      --cream: #FFFDF8;
+      --muted: #5A607F;
+      --green: #2EB67D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: #FBF7F0;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px 48px;
+    }
+
+    .studio-wrap {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 305px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .studio-wrap { grid-template-columns: 1fr; }
+    }
+
+    .header-bar {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-pro {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--coral);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+    }
+
+    .promo-column { width: 100%; }
+    .stage-frame {
+      position: relative;
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 7px 8px 0 var(--ink);
+      overflow: hidden;
+      background: var(--ink);
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .scene-layer.scene-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .scene-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    @keyframes camPushRight { 0% { transform: scale(1.01) translate3d(0,0,0); } 100% { transform: scale(1.08) translate3d(-1.6%,-0.8%,0); } }
+    @keyframes camGlideWarm { 0% { transform: scale(1.02) translate3d(0.8%,0.4%,0); } 100% { transform: scale(1.085) translate3d(-1%,-0.6%,0); } }
+    @keyframes camCozyZoom  { 0% { transform: scale(1.005) translate3d(0,0,0); } 100% { transform: scale(1.065) translate3d(0.8%,-0.7%,0); } }
+    @keyframes camDriftLeft { 0% { transform: scale(1.02) translate3d(-0.8%,0,0); } 100% { transform: scale(1.08) translate3d(1%,-0.8%,0); } }
+    @keyframes camRevealOut { 0% { transform: scale(1.085) translate3d(-0.8%,-0.6%,0); } 100% { transform: scale(1.01) translate3d(0.4%,0.2%,0); } }
+
+    .scene-active .cam-0 { animation: camPushRight 6.2s ease-out forwards; }
+    .scene-active .cam-1 { animation: camGlideWarm 6.2s ease-out forwards; }
+    .scene-active .cam-2 { animation: camCozyZoom  7.2s ease-out forwards; }
+    .scene-active .cam-3 { animation: camDriftLeft 6.4s ease-out forwards; }
+    .scene-active .cam-4 { animation: camRevealOut 6.6s ease-out forwards; }
+
+    .stage-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(ellipse at 45% 50%, transparent 62%, rgba(26,30,58,0.16) 100%);
+    }
+    #vfxCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;
+    }
+
+    .ui-stack {
+      position: absolute; top: 16px; right: 16px; z-index: 10;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 52%;
+    }
+    .motion-card {
+      background: rgba(255,255,255,0.97);
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      box-shadow: 4px 5px 0 var(--ink);
+      padding: 10px 14px;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.58s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .pill-chip {
+      background: var(--ink); color: #fff; border-radius: 999px;
+      padding: 5px 12px; font-size: 11.5px; font-weight: 700;
+      opacity: 0; transform: translateY(10px) scale(0.92);
+      transition: opacity 0.4s ease, transform 0.52s cubic-bezier(0.34,1.56,0.64,1);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .scene-active .beat-1 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.35s; }
+    .scene-active .beat-2 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 1.35s; }
+
+    .shimmer-card { position: relative; overflow: hidden; cursor: pointer; text-align: left; }
+    .shimmer-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(108deg, transparent 32%, rgba(255,255,255,0.65) 50%, transparent 68%);
+      transform: translateX(-130%); animation: shimmerSweep 3.2s ease-in-out 0.9s infinite; pointer-events: none;
+    }
+    @keyframes shimmerSweep { 0% { transform: translateX(-130%); } 45%,100% { transform: translateX(160%); } }
+    @keyframes eqDance { 0%,100% { transform: scaleY(0.28); } 50% { transform: scaleY(1); } }
+    .eq-wrap { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+    .eq-bar { width: 2.5px; height: 11px; border-radius: 2px; background: var(--coral); transform-origin: bottom; animation: eqDance 0.7s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation-delay: 0.16s; height: 13px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.32s; height: 9px; }
+    .eq-bar:nth-child(4) { animation-delay: 0.48s; height: 12px; }
+
+    .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+
+    #soundPrompt {
+      position: absolute; left: 16px; bottom: 16px; z-index: 15;
+      background: rgba(26,30,58,0.92); color: #fff; border: 2px solid #fff;
+      border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25); transition: opacity 0.25s ease, transform 0.18s ease;
+    }
+    #soundPrompt:hover { background: var(--coral); transform: scale(1.04); }
+    #soundPrompt.hidden-pill { opacity: 0; pointer-events: none; }
+
+    .caption-row { display: flex; align-items: flex-start; gap: 14px; margin-top: 18px; min-height: 48px; }
+    .time-pill {
+      background: var(--ink); color: #fff; font-weight: 800; font-size: 13px;
+      padding: 8px 15px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .caption-text { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.38; color: var(--ink); }
+
+    .progress-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+    .seg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; flex: 1; }
+    .seg-track { height: 7px; border-radius: 999px; background: #E4E6F0; overflow: hidden; cursor: pointer; }
+    .seg-fill { height: 100%; width: 0%; background: var(--coral); border-radius: 999px; }
+    .ctrl-btn {
+      width: 38px; height: 38px; border-radius: 999px; border: 2.5px solid var(--ink);
+      background: #fff; color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ctrl-btn:hover { background: #FFF2EC; }
+
+    .panel {
+      background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 18px;
+      box-shadow: 5px 6px 0 var(--ink); padding: 18px;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .panel h2 { margin: 0; font-size: 15px; font-weight: 900; }
+    .field label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .field input[type="text"] {
+      width: 100%; padding: 8px 10px; border: 2px solid #D5D8E6; border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: var(--ink); outline: none;
+    }
+    .field input[type="text"]:focus { border-color: var(--ink); }
+    .lang-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .lang-btn {
+      padding: 8px; border-radius: 10px; border: 2px solid var(--ink); font-weight: 800;
+      font-size: 12.5px; cursor: pointer; background: #fff; color: var(--ink);
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+
+    .audio-box {
+      background: #FBF7F0; border: 2px solid #E3DFD5; border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .audio-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .toggle-pill {
+      padding: 6px 8px; border-radius: 9px; border: 2px solid var(--ink);
+      font-size: 12px; font-weight: 800; cursor: pointer; background: #fff; color: var(--ink);
+    }
+    .toggle-pill.on { background: var(--ink); color: #fff; }
+    .vol-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+    .vol-row input[type="range"] { flex: 1; accent-color: var(--coral); }
+
+    .export-btn {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 2.5px solid var(--ink);
+      background: var(--coral); color: #fff; font-weight: 900; font-size: 13.5px;
+      box-shadow: 3px 4px 0 var(--ink); cursor: pointer; transition: transform 0.12s ease;
+    }
+    .export-btn:hover { transform: translate(-1px, -1px); }
+    .export-btn:disabled { opacity: 0.65; cursor: wait; }
+    .status-note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin: 0; }
+
+    #videoModal {
+      position: absolute; inset: 0; z-index: 30; background: rgba(20,24,48,0.8);
+      backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    #videoModal.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: 84%; max-width: 390px; background: var(--cream); border: 2.5px solid var(--ink);
+      border-radius: 18px; box-shadow: 6px 7px 0 var(--ink); overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="brand-title">
+      <span>Church Guest Welcome System</span>
+      <span class="badge-pro">PROMO STUDIO + AUDIO</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="./" style="padding:7px 14px;border-radius:10px;border:2px solid #1A1E3A;background:#F26430;color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:2.5px 3px 0 #1A1E3A;">
+        🌐 공식 랜딩페이지 보기 →
+      </a>
+    </div>
+  </div>
+
+  <div class="studio-wrap">
+    <!-- Left: Interactive Promo Motion Player -->
+    <div class="promo-column" id="playerRoot">
+      <div class="stage-frame" id="stageFrame">
+        <!-- Scene 1 -->
+        <div class="scene-layer" data-scene="0">
+          <img src="./assets/scene1_arrival.jpg" class="scene-art cam-0" alt="Scene 1" />
+          <div class="ui-stack">
+            <div class="motion-card beat-1" style="width: 245px;">
+              <div style="font-size:13px;font-weight:900;" id="c1Title">✓ Grace Church Check-In</div>
+              <div style="font-size:12px;color:#4A5072;margin-top:3px;" id="c1Sub">Sam checked in · 12 sec</div>
+            </div>
+            <div class="pill-chip beat-2" id="c1Cta">☕ Welcome coffee pass sent</div>
+          </div>
+        </div>
+        <!-- Scene 2 -->
+        <div class="scene-layer" data-scene="1">
+          <img src="./assets/scene2_greeting.jpg" class="scene-art cam-1" alt="Scene 2" />
+          <div class="ui-stack">
+            <div class="pill-chip beat-1" id="c2Badge">⚡ Host Alert · Lobby A</div>
+            <div class="motion-card beat-2" style="width: 250px;">
+              <div style="font-size:13px;font-weight:900;" id="c2Title">First-time guest Sam</div>
+              <div style="font-size:12px;color:#4A5072;margin-top:3px;" id="c2Sub">Greeted by Sarah with coffee</div>
+              <div style="font-size:12px;font-weight:800;color:#2EB67D;margin-top:5px;" id="c2Cta">● Connected in 1m 42s</div>
+            </div>
+          </div>
+        </div>
+        <!-- Scene 3 (Hero) -->
+        <div class="scene-layer scene-active" data-scene="2">
+          <img src="./assets/scene3_video.jpg" class="scene-art cam-2" alt="Scene 3" />
+          <div class="ui-stack" style="max-width: 58%;">
+            <button id="openVideoBtn" type="button" class="motion-card shimmer-card beat-1" style="width: 280px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="./assets/pastor_dan.jpg" style="width:38px;height:38px;border-radius:999px;object-fit:cover;border:2px solid #1A1E3A;" alt="Pastor" />
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span style="font-size:13.5px;font-weight:900;" id="c3Title">Pastor Dan Miller</span>
+                    <span class="eq-wrap"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+                  </div>
+                  <div style="font-size:12px;color:#4C5270;margin-top:1px;" id="c3Sub">So glad you were with us, Sam</div>
+                </div>
+              </div>
+              <div style="margin-top:8px;padding-top:7px;border-top:1px solid #E8EAF2;font-size:12.5px;font-weight:900;color:#F26430;" id="c3Cta">
+                ▶ Watch my welcome video · 1:02
+              </div>
+            </button>
+          </div>
+        </div>
+        <!-- Scene 4 -->
+        <div class="scene-layer" data-scene="3">
+          <img src="./assets/scene4_midweek.jpg" class="scene-art cam-3" alt="Scene 4" />
+          <div class="ui-stack">
+            <div class="motion-card beat-1" style="width: 258px;">
+              <div style="font-size:12.5px;font-weight:900;" id="c4Title">Grace Care · 48h Check-In</div>
+              <div style="font-size:12px;color:#3F4566;margin-top:4px;line-height:1.35;" id="c4Sub">"Hey Sam! Loved meeting you Sunday — coffee this week?"</div>
+            </div>
+            <div class="motion-card beat-2" style="width: 230px; background:#F26430; color:#fff;">
+              <div style="font-size:12px;font-weight:800;" id="c4Reply">✓ "Yes! Thursday works 🙌"</div>
+              <div style="font-size:11px;opacity:0.92;margin-top:2px;" id="c4Group">Joined Young Adults · 1 tap</div>
+            </div>
+          </div>
+        </div>
+        <!-- Scene 5 -->
+        <div class="scene-layer" data-scene="4">
+          <img src="./assets/scene5_return.jpg" class="scene-art cam-4" alt="Scene 5" />
+          <div class="ui-stack">
+            <div class="motion-card beat-1" style="width: 245px;">
+              <div style="font-size:13px;font-weight:900;" id="c5Title">💛 Sam is back! (2nd Visit)</div>
+              <div style="font-size:12px;color:#4A5072;margin-top:3px;" id="c5Sub">Brought a friend · Already feels home</div>
+            </div>
+            <div class="motion-card beat-2" style="width: 245px;">
+              <div style="font-size:10.5px;font-weight:900;color:#62688A;letter-spacing:0.05em;" id="c5MetricLabel">2ND-TIME GUEST RETURN</div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px;">
+                <span style="font-size:26px;font-weight:900;color:#F26430;line-height:1;">3.4×</span>
+                <span style="font-size:12px;font-weight:800;" id="c5MetricSub">Higher retention</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="soundPrompt" type="button">🔊 BGM · 효과음 켜기</button>
+        <div class="stage-vignette"></div>
+        <canvas id="vfxCanvas"></canvas>
+
+        <!-- Pastor Video Preview Modal -->
+        <div id="videoModal">
+          <div class="modal-card">
+            <div style="background:#1A1E3A;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;">
+              <span id="modalHeader">Pastor Dan Miller · Welcome Video</span>
+              <button id="closeVideoBtn" type="button" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            </div>
+            <div style="padding:14px;display:flex;align-items:center;gap:14px;">
+              <img src="./assets/pastor_dan.jpg" style="width:86px;height:86px;border-radius:12px;object-fit:cover;border:2px solid #1A1E3A;" alt="Pastor Dan" />
+              <div>
+                <p id="modalQuote" style="margin:0;font-size:12.5px;font-weight:700;line-height:1.4;">
+                  "Hey Sam! So glad you joined us today. If you ever want to grab coffee this week, just tap reply!"
+                </p>
+                <div style="margin-top:10px;font-size:11.5px;font-family:monospace;font-weight:800;color:#F26430;">▶ Playing · 0:24 / 1:02</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="caption-row">
+        <span class="time-pill" id="timePill">Sunday 11:01</span>
+        <p class="caption-text" id="captionText">Before Sam gets home, a one-minute hello from the pastor is waiting.</p>
+      </div>
+
+      <div class="progress-row">
+        <div class="seg-grid">
+          <div class="seg-track" data-idx="0"><div class="seg-fill"></div></div>
+          <div class="seg-track" data-idx="1"><div class="seg-fill"></div></div>
+          <div class="seg-track" data-idx="2"><div class="seg-fill"></div></div>
+          <div class="seg-track" data-idx="3"><div class="seg-fill"></div></div>
+          <div class="seg-track" data-idx="4"><div class="seg-fill"></div></div>
+        </div>
+        <button id="playPauseBtn" type="button" class="ctrl-btn" aria-label="Play or Pause">❚❚</button>
+      </div>
+    </div>
+
+    <!-- Right: B2B Customization + Audio Mixer + HD Video Export -->
+    <aside class="panel">
+      <h2>맞춤 설정 &amp; 사운드 믹서</h2>
+      <div class="lang-row">
+        <button id="btnEn" type="button" class="lang-btn active">English</button>
+        <button id="btnKr" type="button" class="lang-btn">한국어</button>
+      </div>
+      <div class="field">
+        <label>Church Name (교회 이름)</label>
+        <input id="inChurch" type="text" value="Grace Church" />
+      </div>
+      <div class="field">
+        <label>Pastor Name (담임목사님)</label>
+        <input id="inPastor" type="text" value="Pastor Dan Miller" />
+      </div>
+      <div class="field">
+        <label>Guest Name (새가족 이름)</label>
+        <input id="inGuest" type="text" value="Sam" />
+      </div>
+
+      <!-- Sound Controls -->
+      <div class="audio-box">
+        <div class="audio-toggles">
+          <button id="btnBgm" type="button" class="toggle-pill">🎵 BGM OFF</button>
+          <button id="btnSfx" type="button" class="toggle-pill on">✨ SFX ON</button>
+        </div>
+        <div class="vol-row">
+          <span>볼륨</span>
+          <input id="volSlider" type="range" min="0" max="100" value="80" />
+          <span id="volLabel">80%</span>
+        </div>
+      </div>
+
+      <button id="exportBtn" type="button" class="export-btn">🎬 HD 영상 + BGM/SFX 내보내기</button>
+      <p class="status-note" id="exportStatus">
+        5개 씬 전체(약 21초, 1280×720 HD)에 따뜻한 어쿠스틱 BGM과 씬별 효과음까지 함께 합쳐 <code>.webm</code> 영상으로 다운로드합니다.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    // =========================================================================
+    // WARM ACOUSTIC BGM + CHOREOGRAPHED UI SFX ENGINE (+ Recording Bus)
+    // =========================================================================
+    class StudioAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.bgmOn = false;
+        this.sfxOn = true;
+        this.volume = 0.8;
+        this.bgmTimer = null;
+        this.step = 0;
+        this.sfxTimeouts = [];
+        this.recordDest = null;
+      }
+
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+
+        this.master = this.ctx.createGain();
+        this.master.gain.value = this.volume;
+
+        this.bgmBus = this.ctx.createGain();
+        this.bgmBus.gain.value = 0.52;
+
+        this.sfxBus = this.ctx.createGain();
+        this.sfxBus.gain.value = 0.72;
+
+        this.warmFilter = this.ctx.createBiquadFilter();
+        this.warmFilter.type = "lowpass";
+        this.warmFilter.frequency.value = 7800;
+
+        this.reverb = this.ctx.createConvolver();
+        this.reverb.buffer = this.createReverbIR(1.15, 3.2);
+        this.reverbWet = this.ctx.createGain();
+        this.reverbWet.gain.value = 0.22;
+
+        this.comp = this.ctx.createDynamicsCompressor();
+        this.comp.threshold.value = -14;
+        this.comp.ratio.value = 3;
+
+        this.recordDest = this.ctx.createMediaStreamDestination();
+
+        this.bgmBus.connect(this.warmFilter);
+        this.bgmBus.connect(this.reverb);
+        this.sfxBus.connect(this.warmFilter);
+        this.sfxBus.connect(this.reverb);
+
+        this.reverb.connect(this.reverbWet);
+        this.reverbWet.connect(this.master);
+        this.warmFilter.connect(this.master);
+        this.master.connect(this.comp);
+        this.comp.connect(this.ctx.destination);
+        this.comp.connect(this.recordDest);
+      }
+
+      createReverbIR(seconds, decay) {
+        const rate = this.ctx.sampleRate;
+        const len = Math.floor(rate * seconds);
+        const buf = this.ctx.createBuffer(2, len, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * 0.45;
+        }
+        return buf;
+      }
+
+      wake() {
+        this.init();
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      }
+
+      setVolume(v) {
+        this.volume = v;
+        if (this.master && this.ctx) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
+      }
+
+      setDuck(ducked) {
+        if (!this.bgmBus || !this.ctx) return;
+        this.bgmBus.gain.setTargetAtTime(ducked ? 0.16 : 0.52, this.ctx.currentTime, 0.15);
+      }
+
+      setBgm(on) {
+        this.bgmOn = on;
+        if (on) { this.wake(); this.startBGM(); }
+        else { this.stopBGM(); }
+      }
+
+      playStrum(freqs, startTime, vol, dur = 0.52) {
+        if (!this.ctx) return;
+        freqs.forEach((freq, idx) => {
+          const t = startTime + idx * 0.016;
+          const osc = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const lp = this.ctx.createBiquadFilter();
+          const g = this.ctx.createGain();
+          const g2 = this.ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t);
+          osc2.type = "sine"; osc2.frequency.setValueAtTime(freq * 2, t);
+          g2.gain.value = 0.22;
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(Math.min(5400, freq * 6.5), t);
+          lp.frequency.exponentialRampToValueAtTime(Math.max(900, freq * 2.1), t + dur);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.009);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(lp); osc2.connect(g2); g2.connect(lp);
+          lp.connect(g); g.connect(this.bgmBus);
+          osc.start(t); osc2.start(t);
+          osc.stop(t + dur + 0.03); osc2.stop(t + dur + 0.03);
+        });
+      }
+
+      playMarimba(freq, startTime, vol) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        const gOver = this.ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, startTime);
+        overtone.type = "triangle"; overtone.frequency.setValueAtTime(freq * 4, startTime);
+        gOver.gain.setValueAtTime(vol * 0.16, startTime);
+        gOver.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.09);
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.42);
+        osc.connect(g); overtone.connect(gOver); gOver.connect(this.bgmBus);
+        g.connect(this.bgmBus);
+        osc.start(startTime); overtone.start(startTime);
+        osc.stop(startTime + 0.46); overtone.stop(startTime + 0.12);
+      }
+
+      playBass(freq, startTime, dur, vol) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const lp = this.ctx.createBiquadFilter();
+        const g = this.ctx.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, startTime);
+        lp.type = "lowpass"; lp.frequency.value = 460;
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+        osc.connect(lp); lp.connect(g); g.connect(this.bgmBus);
+        osc.start(startTime); osc.stop(startTime + dur + 0.03);
+      }
+
+      playKick(startTime, vol) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(135, startTime);
+        osc.frequency.exponentialRampToValueAtTime(48, startTime + 0.095);
+        g.gain.setValueAtTime(vol, startTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.16);
+        osc.connect(g); g.connect(this.bgmBus);
+        osc.start(startTime); osc.stop(startTime + 0.18);
+      }
+
+      playClap(startTime, vol) {
+        if (!this.ctx) return;
+        [0, 0.011].forEach((offset, idx) => {
+          const t = startTime + offset;
+          const len = Math.floor(this.ctx.sampleRate * 0.075);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
+          const src = this.ctx.createBufferSource(); src.buffer = buf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass"; bp.frequency.value = idx === 0 ? 1850 : 2500; bp.Q.value = 1.4;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(vol * (idx === 0 ? 0.85 : 1), t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+          src.connect(bp); bp.connect(g); g.connect(this.bgmBus); src.start(t);
+        });
+      }
+
+      playShaker(startTime, vol) {
+        if (!this.ctx) return;
+        const len = Math.floor(this.ctx.sampleRate * 0.04);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const hp = this.ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5400;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, startTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.038);
+        src.connect(hp); hp.connect(g); g.connect(this.bgmBus); src.start(startTime);
+      }
+
+      startBGM() {
+        if (this.bgmTimer) return;
+        // Bright Upbeat Sunday Morning Groove in G Major (116 BPM -> eighth note = 258ms)
+        const bars = [
+          { bass: 98.00, bassUp: 196.00, chord: [293.66, 392.00, 493.88, 587.33], melody: [783.99, null, 880.00, 987.77, null, 1174.66, 987.77, 880.00] },
+          { bass: 92.50, bassUp: 185.00, chord: [293.66, 369.99, 440.00, 587.33], melody: [739.99, null, 880.00, 1174.66, null, 987.77, 880.00, 739.99] },
+          { bass: 82.41, bassUp: 164.81, chord: [329.63, 392.00, 493.88, 587.33], melody: [659.25, null, 783.99, 987.77, 1174.66, null, 987.77, 783.99] },
+          { bass: 130.81, bassUp: 196.00, chord: [261.63, 329.63, 392.00, 587.33], melody: [783.99, 880.00, 987.77, null, 1174.66, 987.77, 880.00, null] }
+        ];
+        const tickBgm = () => {
+          if (!this.bgmOn || !this.ctx || (isPaused && !isExporting)) return;
+          const t = this.ctx.currentTime + 0.025;
+          const barIdx = Math.floor(this.step / 8) % bars.length;
+          const b = this.step % 8;
+          const bar = bars[barIdx];
+
+          if (b === 0 || b === 4 || b === 5) this.playKick(t, b === 5 ? 0.14 : 0.22);
+          if (b === 2 || b === 6) this.playClap(t, 0.085);
+          this.playShaker(t, b % 2 === 0 ? 0.028 : 0.018);
+
+          if (b === 0) this.playBass(bar.bass, t, 0.45, 0.22);
+          else if (b === 3) this.playBass(bar.bassUp, t, 0.24, 0.14);
+          else if (b === 4) this.playBass(bar.bass, t, 0.42, 0.19);
+          else if (b === 7) this.playBass(bar.bassUp, t, 0.22, 0.13);
+
+          if (b === 0) this.playStrum(bar.chord, t, 0.048, 0.55);
+          else if (b === 3) this.playStrum(bar.chord, t, 0.036, 0.32);
+          else if (b === 6) this.playStrum(bar.chord, t, 0.042, 0.42);
+
+          if (bar.melody[b]) this.playMarimba(bar.melody[b], t, 0.068);
+          this.step++;
+        };
+        tickBgm();
+        this.bgmTimer = setInterval(tickBgm, 258);
+      }
+
+      stopBGM() {
+        if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+      }
+
+      playTone(freq, delay, dur, vol, type = "sine", freqEnd = null) {
+        if (!this.sfxOn || !this.ctx) return;
+        const t = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g); g.connect(this.sfxBus);
+        osc.start(t); osc.stop(t + dur + 0.03);
+      }
+
+      playWhoosh() {
+        if (!this.sfxOn || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const len = Math.floor(this.ctx.sampleRate * 0.28);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass";
+        bp.frequency.setValueAtTime(320, t);
+        bp.frequency.exponentialRampToValueAtTime(1100, t + 0.14);
+        bp.frequency.exponentialRampToValueAtTime(420, t + 0.28);
+        bp.Q.value = 1.4;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.075, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.27);
+        src.connect(bp); bp.connect(g); g.connect(this.sfxBus); src.start(t);
+      }
+
+      clearSceneSfx() {
+        this.sfxTimeouts.forEach((id) => clearTimeout(id));
+        this.sfxTimeouts = [];
+      }
+
+      triggerSceneSfx(sceneIdx, withWhoosh = true) {
+        this.clearSceneSfx();
+        if (!this.sfxOn || !this.ctx) return;
+        if (withWhoosh) this.playWhoosh();
+        const schedule = (ms, fn) => {
+          const id = setTimeout(() => { if (this.sfxOn && (!isPaused || isExporting)) fn(); }, ms);
+          this.sfxTimeouts.push(id);
+        };
+        if (sceneIdx === 0) {
+          schedule(360, () => { this.playTone(783.99, 0, 0.22, 0.11); this.playTone(1046.5, 0.08, 0.35, 0.12); });
+          schedule(1380, () => { this.playTone(587.33, 0, 0.18, 0.09, "triangle"); this.playTone(880, 0.07, 0.28, 0.1); });
+        } else if (sceneIdx === 1) {
+          schedule(300, () => { this.playTone(880, 0, 0.25, 0.1); this.playTone(1174.66, 0.09, 0.35, 0.09); });
+          schedule(1360, () => { this.playTone(523.25, 0, 0.2, 0.09, "triangle"); this.playTone(659.25, 0.07, 0.22, 0.09, "triangle"); this.playTone(783.99, 0.14, 0.36, 0.11); });
+        } else if (sceneIdx === 2) {
+          schedule(360, () => [587.33, 739.99, 783.99, 987.77, 1174.66].forEach((f, i) => this.playTone(f, i * 0.045, 0.55, 0.085)));
+        } else if (sceneIdx === 3) {
+          schedule(360, () => this.playTone(440, 0, 0.12, 0.11, "sine", 740));
+          schedule(1380, () => { this.playTone(587.33, 0, 0.11, 0.1, "sine", 987.77); this.playTone(987.77, 0.09, 0.25, 0.1); });
+        } else if (sceneIdx === 4) {
+          schedule(380, () => [587.33, 783.99, 880, 987.77, 1567.98].forEach((f, i) => this.playTone(f, i * 0.045, 0.5, 0.075)));
+          schedule(1420, () => [392.00, 493.88, 587.33, 783.99].forEach((f, i) => this.playTone(f, i * 0.03, 0.85, 0.07, "triangle")));
+        }
+      }
+    }
+
+    const audio = new StudioAudioEngine();
+
+    let lang = "en";
+    let currentScene = 2;
+    let elapsed = 0;
+    let isPaused = false;
+    let isExporting = false;
+    let lastTs = null;
+
+    const DURATIONS = [5000, 5000, 6200, 5200, 5400];
+
+    const root = document.getElementById("playerRoot");
+    const stageFrame = document.getElementById("stageFrame");
+    const sceneEls = Array.from(document.querySelectorAll(".scene-layer"));
+    const fills = Array.from(document.querySelectorAll(".seg-fill"));
+    const tracks = Array.from(document.querySelectorAll(".seg-track"));
+    const inChurch = document.getElementById("inChurch");
+    const inPastor = document.getElementById("inPastor");
+    const inGuest = document.getElementById("inGuest");
+    const btnBgm = document.getElementById("btnBgm");
+    const btnSfx = document.getElementById("btnSfx");
+    const soundPrompt = document.getElementById("soundPrompt");
+    const volSlider = document.getElementById("volSlider");
+    const volLabel = document.getElementById("volLabel");
+
+    function updateAudioUI() {
+      btnBgm.textContent = audio.bgmOn ? "🎵 BGM ON" : "🎵 BGM OFF";
+      btnBgm.classList.toggle("on", audio.bgmOn);
+      btnSfx.textContent = audio.sfxOn ? "✨ SFX ON" : "✨ SFX OFF";
+      btnSfx.classList.toggle("on", audio.sfxOn);
+      soundPrompt.classList.toggle("hidden-pill", audio.bgmOn);
+    }
+
+    btnBgm.addEventListener("click", () => {
+      audio.setBgm(!audio.bgmOn);
+      if (audio.bgmOn) audio.triggerSceneSfx(currentScene, false);
+      updateAudioUI();
+    });
+    btnSfx.addEventListener("click", () => {
+      audio.wake();
+      audio.sfxOn = !audio.sfxOn;
+      if (audio.sfxOn) audio.playTone(784, 0, 0.16, 0.1);
+      updateAudioUI();
+    });
+    soundPrompt.addEventListener("click", () => {
+      audio.setBgm(true);
+      audio.sfxOn = true;
+      audio.triggerSceneSfx(currentScene, false);
+      updateAudioUI();
+    });
+    volSlider.addEventListener("input", () => {
+      const v = Number(volSlider.value);
+      volLabel.textContent = v + "%";
+      audio.setVolume(v / 100);
+    });
+
+    function getCopy() {
+      const ch = inChurch.value.trim() || (lang === "kr" ? "은혜교회" : "Grace Church");
+      const pa = inPastor.value.trim() || (lang === "kr" ? "댄 밀러 담임목사" : "Pastor Dan Miller");
+      const gu = inGuest.value.trim() || (lang === "kr" ? "샘" : "Sam");
+
+      if (lang === "kr") {
+        return {
+          scenes: [
+            { time: "주일 오전 9:45", caption: `처음 방문한 ${gu}님이 종이 카드 대신 12초 만에 QR로 간편하게 체크인합니다.` },
+            { time: "주일 오전 9:46", caption: `환영팀에게 즉시 알림이 전송되어, 따뜻한 커피와 함께 이름으로 반겨줍니다.` },
+            { time: "주일 오전 11:01", caption: `${gu}님이 집에 도착하기도 전에, ${pa}님의 1분 환영 영상이 먼저 도착해 있습니다.` },
+            { time: "화요일 오후 2:00", caption: `주중에는 부담 없는 개인 메시지로 소그룹과 티타임을 원탭으로 연결합니다.` },
+            { time: "다음 주일", caption: `다음 주일, ${gu}님은 낯선 손님이 아니라 이미 가족 같은 마음으로 돌아옵니다.` }
+          ],
+          cards: {
+            c1Title: `✓ ${ch} 새가족 체크인`, c1Sub: `${gu}님 방문 등록 완료 · 12초`, c1Cta: `☕ 웰컴 커피 쿠폰 자동 발송`,
+            c2Badge: `⚡ 환영팀 알림 · 로비 A`, c2Title: `새가족 ${gu}님 도착`, c2Sub: `환영팀이 따뜻한 커피와 함께 맞이함`, c2Cta: `● 1분 42초 내 대면 환영`,
+            c3Title: pa, c3Sub: `${gu}님, 오늘 함께 예배드려 정말 기뻤어요`, c3Cta: `▶ 1분 환영 영상 보기 · 1:02`,
+            c4Title: `${ch} 케어 · 48시간 안부`, c4Sub: `"${gu}님, 주일에 반가웠어요! 이번 주 편하실 때 커피 한잔 어떠세요?"`, c4Reply: `✓ "네! 목요일 좋아요 🙌"`, c4Group: `청년 소그룹 원탭 연결 완료`,
+            c5Title: `💛 ${gu}님 재방문! (2회차)`, c5Sub: `친구와 함께 방문 · 이미 가족 같은 소속감`, c5MetricLabel: `새가족 2회차 재방문율`, c5MetricSub: `정착률 상승`,
+            modalHeader: `${pa} · 1분 환영 영상`, modalQuote: `"${gu}님, 오늘 함께 예배드려 정말 반가웠어요! 이번 주 편하실 때 차 한잔 나누고 싶으시면 답장만 남겨주세요."`
+          }
+        };
+      }
+      return {
+        scenes: [
+          { time: "Sunday 9:45", caption: `${gu} visits for the first time and checks in via QR in 12 seconds—no clipboards.` },
+          { time: "Sunday 9:46", caption: `The welcome team gets an instant alert so ${gu} is greeted by name with warm coffee.` },
+          { time: "Sunday 11:01", caption: `Before ${gu} gets home, a one-minute hello from the pastor is waiting.` },
+          { time: "Tuesday 2:00", caption: `Mid-week, a warm personal message invites ${gu} to coffee or a small group in one tap.` },
+          { time: "Next Sunday", caption: `Next Sunday, ${gu} walks back in—not as a visitor, but already feeling like family.` }
+        ],
+        cards: {
+          c1Title: `✓ ${ch} Check-In`, c1Sub: `${gu} checked in · 12 sec`, c1Cta: `☕ Welcome coffee pass sent`,
+          c2Badge: `⚡ Host Alert · Lobby A`, c2Title: `First-time guest ${gu}`, c2Sub: `Greeted by Sarah with coffee`, c2Cta: `● Connected in 1m 42s`,
+          c3Title: pa, c3Sub: `So glad you were with us, ${gu}`, c3Cta: `▶ Watch my welcome video · 1:02`,
+          c4Title: `${ch} Care · 48h Check-In`, c4Sub: `"Hey ${gu}! Loved meeting you Sunday — coffee this week?"`, c4Reply: `✓ "Yes! Thursday works 🙌"`, c4Group: `Joined Young Adults · 1 tap`,
+          c5Title: `💛 ${gu} is back! (2nd Visit)`, c5Sub: `Brought a friend · Already feels home`, c5MetricLabel: `2ND-TIME GUEST RETURN`, c5MetricSub: `Higher retention`,
+          modalHeader: `${pa} · Welcome Video`, modalQuote: `"Hey ${gu}! So glad you joined us today. If you ever want to grab coffee this week, just tap reply!"`
+        }
+      };
+    }
+
+    function applyCopy() {
+      const data = getCopy();
+      document.getElementById("timePill").textContent = data.scenes[currentScene].time;
+      document.getElementById("captionText").textContent = data.scenes[currentScene].caption;
+      Object.entries(data.cards).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
+    }
+
+    function goToScene(idx, withWhoosh = true) {
+      currentScene = ((idx % 5) + 5) % 5;
+      elapsed = 0;
+      sceneEls.forEach((el, i) => {
+        el.classList.remove("scene-active");
+        void el.offsetWidth;
+        if (i === currentScene) el.classList.add("scene-active");
+      });
+      fills.forEach((f, i) => { f.style.width = i < currentScene ? "100%" : "0%"; });
+      applyCopy();
+      audio.triggerSceneSfx(currentScene, withWhoosh);
+    }
+
+    function setPaused(p) {
+      isPaused = p;
+      root.classList.toggle("is-paused", isPaused);
+      document.getElementById("playPauseBtn").textContent = isPaused ? "▶" : "❚❚";
+      if (!isPaused) lastTs = performance.now();
+    }
+
+    // Real-time VFX Canvas
+    const canvas = document.getElementById("vfxCanvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(stageFrame.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.round(stageFrame.clientHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const motes = Array.from({ length: 24 }, () => ({
+      x: Math.random(), y: Math.random(), r: 1.4 + Math.random() * 2.4,
+      vx: (Math.random() - 0.35) * 0.012, vy: -0.008 - Math.random() * 0.014, phase: Math.random() * 6.28
+    }));
+    const steam = Array.from({ length: 9 }, (_, i) => ({ t: i / 9, drift: (Math.random() - 0.5) * 14, size: 7 + Math.random() * 7 }));
+    let vfxTime = 0;
+
+    function renderVFX(targetCtx, w, h, sceneIdx, t, dtSec) {
+      const rayA = 0.06 + Math.sin(t * 1.1) * 0.025;
+      const g = targetCtx.createLinearGradient(w * 0.85, 0, w * 0.25, h);
+      g.addColorStop(0, `rgba(255, 232, 160, ${rayA * 1.8})`);
+      g.addColorStop(1, "rgba(255, 232, 160, 0)");
+      targetCtx.fillStyle = g;
+      targetCtx.beginPath();
+      targetCtx.moveTo(w * 0.62, 0); targetCtx.lineTo(w * 0.96, 0);
+      targetCtx.lineTo(w * 0.56, h); targetCtx.lineTo(w * 0.16, h);
+      targetCtx.closePath(); targetCtx.fill();
+
+      motes.forEach((m) => {
+        if (dtSec > 0) {
+          m.x += m.vx * dtSec; m.y += m.vy * dtSec;
+          if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+        }
+        const a = 0.24 + 0.24 * Math.sin(t * 1.8 + m.phase);
+        targetCtx.beginPath(); targetCtx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        targetCtx.fillStyle = `rgba(255, 248, 220, ${a})`; targetCtx.fill();
+      });
+
+      if (sceneIdx === 0) {
+        for (let k = 0; k < 2; k++) {
+          const p = (t * 0.55 + k * 0.5) % 1;
+          targetCtx.beginPath(); targetCtx.arc(w * 0.545, h * 0.60, 10 + p * 44, 0, Math.PI * 2);
+          targetCtx.strokeStyle = `rgba(242, 100, 48, ${(1 - p) * 0.65})`; targetCtx.lineWidth = 2.5; targetCtx.stroke();
+        }
+      } else if (sceneIdx === 2) {
+        const px = w * 0.425, py = h * 0.455, r = 46 + Math.sin(t * 2.8) * 8;
+        const pg = targetCtx.createRadialGradient(px, py, 2, px, py, r);
+        pg.addColorStop(0, "rgba(180,240,255,0.36)"); pg.addColorStop(1, "rgba(255,238,195,0)");
+        targetCtx.fillStyle = pg; targetCtx.beginPath(); targetCtx.arc(px, py, r, 0, Math.PI * 2); targetCtx.fill();
+        drawSteamTo(targetCtx, w * 0.745, h * 0.76, dtSec);
+      } else if (sceneIdx === 1) {
+        drawSteamTo(targetCtx, w * 0.42, h * 0.54, dtSec);
+      } else if (sceneIdx === 3) {
+        drawSteamTo(targetCtx, w * 0.545, h * 0.73, dtSec);
+      }
+    }
+
+    function drawSteamTo(targetCtx, ox, oy, dtSec) {
+      steam.forEach((p) => {
+        if (dtSec > 0) { p.t += dtSec * 0.36; if (p.t > 1) p.t -= 1; }
+        const y = oy - p.t * 42;
+        const x = ox + Math.sin(p.t * 5 + p.drift) * 6;
+        const r = p.size * (0.55 + p.t);
+        const a = Math.sin(p.t * Math.PI) * 0.25;
+        const sg = targetCtx.createRadialGradient(x, y, 0, x, y, r);
+        sg.addColorStop(0, `rgba(255,255,255,${a})`); sg.addColorStop(1, "rgba(255,255,255,0)");
+        targetCtx.fillStyle = sg; targetCtx.beginPath(); targetCtx.arc(x, y, r, 0, Math.PI * 2); targetCtx.fill();
+      });
+    }
+
+    function tick(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(80, ts - lastTs);
+      lastTs = ts;
+      if (!isPaused) vfxTime += dt / 1000;
+      ctx.clearRect(0, 0, stageFrame.clientWidth, stageFrame.clientHeight);
+      renderVFX(ctx, stageFrame.clientWidth, stageFrame.clientHeight, currentScene, vfxTime, isPaused ? 0 : dt / 1000);
+      if (!isPaused) {
+        elapsed += dt;
+        fills[currentScene].style.width = Math.min(100, (elapsed / DURATIONS[currentScene]) * 100) + "%";
+        if (elapsed >= DURATIONS[currentScene]) goToScene(currentScene + 1, true);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById("playPauseBtn").addEventListener("click", () => setPaused(!isPaused));
+    tracks.forEach((tr) => tr.addEventListener("click", () => goToScene(Number(tr.dataset.idx), true)));
+    [inChurch, inPastor, inGuest].forEach((inp) => inp.addEventListener("input", applyCopy));
+
+    document.getElementById("btnEn").addEventListener("click", () => {
+      lang = "en";
+      inChurch.value = "Grace Church"; inPastor.value = "Pastor Dan Miller"; inGuest.value = "Sam";
+      document.getElementById("btnEn").classList.add("active");
+      document.getElementById("btnKr").classList.remove("active");
+      applyCopy();
+    });
+    document.getElementById("btnKr").addEventListener("click", () => {
+      lang = "kr";
+      inChurch.value = "은혜교회"; inPastor.value = "댄 밀러 담임목사"; inGuest.value = "샘";
+      document.getElementById("btnKr").classList.add("active");
+      document.getElementById("btnEn").classList.remove("active");
+      applyCopy();
+    });
+
+    const modal = document.getElementById("videoModal");
+    document.getElementById("openVideoBtn").addEventListener("click", () => {
+      audio.setBgm(true); updateAudioUI();
+      audio.setDuck(true);
+      setPaused(true); modal.classList.add("open");
+    });
+    document.getElementById("closeVideoBtn").addEventListener("click", () => {
+      modal.classList.remove("open"); audio.setDuck(false); setPaused(false);
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) { modal.classList.remove("open"); audio.setDuck(false); setPaused(false); }
+    });
+
+    // =========================================================================
+    // 1-CLICK HD PROMO VIDEO + AUDIO EXPORTER (1280x720 .webm with BGM + SFX!)
+    // =========================================================================
+    const exportBtn = document.getElementById("exportBtn");
+    const exportStatus = document.getElementById("exportStatus");
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    exportBtn.addEventListener("click", async () => {
+      if (typeof MediaRecorder === "undefined") {
+        exportStatus.textContent = "이 브라우저는 MediaRecorder 녹화를 지원하지 않습니다. Chrome에서 열어주세요.";
+        return;
+      }
+      exportBtn.disabled = true;
+      isExporting = true;
+      const prevBgm = audio.bgmOn;
+      audio.setBgm(true);
+      audio.sfxOn = true;
+      audio.step = 0;
+      updateAudioUI();
+      exportStatus.textContent = "🎵 BGM·효과음 포함 1280×720 HD 영상 렌더링 중... (약 21초)";
+
+      const imgs = Array.from(document.querySelectorAll(".scene-art"));
+      const pastorImg = document.querySelector("#openVideoBtn img");
+      const copy = getCopy();
+
+      const recCanvas = document.createElement("canvas");
+      recCanvas.width = 1280;
+      recCanvas.height = 720;
+      const rc = recCanvas.getContext("2d");
+
+      const videoStream = recCanvas.captureStream(30);
+      const tracksOut = [...videoStream.getVideoTracks()];
+      if (audio.recordDest) tracksOut.push(...audio.recordDest.stream.getAudioTracks());
+      const combinedStream = new MediaStream(tracksOut);
+
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+        ? "video/webm;codecs=vp9,opus"
+        : "video/webm";
+      const recorder = new MediaRecorder(combinedStream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      const donePromise = new Promise((resolve) => { recorder.onstop = resolve; });
+
+      recorder.start();
+
+      const sceneMs = 4200;
+      const totalMs = sceneMs * 5;
+      const startTime = performance.now();
+      let lastExportIdx = -1;
+
+      function drawExportFrame() {
+        const now = performance.now() - startTime;
+        if (now >= totalMs) {
+          recorder.stop();
+          return;
+        }
+        const idx = Math.min(4, Math.floor(now / sceneMs));
+        if (idx !== lastExportIdx) {
+          lastExportIdx = idx;
+          audio.triggerSceneSfx(idx, idx > 0);
+        }
+        const localT = (now - idx * sceneMs) / sceneMs;
+
+        rc.fillStyle = "#FFFDF8";
+        rc.fillRect(0, 0, 1280, 720);
+
+        const sx = 64, sy = 36, sw = 1152, sh = 540;
+        rc.fillStyle = "#1A1E3A";
+        roundRect(rc, sx + 10, sy + 12, sw, sh, 26); rc.fill();
+
+        rc.save();
+        roundRect(rc, sx, sy, sw, sh, 26); rc.clip();
+
+        const img = imgs[idx];
+        const zoom = idx === 4 ? (1.08 - localT * 0.06) : (1.01 + localT * 0.07);
+        const dw = sw * zoom, dh = sh * zoom;
+        const dx = sx - (dw - sw) * (0.45 + localT * 0.15);
+        const dy = sy - (dh - sh) * 0.5;
+        rc.drawImage(img, dx, dy, dw, dh);
+
+        rc.save(); rc.translate(sx, sy);
+        renderVFX(rc, sw, sh, idx, now / 1000, 0.033);
+        rc.restore();
+
+        const pop = Math.min(1, Math.max(0, (localT - 0.08) / 0.14));
+        const ease = 1 - Math.pow(1 - pop, 3);
+        if (pop > 0) {
+          const cw = 430, ch = 128, cx = sx + sw - cw - 28, cy = sy + 28 + (1 - ease) * 22;
+          rc.globalAlpha = ease;
+          rc.fillStyle = "#1A1E3A"; roundRect(rc, cx + 6, cy + 7, cw, ch, 18); rc.fill();
+          rc.fillStyle = "#FFFFFF"; roundRect(rc, cx, cy, cw, ch, 18); rc.fill();
+          rc.lineWidth = 3.5; rc.strokeStyle = "#1A1E3A"; rc.stroke();
+
+          const titles = [copy.cards.c1Title, copy.cards.c2Title, copy.cards.c3Title, copy.cards.c4Title, copy.cards.c5Title];
+          const subs   = [copy.cards.c1Sub,   copy.cards.c2Sub,   copy.cards.c3Sub,   copy.cards.c4Sub,   copy.cards.c5Sub];
+          const ctas   = [copy.cards.c1Cta,   copy.cards.c2Cta,   copy.cards.c3Cta,   copy.cards.c4Reply, "↗ 3.4× Return Rate"];
+
+          let tx = cx + 22;
+          if (idx === 2 && pastorImg.complete) {
+            rc.save(); rc.beginPath(); rc.arc(cx + 46, cy + 48, 26, 0, Math.PI * 2); rc.clip();
+            rc.drawImage(pastorImg, cx + 20, cy + 22, 52, 52); rc.restore();
+            rc.beginPath(); rc.arc(cx + 46, cy + 48, 26, 0, Math.PI * 2);
+            rc.lineWidth = 2.5; rc.strokeStyle = "#1A1E3A"; rc.stroke();
+            tx = cx + 84;
+          }
+          rc.fillStyle = "#1A1E3A"; rc.font = "800 20px system-ui, sans-serif"; rc.fillText(titles[idx], tx, cy + 42);
+          rc.fillStyle = "#4A5072"; rc.font = "600 16px system-ui, sans-serif"; rc.fillText(subs[idx].slice(0, 40), tx, cy + 70);
+          rc.fillStyle = "#F26430"; rc.font = "800 17px system-ui, sans-serif"; rc.fillText(ctas[idx], cx + 22, cy + 106);
+          rc.globalAlpha = 1;
+        }
+        rc.restore();
+
+        roundRect(rc, sx, sy, sw, sh, 26); rc.lineWidth = 4; rc.strokeStyle = "#1A1E3A"; rc.stroke();
+
+        rc.fillStyle = "#1A1E3A"; roundRect(rc, 64, 604, 178, 42, 21); rc.fill();
+        rc.fillStyle = "#FFFFFF"; rc.font = "800 18px system-ui, sans-serif"; rc.fillText(copy.scenes[idx].time, 86, 631);
+        rc.fillStyle = "#1A1E3A"; rc.font = "800 24px system-ui, sans-serif"; rc.fillText(copy.scenes[idx].caption, 262, 633);
+
+        for (let i = 0; i < 5; i++) {
+          const bx = 64 + i * 234, bw = 220;
+          rc.fillStyle = "#E4E6F0"; roundRect(rc, bx, 672, bw, 10, 5); rc.fill();
+          const fillW = i < idx ? bw : (i === idx ? bw * localT : 0);
+          if (fillW > 0) { rc.fillStyle = "#F26430"; roundRect(rc, bx, 672, Math.max(8, fillW), 10, 5); rc.fill(); }
+        }
+
+        requestAnimationFrame(drawExportFrame);
+      }
+
+      requestAnimationFrame(drawExportFrame);
+      await donePromise;
+
+      isExporting = false;
+      if (!prevBgm) { audio.setBgm(false); updateAudioUI(); }
+
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "church-welcome-promo-hd-audio.webm";
+      a.click();
+      URL.revokeObjectURL(url);
+
+      exportBtn.disabled = false;
+      exportStatus.textContent = "✅ BGM + 효과음이 포함된 HD 홍보영상(church-welcome-promo-hd-audio.webm)이 다운로드되었습니다!";
+    });
+
+    updateAudioUI();
+    goToScene(2, false);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

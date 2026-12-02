@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guest Welcome System — Set It Up Once. Every New Guest Hears From You.</title>
+  <meta name="description" content="We build your church a done-for-you guest welcome system inside your own Google account. Paid once ($99 Founding Church Price). No monthly bill." />
+  <style>
+    :root {
+      --cream: #FFFDF8;
+      --cream-warm: #F8F2E6;
+      --ink: #1A1E3A;
+      --ink-soft: #4B5170;
+      --coral: #F26430;
+      --coral-hover: #DE511D;
+      --teal: #1294A0;
+      --gold: #F8C537;
+      --green: #2EB67D;
+      --line: #E6DFD2;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Editorial Neo-Brutalist Primitives */
+    .neo-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 6px 0 var(--ink);
+    }
+    .neo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      border: 2.5px solid var(--ink);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .neo-btn-primary {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 4px 5px 0 var(--ink);
+    }
+    .neo-btn-primary:hover {
+      background: var(--coral-hover);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 6.5px 0 var(--ink);
+    }
+    .neo-btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 4px 5px 0 var(--ink);
+    }
+    .neo-btn-secondary:hover {
+      background: #FFF6EE;
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 6.5px 0 var(--ink);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #FFF4E5;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 18px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 18.5px;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--coral);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2.5px 3px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-actions .neo-btn { padding: 9px 15px; font-size: 13.5px; }
+    @media (max-width: 1020px) { .nav-links { display: none; } }
+
+    /* HERO */
+    .hero {
+      padding: 48px 0 56px;
+      background: radial-gradient(circle at 84% 22%, rgba(248, 197, 55, 0.16), transparent 45%),
+                  radial-gradient(circle at 12% 78%, rgba(18, 148, 160, 0.08), transparent 42%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
+    .hero h1 {
+      margin: 16px 0 14px;
+      font-size: clamp(34px, 4.2vw, 50px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .hero h1 .highlight { color: var(--coral); }
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .tagline-callout {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      background: #FFF3D6;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 13px;
+      margin-bottom: 22px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .founding-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 3 Pillars under Hero */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    @media (max-width: 840px) { .pillars-grid { grid-template-columns: 1fr; } }
+    .pillar-card {
+      padding: 22px 24px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 4px 5px 0 var(--ink);
+    }
+    .pillar-num {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--ink); color: #fff; font-weight: 900; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .pillar-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
+    .pillar-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); font-weight: 500; }
+
+    /* ==============================================================
+       HERO 5-SCENE MOTION VIDEO PLAYER (+ UPBEAT BGM & SFX)
+       ============================================================== */
+    .video-shell { width: 100%; }
+    .video-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; gap: 10px;
+    }
+    .scene-status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 800;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 999px; background: var(--coral);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
+
+    .mini-ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .mini-pill-btn {
+      padding: 5px 10px; border-radius: 8px; border: 2px solid var(--ink);
+      background: #FFFFFF; color: var(--ink); font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .mini-pill-btn.accent { background: var(--coral); color: #FFFFFF; }
+    .mini-pill-btn.active-dark { background: var(--ink); color: #FFFFFF; }
+
+    .stage-frame {
+      position: relative;
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 7px 8px 0 var(--ink);
+      overflow: hidden;
+      background: var(--ink);
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .scene-layer {
+      position: absolute; inset: 0; opacity: 0; pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1); overflow: hidden;
+    }
+    .scene-layer.scene-active { opacity: 1; pointer-events: auto; z-index: 2; }
+    .scene-art {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform;
+    }
+    @keyframes camPushRight { 0% { transform: scale(1.01) translate3d(0,0,0); } 100% { transform: scale(1.08) translate3d(-1.6%,-0.8%,0); } }
+    @keyframes camCozyZoom  { 0% { transform: scale(1.005) translate3d(0,0,0); } 100% { transform: scale(1.065) translate3d(0.8%,-0.7%,0); } }
+    @keyframes camGlideWarm { 0% { transform: scale(1.02) translate3d(0.8%,0.4%,0); } 100% { transform: scale(1.085) translate3d(-1%,-0.6%,0); } }
+    @keyframes camDriftLeft { 0% { transform: scale(1.02) translate3d(-0.8%,0,0); } 100% { transform: scale(1.08) translate3d(1%,-0.8%,0); } }
+    @keyframes camRevealOut { 0% { transform: scale(1.085) translate3d(-0.8%,-0.6%,0); } 100% { transform: scale(1.01) translate3d(0.4%,0.2%,0); } }
+
+    .scene-active .cam-0 { animation: camPushRight 6.2s ease-out forwards; }
+    .scene-active .cam-1 { animation: camCozyZoom  7.2s ease-out forwards; }
+    .scene-active .cam-2 { animation: camGlideWarm 6.2s ease-out forwards; }
+    .scene-active .cam-3 { animation: camDriftLeft 6.4s ease-out forwards; }
+    .scene-active .cam-4 { animation: camRevealOut 6.6s ease-out forwards; }
+
+    .stage-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(ellipse at 45% 50%, transparent 62%, rgba(26,30,58,0.16) 100%);
+    }
+    #vfxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+    .ui-stack {
+      position: absolute; top: 14px; right: 14px; z-index: 10;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 7px; max-width: 56%;
+    }
+    .motion-card {
+      background: rgba(255,255,255,0.97); border: 2.3px solid var(--ink);
+      border-radius: 14px; box-shadow: 4px 5px 0 var(--ink);
+      padding: 9px 13px; color: var(--ink);
+      opacity: 0; transform: translateY(14px) scale(0.92);
+      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.58s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .pill-chip {
+      background: var(--ink); color: #fff; border-radius: 999px;
+      padding: 5px 11px; font-size: 11px; font-weight: 700;
+      opacity: 0; transform: translateY(10px) scale(0.92);
+      transition: opacity 0.4s ease, transform 0.52s cubic-bezier(0.34,1.56,0.64,1);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .scene-active .beat-1 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.35s; }
+    .scene-active .beat-2 { opacity: 1; transform: translateY(0) scale(1); transition-delay: 1.35s; }
+
+    .shimmer-card { position: relative; overflow: hidden; cursor: pointer; text-align: left; }
+    .shimmer-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(108deg, transparent 32%, rgba(255,255,255,0.65) 50%, transparent 68%);
+      transform: translateX(-130%); animation: shimmerSweep 3.2s ease-in-out 0.9s infinite; pointer-events: none;
+    }
+    @keyframes shimmerSweep { 0% { transform: translateX(-130%); } 45%,100% { transform: translateX(160%); } }
+    @keyframes eqDance { 0%,100% { transform: scaleY(0.28); } 50% { transform: scaleY(1); } }
+    .eq-wrap { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bar { width: 2.5px; height: 10px; border-radius: 2px; background: var(--coral); transform-origin: bottom; animation: eqDance 0.7s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation-delay: 0.16s; height: 12px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.32s; height: 8px; }
+    .eq-bar:nth-child(4) { animation-delay: 0.48s; height: 11px; }
+
+    .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+
+    #soundPrompt {
+      position: absolute; left: 14px; bottom: 14px; z-index: 15;
+      background: rgba(26,30,58,0.92); color: #fff; border: 2px solid #fff;
+      border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25); transition: opacity 0.25s ease;
+    }
+    #soundPrompt:hover { background: var(--coral); }
+    #soundPrompt.hidden-pill { opacity: 0; pointer-events: none; }
+
+    .caption-row { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; min-height: 46px; }
+    .time-pill {
+      background: var(--ink); color: #fff; font-weight: 800; font-size: 12.5px;
+      padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .caption-text { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.38; color: var(--ink); }
+
+    .progress-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    .seg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; flex: 1; }
+    .seg-track { height: 7px; border-radius: 999px; background: #E4E6F0; overflow: hidden; cursor: pointer; }
+    .seg-fill { height: 100%; width: 0%; background: var(--coral); border-radius: 999px; }
+    .ctrl-btn {
+      width: 36px; height: 36px; border-radius: 999px; border: 2.5px solid var(--ink);
+      background: #fff; color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;
+    }
+
+    #videoModal {
+      position: absolute; inset: 0; z-index: 30; background: rgba(20,24,48,0.8);
+      backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    #videoModal.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      width: 86%; max-width: 370px; background: var(--cream); border: 2.5px solid var(--ink);
+      border-radius: 16px; box-shadow: 5px 6px 0 var(--ink); overflow: hidden;
+    }
+
+    /* Sections */
+    section.band { padding: 78px 0; scroll-margin-top: 84px; }
+    section.band-alt { background: var(--cream-warm); border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sec-head h2 {
+      margin: 14px 0 12px; font-size: clamp(28px, 3.3vw, 40px);
+      font-weight: 900; line-height: 1.14; letter-spacing: -0.03em;
+    }
+    .sec-head p { margin: 0; font-size: 16.5px; color: var(--ink-soft); font-weight: 500; }
+
+    /* THE QUIET GOODBYE */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    @media (max-width: 820px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card { padding: 28px; border-radius: 20px; border: 2.5px solid var(--ink); }
+    .compare-old { background: #F3EDE2; box-shadow: 4px 5px 0 rgba(26,30,58,0.22); }
+    .compare-new { background: #FFFFFF; box-shadow: 6px 7px 0 var(--ink); }
+    .timeline-list { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 14px; }
+    .timeline-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; font-weight: 600; }
+    .t-tag {
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap; flex-shrink: 0; margin-top: 2px; min-width: 98px; text-align: center;
+    }
+
+    .outcomes-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px;
+    }
+    @media (max-width: 840px) { .outcomes-row { grid-template-columns: 1fr; } }
+    .outcome-box {
+      padding: 20px 22px; border-radius: 16px; background: #FFFFFF;
+      border: 2px solid var(--ink);
+    }
+    .outcome-box h4 { margin: 0 0 6px; font-size: 16px; font-weight: 900; color: var(--ink); }
+    .outcome-box p { margin: 0; font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+
+    /* INTERACTIVE FIRST TWO WEEKS SCHEDULE */
+    .day-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
+    }
+    .day-tab {
+      padding: 8px 15px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #FFFFFF; color: var(--ink); font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .day-tab.active { background: var(--ink); color: #FFFFFF; box-shadow: 2.5px 3px 0 var(--coral); }
+
+    .twoweek-stage {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    @media (max-width: 780px) { .twoweek-stage { grid-template-columns: 1fr; } }
+
+    .full-schedule-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px;
+    }
+    @media (max-width: 900px) { .full-schedule-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .full-schedule-grid { grid-template-columns: 1fr; } }
+    .mini-day-card {
+      padding: 13px 14px; border-radius: 14px; border: 2px solid var(--line); background: #FFFFFF;
+      cursor: pointer; transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .mini-day-card:hover, .mini-day-card.active {
+      border-color: var(--ink); background: #FFF8EE; transform: translateY(-2px);
+    }
+
+    /* HOW IT FITS TOGETHER (GOOGLE ACCOUNT ARCHITECTURE) */
+    .arch-flow {
+      display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 20px; align-items: stretch;
+    }
+    @media (max-width: 880px) { .arch-flow { grid-template-columns: 1fr; } }
+    .arch-box { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+    .arch-outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 540px) { .arch-outputs { grid-template-columns: 1fr; } }
+    .arch-out-item {
+      background: #FFFDF8; border: 2px solid var(--ink); border-radius: 14px; padding: 14px;
+    }
+
+    /* LIVE SANDBOX + 60s PASTOR SCRIPT */
+    .sandbox-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: start;
+    }
+    @media (max-width: 880px) { .sandbox-grid { grid-template-columns: 1fr; } }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .input-row { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 800; color: var(--ink-soft); margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 2px solid #D4CFC4;
+      font-size: 14px; font-weight: 700; color: var(--ink); background: #FFFDF8; outline: none;
+    }
+    .field input:focus { border-color: var(--ink); background: #fff; }
+    .sim-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sim-step-btn {
+      padding: 9px 8px; border-radius: 10px; border: 2px solid var(--ink);
+      background: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .sim-step-btn.active { background: var(--ink); color: #fff; box-shadow: 2.5px 3px 0 var(--coral); }
+
+    .iphone {
+      width: 316px; margin: 0 auto; background: var(--ink); border-radius: 36px; padding: 12px;
+      border: 3px solid var(--ink); box-shadow: 9px 11px 0 rgba(26,30,58,0.16);
+    }
+    .iphone-screen {
+      background: var(--cream); border-radius: 26px; overflow: hidden; min-height: 430px;
+      display: flex; flex-direction: column;
+    }
+    .iphone-notch {
+      background: var(--ink); color: #fff; padding: 10px 16px 11px;
+      display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700;
+    }
+    .iphone-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .sms-bubble {
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 12px;
+      box-shadow: 3px 3.5px 0 var(--ink);
+    }
+
+    /* SIDE-BY-SIDE TABLE */
+    .table-wrap { overflow-x: auto; }
+    table.comp-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 18px;
+      overflow: hidden; box-shadow: 5px 6px 0 var(--ink);
+    }
+    .comp-table th, .comp-table td {
+      padding: 15px 18px; text-align: left; border-bottom: 1.5px solid var(--line); font-size: 14px;
+    }
+    .comp-table th { background: var(--ink); color: #fff; font-weight: 900; font-size: 14.5px; }
+    .comp-table th.hl-col { background: var(--coral); }
+    .comp-table td.hl-col { background: #FFF8EE; font-weight: 800; color: var(--ink); }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    /* FOUNDER STORY + 4 STEPS */
+    .founder-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; align-items: start; }
+    @media (max-width: 880px) { .founder-grid { grid-template-columns: 1fr; } }
+    .step-row {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+      background: #FFFFFF; border: 2px solid var(--ink); border-radius: 15px;
+    }
+    .step-badge {
+      background: var(--coral); color: #fff; font-weight: 900; font-size: 13px;
+      width: 30px; height: 30px; border-radius: 999px; border: 2px solid var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* PRICING ($99 ONCE) + 3-YEAR SAVINGS */
+    .price-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px; align-items: stretch; }
+    @media (max-width: 880px) { .price-layout { grid-template-columns: 1fr; } }
+    .inc-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; font-weight: 600; }
+    .inc-yes li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+    .inc-no li { color: var(--ink-soft); }
+    .inc-no li::before { content: "✕ "; color: #C0392B; font-weight: 900; }
+
+    .year-row {
+      display: grid; grid-template-columns: 76px 1fr 90px; gap: 12px; align-items: center;
+      margin-bottom: 12px; font-size: 13.5px; font-weight: 800;
+    }
+    .bar-track { height: 26px; background: #EFE9DC; border-radius: 8px; overflow: hidden; position: relative; border: 1.5px solid var(--ink); }
+
+    /* FAQ TABS + ACCORDION */
+    .faq-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .faq-tab {
+      padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer;
+    }
+    .faq-tab.active { background: var(--ink); color: #fff; }
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    details.faq-item {
+      background: #FFFFFF; border: 2px solid var(--ink); border-radius: 14px; padding: 14px 18px;
+    }
+    details.faq-item summary {
+      font-weight: 800; font-size: 15.5px; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 20px; font-weight: 900; color: var(--coral); }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 10px 0 2px; font-size: 14.5px; color: var(--ink-soft); font-weight: 500; line-height: 1.6; }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: var(--ink); color: #fff; border-radius: 26px; padding: 52px 32px;
+      text-align: center; border: 3px solid var(--ink); box-shadow: 8px 10px 0 var(--coral);
+    }
+
+    footer { padding: 34px 0 46px; border-top: 2px solid var(--line); margin-top: 56px; font-size: 13.5px; color: var(--ink-soft); }
+
+    /* Checkout / Invoice Modal */
+    #checkoutModal {
+      position: fixed; inset: 0; z-index: 100; background: rgba(20,24,48,0.74);
+      backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    #checkoutModal.open { display: flex; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Guest Welcome System — Set It Up Once. Every New Guest Hears From You." />
+  <meta property="og:description" content="Done-for-you church guest welcome system built inside your own Google account. Paid once ($99 Founding Church Price) — no monthly bill." />
+  <meta property="og:url" content="https://leeth85.github.io/guest-welcome-system/" />
+  <meta property="og:image" content="https://leeth85.github.io/guest-welcome-system/assets/scene3_video.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guest Welcome System — Paid Once ($99). No Monthly Bill." />
+  <meta name="twitter:description" content="We build your church a finished guest welcome system inside your own Google account." />
+  <meta name="twitter:image" content="https://leeth85.github.io/guest-welcome-system/assets/scene3_video.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23F26430' stroke='%231A1E3A' stroke-width='4'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white'>✉</text></svg>" />
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">✉</span>
+        <span>Guest Welcome System</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#quiet-goodbye">Why Guests Leave</a>
+        <a href="#two-weeks">The Two Weeks</a>
+        <a href="#how-it-fits">How It Fits</a>
+        <a href="#compare">Compare</a>
+        <a href="#price">Price ($99)</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="./studio.html" class="neo-btn neo-btn-secondary" title="Open Custom Promo Video Exporter">🎬 Studio</a>
+        <button type="button" class="neo-btn neo-btn-primary open-checkout-btn">Get started for $99 →</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO: CLAUDE'S EXACT DONE-FOR-YOU VALUE PROP + OUR 5-SCENE MOTION VIDEO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">⛪ Founding Church Price · First 10 Churches · Paid Once</span>
+          <h1>
+            Set it up once.<br />
+            <span class="highlight">Every new guest hears from you.</span>
+          </h1>
+          <p class="hero-sub">
+            We build your church a guest welcome system and hand it to you finished. From then on, every person who fills out your connect card gets what they need to know from your pastor, at their own pace, every week, for as long as you use it. <strong>You pay once. No monthly bill.</strong>
+          </p>
+          <div class="tagline-callout">We build it. You just use it.</div>
+          <div class="hero-ctas">
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+              <button type="button" class="neo-btn neo-btn-primary open-checkout-btn">Get started for $99 →</button>
+              <button type="button" class="open-invoice-btn" style="background:none;border:none;padding:0;font-size:12px;font-weight:800;color:var(--ink-soft);text-decoration:underline;cursor:pointer;">
+                Need an invoice or paying by church check?
+              </button>
+            </div>
+            <button type="button" id="heroPlayAudioBtn" class="neo-btn neo-btn-secondary">🔊 Watch Story with Music</button>
+            <a href="#two-weeks" class="neo-btn neo-btn-secondary">See the two weeks ↓</a>
+          </div>
+          <div class="founding-note">
+            <span>✓ Runs on your church's own Google account</span>
+            <span>·</span>
+            <span>✓ $99 once (then $249)</span>
+          </div>
+        </div>
+
+        <!-- 5-SCENE MOTION VIDEO ALIGNED 100% TO GUEST WELCOME SYSTEM -->
+        <div class="video-shell" id="playerRoot">
+          <div class="video-topbar">
+            <span class="scene-status-pill">
+              <span class="live-dot"></span>
+              <span id="stageLabel">2 / 5 · Pastor's 1-Minute Video</span>
+            </span>
+            <div class="mini-ctrl-group">
+              <button id="soundToggleBtn" type="button" class="mini-pill-btn accent">🔇 BGM + SFX</button>
+              <button id="restartBtn" type="button" class="mini-pill-btn">↺ Scene 1</button>
+            </div>
+          </div>
+
+          <div class="stage-frame" id="stageFrame">
+            <!-- Scene 1: First Visit Connect Card (Any Church's Ministry Strengths) -->
+            <div class="scene-layer" data-scene="0">
+              <img src="./assets/scene1_arrival.jpg" class="scene-art cam-0" alt="First-time guest filling out QR connect card" />
+              <div class="ui-stack">
+                <div class="motion-card beat-1" style="width: 252px;">
+                  <div style="font-size:12.5px;font-weight:900;">First visit · Your ministries</div>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;font-weight:800;">
+                    <span style="background:#FFF3D6;border:1.5px solid #1A1E3A;padding:2px 7px;border-radius:999px;">✓ Small Groups</span>
+                    <span style="background:#E6F7F8;border:1.5px solid #1A1E3A;padding:2px 7px;border-radius:999px;">✓ Outreach</span>
+                    <span style="background:#2EB67D;color:#fff;padding:2px 7px;border-radius:999px;">Sent</span>
+                  </div>
+                </div>
+                <div class="pill-chip beat-2">🔒 Custom to your church's strengths</div>
+              </div>
+            </div>
+
+            <!-- Scene 2 (HERO): Sunday 11:01 Pastor Dan Miller 1:02 Video -->
+            <div class="scene-layer scene-active" data-scene="1">
+              <img src="./assets/scene3_video.jpg" class="scene-art cam-1" alt="Sam relaxing at home with Pastor Dan's welcome video waiting" />
+              <div class="ui-stack" style="max-width: 58%;">
+                <button id="openVideoBtn" type="button" class="motion-card shimmer-card beat-1" style="width: 268px;">
+                  <div style="display:flex;align-items:center;gap:9px;">
+                    <img src="./assets/pastor_dan.jpg" style="width:36px;height:36px;border-radius:999px;object-fit:cover;border:2px solid #1A1E3A;" alt="Pastor Dan Miller" />
+                    <div style="min-width:0;flex:1;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <span style="font-size:13px;font-weight:900;">Pastor Dan Miller</span>
+                        <span class="eq-wrap"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+                      </div>
+                      <div style="font-size:11.5px;color:#4C5270;">So glad you were with us, Sam</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:7px;padding-top:6px;border-top:1px solid #E8EAF2;font-size:12px;font-weight:900;color:#F26430;">
+                    ▶ Watch my welcome video · 1:02
+                  </div>
+                </button>
+                <div class="pill-chip beat-2">👆 Click card to preview note</div>
+              </div>
+            </div>
+
+            <!-- Scene 3: Monday Morning Team To-Do List -->
+            <div class="scene-layer" data-scene="2">
+              <img src="./assets/scene2_greeting.jpg" class="scene-art cam-2" alt="Church welcome team member following up warmly" />
+              <div class="ui-stack">
+                <div class="motion-card beat-1" style="width: 248px;">
+                  <div style="font-size:12.5px;font-weight:900;">New guest: Sam</div>
+                  <div style="font-size:11.5px;color:#3F4566;margin-top:4px;display:flex;flex-direction:column;gap:2px;font-weight:700;">
+                    <span>✓ Mail a handwritten card</span>
+                    <span>✓ Send pre-written text</span>
+                    <span style="color:#1294A0;">✓ Tell the kids leader</span>
+                  </div>
+                </div>
+                <div class="pill-chip beat-2">📋 Monday summary · Nobody forgets</div>
+              </div>
+            </div>
+
+            <!-- Scene 4: Thursday — Sam Taps "I'm Interested" -->
+            <div class="scene-layer" data-scene="3">
+              <img src="./assets/scene4_midweek.jpg" class="scene-art cam-3" alt="Sam reading helpful church note and tapping I'm interested" />
+              <div class="ui-stack">
+                <div class="motion-card beat-1" style="width: 252px;">
+                  <div style="font-size:12px;font-weight:900;">📸 Photo / ▶ YouTube Ministry Note</div>
+                  <div style="font-size:11.5px;color:#3F4566;margin-top:3px;">Showcases your church's real heart + one clear button:</div>
+                </div>
+                <div class="motion-card beat-2" style="width: 236px; background:#F26430; color:#fff;">
+                  <div style="font-size:11.5px;font-weight:800;">👆 Tapped "I'm interested"</div>
+                  <div style="font-size:10.5px;opacity:0.94;margin-top:2px;">Your ministry leader gets an email right away</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 5: Next Sunday — Welcome Back, Sam! -->
+            <div class="scene-layer" data-scene="4">
+              <img src="./assets/scene5_return.jpg" class="scene-art cam-4" alt="Sam returning next Sunday greeted by name" />
+              <div class="ui-stack">
+                <div class="motion-card beat-1" style="width: 238px;">
+                  <div style="font-size:13px;font-weight:900;">💛 Welcome back, Sam!</div>
+                  <div style="font-size:11.5px;color:#4A5072;margin-top:2px;">Someone already knows his name</div>
+                </div>
+                <div class="pill-chip beat-2">Paid once · $0/mo renewal</div>
+              </div>
+            </div>
+
+            <button id="soundPrompt" type="button">🔊 Tap for upbeat BGM + SFX</button>
+            <div class="stage-vignette"></div>
+            <canvas id="vfxCanvas"></canvas>
+
+            <!-- Interactive 1-Minute Pastor Welcome Video Modal -->
+            <div id="videoModal">
+              <div class="modal-card">
+                <div style="background:#1A1E3A;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
+                  <span>Pastor Dan Miller · Day 0 Welcome Note</span>
+                  <button id="closeVideoBtn" type="button" style="background:none;border:none;color:#fff;font-size:15px;cursor:pointer;">✕</button>
+                </div>
+                <div style="padding:14px;display:flex;align-items:center;gap:14px;">
+                  <img src="./assets/pastor_dan.jpg" style="width:82px;height:82px;border-radius:12px;object-fit:cover;border:2px solid #1A1E3A;" alt="Pastor Dan" />
+                  <div>
+                    <p style="margin:0;font-size:12.5px;font-weight:700;line-height:1.4;color:#1A1E3A;">
+                      "So glad you were with us today, Sam! Reply anytime if you have a question about Sunday school or parking next week."
+                    </p>
+                    <div style="margin-top:10px;font-size:11.5px;font-family:monospace;font-weight:800;color:#F26430;">▶ Unlisted YouTube · 1:02</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="caption-row">
+            <span class="time-pill" id="timePill">Sunday 11:01</span>
+            <p class="caption-text" id="captionText">Before Sam gets home, a one-minute hello from the pastor is waiting.</p>
+          </div>
+
+          <div class="progress-row">
+            <div class="seg-grid">
+              <div class="seg-track" data-idx="0"><div class="seg-fill"></div></div>
+              <div class="seg-track" data-idx="1"><div class="seg-fill"></div></div>
+              <div class="seg-track" data-idx="2"><div class="seg-fill"></div></div>
+              <div class="seg-track" data-idx="3"><div class="seg-fill"></div></div>
+              <div class="seg-track" data-idx="4"><div class="seg-fill"></div></div>
+            </div>
+            <button id="playPauseBtn" type="button" class="ctrl-btn" aria-label="Pause or Play">❚❚</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 PILLARS -->
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-num">1</span>
+          <h3>Set it up once</h3>
+          <p>We build it and send you a step-by-step guide. Switching it on takes about 15 minutes. Then it keeps working, Sunday after Sunday.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">2</span>
+          <h3>Guests find their way</h3>
+          <p>Each new person gets the right next steps on their own: Sunday basics, the ministries they asked about, and how to belong.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">3</span>
+          <h3>No monthly bill</h3>
+          <p>Pay once. It runs on your church's own Google account, so there's nothing to renew and your guest data never leaves your hands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE QUIET GOODBYE -->
+  <section class="band band-alt" id="quiet-goodbye">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">The quiet goodbye</span>
+        <h2>When nobody follows up, a guest doesn't complain. They just don't come back.</h2>
+        <p>A first-time guest doesn't know where the kids go, who to ask about a small group, or whether anyone noticed they came. If no one tells them, most won't ask. That isn't a lack of love—it's a busy week with no system behind it.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-old">
+          <h3 style="margin:0;font-size:21px;font-weight:900;">Without a system</h3>
+          <ul class="timeline-list">
+            <li>
+              <span class="t-tag" style="background:#DED3C1;color:#4B5170;">Sunday</span>
+              <span>Fills out a card. It lands in a pile on someone's desk.</span>
+            </li>
+            <li>
+              <span class="t-tag" style="background:#DED3C1;color:#4B5170;">Mon – Wed</span>
+              <span>Hears nothing. Wonders if anyone noticed they came.</span>
+            </li>
+            <li>
+              <span class="t-tag" style="background:#DED3C1;color:#4B5170;">Thursday</span>
+              <span>Has questions: Where do the kids go? How do I meet people? No one to ask.</span>
+            </li>
+            <li>
+              <span class="t-tag" style="background:#FADBD8;color:#922B21;">Next Sunday</span>
+              <span><strong>Stays home, or tries another church.</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="compare-card compare-new">
+          <h3 style="margin:0;font-size:21px;font-weight:900;">With Guest Welcome System</h3>
+          <ul class="timeline-list">
+            <li>
+              <span class="t-tag" style="background:var(--coral);color:#fff;">Sunday</span>
+              <span>A personal hello from the pastor arrives <strong>within minutes.</strong></span>
+            </li>
+            <li>
+              <span class="t-tag" style="background:var(--ink);color:#fff;">Tuesday</span>
+              <span>Knows what to expect: times, parking, where the kids go.</span>
+            </li>
+            <li>
+              <span class="t-tag" style="background:var(--teal);color:#fff;">Thursday</span>
+              <span>Taps <strong>"I'm interested."</strong> The kids leader reaches out personally.</span>
+            </li>
+            <li>
+              <span class="t-tag" style="background:var(--green);color:#fff;">Next Sunday</span>
+              <span><strong>Comes back, and someone already knows their name.</strong></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="outcomes-row">
+        <div class="outcome-box">
+          <h4>Every guest hears back the same day.</h4>
+          <p>Even when the office is closed and the pastor is buried in a funeral week.</p>
+        </div>
+        <div class="outcome-box">
+          <h4>Every guest gets a clear next step.</h4>
+          <p>Sunday basics, the ministries they asked about, how to belong. They never have to guess.</p>
+        </div>
+        <div class="outcome-box">
+          <h4>Your team always knows who to call.</h4>
+          <p>An alert with a to-do list, texts already written, and a Monday summary of anyone not yet followed up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FIRST TWO WEEKS -->
+  <section class="band" id="two-weeks">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">📅 The first two weeks</span>
+        <h2>Built around <em>your</em> church's unique ministry strengths</h2>
+        <p>Don't have a Kids or Youth group? No problem at all. We customize every connect card choice and note around whatever ministries appeal most to new guests at your church—and <strong>embedding a warm photo or short YouTube video</strong> makes each note shine.</p>
+      </div>
+
+      <!-- Switchable Example Church Profiles -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:16px;">
+        <span style="font-size:12.5px;font-weight:800;color:var(--ink-soft);">See an example church:</span>
+        <button type="button" class="day-tab active profile-tab" data-prof="small">Small Groups &amp; Outreach (No Kids/Youth)</button>
+        <button type="button" class="day-tab profile-tab" data-prof="family">Family Ministries (Kids &amp; Youth)</button>
+        <button type="button" class="day-tab profile-tab" data-prof="worship">Music, Choir &amp; Pastor Coffee</button>
+      </div>
+
+      <div class="day-tabs" id="dayTabs"></div>
+
+      <div class="twoweek-stage">
+        <div class="neo-card" style="padding:26px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;color:var(--coral);letter-spacing:0.06em;" id="twDayLabel">DAY 0 · SUNDAY</div>
+            <span id="twMediaBadge" style="font-size:11px;font-weight:800;background:#FFF3D6;border:1.5px solid var(--ink);padding:3px 9px;border-radius:999px;">▶ Best with a 60s YouTube video or photo</span>
+          </div>
+          <h3 style="margin:8px 0 8px;font-size:22px;font-weight:900;" id="twGuestTitle">Welcome — A one-minute video from your pastor</h3>
+          <p style="margin:0;font-size:15px;color:var(--ink-soft);font-weight:500;" id="twGuestBody"></p>
+        </div>
+        <div class="neo-card" style="padding:26px;background:#FFF8EE;">
+          <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;color:var(--teal);letter-spacing:0.06em;">WHAT YOUR TEAM GETS</div>
+          <h3 style="margin:8px 0 8px;font-size:22px;font-weight:900;" id="twTeamTitle">New guest alert &amp; short to-do list</h3>
+          <p style="margin:0;font-size:15px;color:var(--ink-soft);font-weight:500;" id="twTeamBody"></p>
+        </div>
+      </div>
+
+      <div class="full-schedule-grid" id="miniScheduleGrid"></div>
+
+      <!-- Media & Ministry Strength Pro-Tip Banner -->
+      <div class="neo-card" style="margin-top:22px;padding:18px 22px;background:#FFFDF8;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div style="max-width:780px;">
+          <strong style="font-size:15px;color:var(--ink);">📸 🎥 Pro tip: Add a real photo or short YouTube clip to showcase your church's heart</strong>
+          <p style="margin:4px 0 0;font-size:13.8px;color:var(--ink-soft);font-weight:500;">
+            Whether your strength is warm fellowship meals, mid-week Bible study, local mercy work, choir, young adults, or kids—sending a favorite congregation photo or short Unlisted YouTube video lets first-time guests actually <em>see</em> the people they'll meet before walking back in.
+          </p>
+        </div>
+        <span style="font-size:12px;font-weight:900;background:var(--ink);color:#fff;padding:7px 13px;border-radius:999px;white-space:nowrap;">100% Custom to Your Ministries</span>
+      </div>
+
+      <p style="text-align:center;margin:20px auto 0;max-width:740px;font-size:13.5px;color:var(--ink-soft);font-weight:600;">
+        <strong>Each morning:</strong> texts written out and ready to send · <strong>Each Monday:</strong> a short summary for the team.<br />
+        Never more than one note a day. Replying "stop" ends it. If Sam fills out the card again, Sam gets a short "Welcome back!" and your team hears about it.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT FITS TOGETHER + INTERACTIVE TRY-YOUR-CHURCH SANDBOX -->
+  <section class="band band-alt" id="how-it-fits">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">⚙ How it fits together</span>
+        <h2>One card in. Everything else follows.</h2>
+        <p>No new app for your people to learn. It runs inside the Google account your church already has.</p>
+      </div>
+
+      <div class="arch-flow" style="margin-bottom:56px;">
+        <div class="neo-card arch-box">
+          <div style="font-size:12px;font-weight:900;color:var(--coral);text-transform:uppercase;">1 · Guest fills out</div>
+          <h3 style="margin:6px 0 8px;font-size:21px;font-weight:900;">Connect card</h3>
+          <p style="margin:0;font-size:14.5px;color:var(--ink-soft);font-weight:500;">On their phone, from a QR code in the bulletin or on the screen. No app download, no login.</p>
+        </div>
+
+        <div class="neo-card arch-box" style="background:#FFF8EE;">
+          <div style="font-size:12px;font-weight:900;color:var(--teal);text-transform:uppercase;">2 · In your account</div>
+          <h3 style="margin:6px 0 8px;font-size:21px;font-weight:900;">Your guest sheet</h3>
+          <p style="margin:0;font-size:14.5px;color:var(--ink-soft);font-weight:500;">A Google Sheet only your church can see. All email wording lives in a simple tab here too, so you can edit a sentence anytime.</p>
+        </div>
+
+        <div class="arch-outputs">
+          <div class="arch-out-item">
+            <strong style="font-size:14px;display:block;margin-bottom:3px;">✉ Notes to the guest</strong>
+            <span style="font-size:13px;color:var(--ink-soft);font-weight:600;">From your pastor, every other day</span>
+          </div>
+          <div class="arch-out-item">
+            <strong style="font-size:14px;display:block;margin-bottom:3px;">📋 Alert to welcome team</strong>
+            <span style="font-size:13px;color:var(--ink-soft);font-weight:600;">With a short, clear to-do list</span>
+          </div>
+          <div class="arch-out-item">
+            <strong style="font-size:14px;display:block;margin-bottom:3px;">🙋 Email to ministry leader</strong>
+            <span style="font-size:13px;color:var(--ink-soft);font-weight:600;">When a guest taps "I'm interested"</span>
+          </div>
+          <div class="arch-out-item">
+            <strong style="font-size:14px;display:block;margin-bottom:3px;">📱 Morning texts &amp; Monday summary</strong>
+            <span style="font-size:13px;color:var(--ink-soft);font-weight:600;">Written out so nobody slips through</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE PREVIEW + 60-SECOND PASTOR SCRIPT -->
+      <div class="sandbox-grid">
+        <div class="neo-card" style="padding:26px;display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">✨ Try It With Your Church Name</span>
+            <h3 style="margin:4px 0 6px;font-size:22px;font-weight:900;">Preview your card, note &amp; 60-second video script</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-soft);font-weight:500;">Type your church and pastor name to preview how personal it feels—and grab a ready-to-record welcome video script.</p>
+          </div>
+
+          <div class="input-row">
+            <div class="field">
+              <label for="sbChurch">Your Church Name</label>
+              <input id="sbChurch" type="text" value="Grace Community Church" />
+            </div>
+            <div class="field">
+              <label for="sbPastor">Pastor Signing the Notes</label>
+              <input id="sbPastor" type="text" value="Pastor Dan Miller" />
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:6px;">
+              Pick the ministry strengths on your church's Connect Card (click to toggle):
+            </label>
+            <div id="ministryPicker" style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="day-tab active min-chip" data-min="Small Groups" style="padding:5px 11px;font-size:12px;">✓ Small Groups</button>
+              <button type="button" class="day-tab active min-chip" data-min="Local Outreach" style="padding:5px 11px;font-size:12px;">✓ Local Outreach</button>
+              <button type="button" class="day-tab min-chip" data-min="Coffee w/ Pastor" style="padding:5px 11px;font-size:12px;">+ Coffee w/ Pastor</button>
+              <button type="button" class="day-tab min-chip" data-min="Worship & Choir" style="padding:5px 11px;font-size:12px;">+ Worship &amp; Choir</button>
+              <button type="button" class="day-tab min-chip" data-min="Kids & Youth" style="padding:5px 11px;font-size:12px;">+ Kids &amp; Youth</button>
+            </div>
+          </div>
+
+          <div class="sim-steps">
+            <button type="button" class="sim-step-btn active" data-sim="0">1. Connect Card</button>
+            <button type="button" class="sim-step-btn" data-sim="1">2. Video / Photo Note</button>
+            <button type="button" class="sim-step-btn" data-sim="2">3. Morning Text Prompt</button>
+          </div>
+
+          <div style="background:#FFFDF8;border:2px dashed var(--ink);border-radius:14px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:12.5px;color:var(--coral);">Sample 60-Second Phone Video Script (YouTube Unlisted)</strong>
+              <button type="button" id="copyScriptBtn" style="border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:800;cursor:pointer;">📋 Copy</button>
+            </div>
+            <p id="scriptOutput" style="margin:0;font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="iphone">
+            <div class="iphone-screen">
+              <div class="iphone-notch">
+                <span id="phoneTime">Sunday 10:40</span>
+                <span id="phoneChurchBar">Grace Community</span>
+                <span>5G ▮▮▮</span>
+              </div>
+              <div class="iphone-body" id="phoneBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDE-BY-SIDE COMPARISON -->
+  <section class="band" id="compare">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">⚖ Side by side</span>
+        <h2>Three ways churches follow up</h2>
+        <p>Built by a pastor for real congregations that want faithful follow-up without another monthly software bill.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>By hand</th>
+              <th>Monthly church software</th>
+              <th class="hl-col">Guest Welcome System</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>What it costs</strong></td>
+              <td>Volunteer time</td>
+              <td>A subscription, every month</td>
+              <td class="hl-col">$99 once (founding price), then $249 once</td>
+            </tr>
+            <tr>
+              <td><strong>Who sets it up</strong></td>
+              <td>You</td>
+              <td>Usually you, or a paid setup service</td>
+              <td class="hl-col">We do. You follow a 15-minute guide</td>
+            </tr>
+            <tr>
+              <td><strong>Emails in your church's voice</strong></td>
+              <td>If someone has time to write them</td>
+              <td>Templates you adapt</td>
+              <td class="hl-col">Written for your church</td>
+            </tr>
+            <tr>
+              <td><strong>Where guest info lives</strong></td>
+              <td>Notebooks and inboxes</td>
+              <td>The software company's system</td>
+              <td class="hl-col">Your church's own Google account</td>
+            </tr>
+            <tr>
+              <td><strong>Keeps going in a busy week</strong></td>
+              <td>Often not</td>
+              <td>Yes</td>
+              <td class="hl-col">Yes — Sunday after Sunday</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY I BUILT THIS (PASTOR TK LEE) + HOW IT WORKS (4 STEPS) -->
+  <section class="band band-alt">
+    <div class="container founder-grid">
+      <div class="neo-card" style="padding:30px;">
+        <span class="eyebrow">👋 Why I built this</span>
+        <h3 style="margin:14px 0 10px;font-size:26px;font-weight:900;">I'm Pastor TK Lee.</h3>
+        <p style="margin:0 0 14px;font-size:15.5px;color:var(--ink-soft);font-weight:500;">
+          Most small churches I know care a lot about guests and still lose track of them by Wednesday. Nobody forgot on purpose. The week just filled up.
+        </p>
+        <p style="margin:0 0 14px;font-size:15.5px;color:var(--ink-soft);font-weight:500;">
+          This system keeps the follow-up going while your people do the part only people can do.
+        </p>
+        <p style="margin:0 0 18px;font-size:15.5px;font-weight:800;color:var(--ink);">
+          I'll build yours myself, word it the way your church talks, and stay with you by email until it's running.
+        </p>
+        <div style="background:#FFF8EE;border:2px solid var(--ink);border-radius:14px;padding:14px;font-size:13.5px;font-weight:600;color:var(--ink-soft);">
+          <strong style="color:var(--ink);display:block;margin-bottom:4px;">What you'll need (about 1 hour total, at your pace):</strong>
+          • One Google account your church controls (free Gmail is fine)<br />
+          • A 30–90s phone welcome video from your pastor (YouTube "Unlisted")<br />
+          • <strong>Your church's unique ministry strengths</strong> in a sentence or two (Small Groups, Outreach, Music, Pastor Coffee, Kids, etc.) + leader emails<br />
+          • <em>Optional &amp; highly recommended:</em> Warm photos or short YouTube clips of your ministries in action!<br />
+          • One person for the 15-min install, and someone to read weekly alerts
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="margin-bottom:4px;">
+          <span class="eyebrow">🛠 How it works</span>
+          <h3 style="margin:10px 0 4px;font-size:26px;font-weight:900;">Four steps. Most of them are ours.</h3>
+        </div>
+        <div class="step-row">
+          <span class="step-badge">1</span>
+          <div>
+            <div style="font-size:12px;font-weight:900;color:var(--coral);">YOU · 2 MINUTES</div>
+            <strong style="font-size:16.5px;">Sign up</strong>
+            <p style="margin:3px 0 0;font-size:14px;color:var(--ink-soft);font-weight:500;">Pay securely online ($99 once). Need an invoice or want to pay by church check? Just ask.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-badge">2</span>
+          <div>
+            <div style="font-size:12px;font-weight:900;color:var(--coral);">YOU · 15 MINUTES</div>
+            <strong style="font-size:16.5px;">Tell us about your church</strong>
+            <p style="margin:3px 0 0;font-size:14px;color:var(--ink-soft);font-weight:500;">Worship times, who signs the notes, your ministries. "Not yet" is a fine answer.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-badge">3</span>
+          <div>
+            <div style="font-size:12px;font-weight:900;color:var(--teal);">US · THEN YOU READ</div>
+            <strong style="font-size:16.5px;">Read your notes</strong>
+            <p style="margin:3px 0 0;font-size:14px;color:var(--ink-soft);font-weight:500;">We build your system and send every note as a test email. Two rounds of changes are included within 14 days.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-badge">4</span>
+          <div>
+            <div style="font-size:12px;font-weight:900;color:var(--coral);">YOU · ABOUT 15 MINUTES</div>
+            <strong style="font-size:16.5px;">Switch it on</strong>
+            <p style="margin:3px 0 0;font-size:14px;color:var(--ink-soft);font-weight:500;">Follow our step-by-step picture guide in your own Google account. We never need your password.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE ($99 ONCE) + INTERACTIVE 3-YEAR SAVINGS CALCULATOR -->
+  <section class="band" id="price">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">💛 One price, paid once</span>
+        <h2>No subscription. Built for your church and handed to you finished.</h2>
+        <p>Your church already has what it needs to run it: a Google account.</p>
+      </div>
+
+      <div class="price-layout">
+        <!-- Main $99 Founding Card -->
+        <div class="neo-card" style="padding:32px;background:#FFF8EE;border-width:3px;box-shadow:7px 8px 0 var(--coral);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div style="font-size:13px;font-weight:900;color:var(--coral);text-transform:uppercase;">Founding Church Price · First 10 Churches</div>
+              <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
+                <span style="font-size:52px;font-weight:900;line-height:1;">$99</span>
+                <span style="font-size:16px;font-weight:800;color:var(--ink-soft);">one time · $0/month</span>
+              </div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-soft);margin-top:4px;">After the first 10 churches, the one-time price is $249.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+              <button type="button" class="neo-btn neo-btn-primary open-checkout-btn">Get started for $99 →</button>
+              <button type="button" class="open-invoice-btn" style="background:none;border:none;padding:0;font-size:12px;font-weight:800;color:var(--ink-soft);text-decoration:underline;cursor:pointer;">
+                Need an invoice or paying by church check?
+              </button>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:2px solid var(--line);margin:22px 0;" />
+
+          <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px;">
+            <div>
+              <strong style="font-size:14px;text-transform:uppercase;letter-spacing:0.04em;">Included</strong>
+              <ul class="inc-list inc-yes">
+                <li>Online connect card + QR code for bulletin &amp; screens</li>
+                <li>Welcome notes written for your church &amp; signed by your pastor</li>
+                <li>"I'm interested" buttons routed straight to ministry leaders</li>
+                <li>Team alerts, morning texts-to-send email &amp; Monday summary</li>
+                <li>Two rounds of changes within 14 days of your preview</li>
+                <li>Picture install guide, 60s video script &amp; email help until running</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="font-size:14px;text-transform:uppercase;letter-spacing:0.04em;">Not included</strong>
+              <ul class="inc-list inc-no">
+                <li>A new church website</li>
+                <li>Writing ministry descriptions from scratch</li>
+                <li>Filming or editing your videos</li>
+                <li>Changes after 14 days ($25 each, or edit yourself free)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3-Year Monthly Bill Comparison -->
+        <div class="neo-card" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <h3 style="margin:0 0 6px;font-size:21px;font-weight:900;">What a monthly bill adds up to</h3>
+            <p style="margin:0 0 16px;font-size:14px;color:var(--ink-soft);font-weight:500;">Compare any monthly church software subscription against paying $99 once:</p>
+
+            <div style="margin-bottom:20px;">
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px;">
+                <span>Typical monthly tool cost</span>
+                <span style="color:var(--coral);" id="subSliderLabel">$50 / month</span>
+              </div>
+              <input id="subSlider" type="range" min="29" max="129" value="50" style="width:100%;accent-color:var(--coral);" />
+            </div>
+
+            <div class="year-row">
+              <span>Year 1</span>
+              <div class="bar-track"><div id="barY1" style="height:100%;width:33%;background:#CBD0E2;"></div></div>
+              <span id="txtY1">$600 vs $99</span>
+            </div>
+            <div class="year-row">
+              <span>Year 2</span>
+              <div class="bar-track"><div id="barY2" style="height:100%;width:66%;background:#B5BCD4;"></div></div>
+              <span id="txtY2">$1,200 vs $99</span>
+            </div>
+            <div class="year-row">
+              <span>Year 3</span>
+              <div class="bar-track"><div id="barY3" style="height:100%;width:100%;background:#9AA3C2;"></div></div>
+              <span id="txtY3">$1,800 vs $99</span>
+            </div>
+          </div>
+
+          <div style="background:var(--ink);color:#fff;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:11.5px;font-weight:800;opacity:0.8;text-transform:uppercase;">3-Year Church Savings</div>
+              <div style="font-size:28px;font-weight:900;color:var(--gold);line-height:1.1;" id="threeYrSaved">$1,701 saved</div>
+            </div>
+            <span style="font-size:12.5px;font-weight:800;background:rgba(255,255,255,0.14);padding:6px 11px;border-radius:999px;">$99 total · Forever</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIZED 18-QUESTION PASTOR & OFFICE MANAGER FAQ -->
+  <section class="band band-alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">❓ Questions</span>
+        <h2>What pastors and office managers usually ask</h2>
+        <p>No video call needed. We send clear instructions, and we answer every question personally by email within 1 business day.</p>
+      </div>
+
+      <div class="faq-tabs">
+        <button type="button" class="faq-tab active" data-fcat="start">Getting started (7)</button>
+        <button type="button" class="faq-tab" data-fcat="guests">Your guests (6)</button>
+        <button type="button" class="faq-tab" data-fcat="after">After it's running (6)</button>
+      </div>
+
+      <div class="faq-list" id="faqContainer"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="band" style="padding-bottom:24px;">
+    <div class="container">
+      <div class="final-cta">
+        <h2 style="margin:0 0 12px;font-size:clamp(26px,3.4vw,38px);font-weight:900;">Next Sunday's guest is already on the way.</h2>
+        <p style="margin:0 auto 24px;max-width:540px;color:rgba(255,255,255,0.84);font-size:16.5px;">
+          We build it for your church and hand it to you finished. Pay once ($99 Founding Church Price)—no monthly subscription.
+        </p>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+          <button type="button" class="neo-btn neo-btn-primary open-checkout-btn">Get started for $99 →</button>
+          <a href="./studio.html" class="neo-btn neo-btn-secondary">🎬 Open HD Promo Video Studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div style="font-weight:900;color:var(--ink);">Guest Welcome System · Pastor TK Lee</div>
+      <div>Questions first? Email <a href="mailto:ngmtogether@gmail.com" style="color:var(--coral);font-weight:800;">ngmtogether@gmail.com</a> and I'll write back myself.</div>
+    </div>
+  </footer>
+
+  <!-- STRIPE / INVOICE / CHECK CHECKOUT MODAL -->
+  <div id="checkoutModal">
+    <div class="neo-card" style="width:100%;max-width:460px;padding:28px;position:relative;">
+      <button id="closeCheckoutBtn" type="button" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;font-weight:900;cursor:pointer;">✕</button>
+      <div id="checkoutMain">
+        <span class="eyebrow" style="margin-bottom:10px;">Founding Church Spot · $99 Once</span>
+        <h3 style="margin:0 0 6px;font-size:22px;font-weight:900;">Start your Guest Welcome System</h3>
+        <p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-soft);font-weight:500;">
+          Pay $99 once online via Stripe (Card, Apple Pay, or US Bank ACH), or request an invoice to pay by church check.
+        </p>
+
+        <a id="stripeDirectBtn" href="#stripe-checkout" class="neo-btn neo-btn-primary" style="width:100%;margin-bottom:14px;">
+          💳 Pay $99 One-Time via Stripe →
+        </a>
+
+        <div style="text-align:center;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:12px;">— OR REQUEST AN INVOICE / PAY BY CHECK —</div>
+
+        <form id="invoiceForm" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="field">
+            <label>Church Name &amp; City/State</label>
+            <input id="invChurch" type="text" required placeholder="e.g., Grace Church · Austin, TX" />
+          </div>
+          <div class="field">
+            <label>Your Name &amp; Church Email</label>
+            <input id="invEmail" type="email" required placeholder="office@yourchurch.org" />
+          </div>
+          <button type="submit" class="neo-btn neo-btn-secondary" style="width:100%;">Request $99 Invoice / Check Instructions</button>
+        </form>
+      </div>
+      <div id="checkoutDone" style="display:none;text-align:center;padding:12px 0;">
+        <div style="font-size:42px;margin-bottom:8px;">✉️</div>
+        <h3 style="margin:0 0 8px;font-size:21px;font-weight:900;">Pastor TK Lee has your note!</h3>
+        <p id="checkoutDoneMsg" style="margin:0 0 18px;font-size:14px;color:var(--ink-soft);font-weight:600;"></p>
+        <button type="button" id="checkoutBackBtn" class="neo-btn neo-btn-primary">Back to Page</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // LIVE STRIPE PAYMENT LINK ($99 Founding Church One-Time Checkout)
+    // =========================================================================
+    const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/7sY8wPgLva1H2kC8wf3wQ04";
+
+    // =========================================================================
+    // 1. BRIGHT UPBEAT 116 BPM G-MAJOR BGM + CHOREOGRAPHED SFX ENGINE
+    // =========================================================================
+    class UpbeatPromoAudio {
+      constructor() {
+        this.ctx = null; this.enabled = false; this.bgmTimer = null; this.step = 0; this.sfxTimeouts = [];
+      }
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+        this.master = this.ctx.createGain(); this.master.gain.value = 0.0001;
+        this.bgmBus = this.ctx.createGain(); this.bgmBus.gain.value = 0.54;
+        this.sfxBus = this.ctx.createGain(); this.sfxBus.gain.value = 0.7;
+        this.warmFilter = this.ctx.createBiquadFilter(); this.warmFilter.type = "lowpass"; this.warmFilter.frequency.value = 7800;
+        this.reverb = this.ctx.createConvolver(); this.reverb.buffer = this.createReverbIR(1.15, 3.2);
+        this.reverbWet = this.ctx.createGain(); this.reverbWet.gain.value = 0.22;
+        this.comp = this.ctx.createDynamicsCompressor(); this.comp.threshold.value = -14; this.comp.ratio.value = 3;
+        this.bgmBus.connect(this.warmFilter); this.bgmBus.connect(this.reverb);
+        this.sfxBus.connect(this.warmFilter); this.sfxBus.connect(this.reverb);
+        this.reverb.connect(this.reverbWet); this.reverbWet.connect(this.master);
+        this.warmFilter.connect(this.master); this.master.connect(this.comp); this.comp.connect(this.ctx.destination);
+      }
+      createReverbIR(seconds, decay) {
+        const rate = this.ctx.sampleRate, len = Math.floor(rate * seconds), buf = this.ctx.createBuffer(2, len, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = buf.getChannelData(ch);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * 0.42;
+        }
+        return buf;
+      }
+      enable() {
+        this.init(); if (!this.ctx) return;
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        this.enabled = true;
+        const now = this.ctx.currentTime;
+        this.master.gain.cancelScheduledValues(now);
+        this.master.gain.setValueAtTime(Math.max(0.001, this.master.gain.value), now);
+        this.master.gain.exponentialRampToValueAtTime(0.85, now + 0.3);
+        this.startBGM();
+      }
+      disable() {
+        this.enabled = false; this.clearSceneSfx();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        this.master.gain.cancelScheduledValues(now);
+        this.master.gain.setValueAtTime(Math.max(0.001, this.master.gain.value), now);
+        this.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        this.stopBGM();
+      }
+      setDuck(ducked) {
+        if (this.ctx && this.enabled) this.bgmBus.gain.setTargetAtTime(ducked ? 0.17 : 0.54, this.ctx.currentTime, 0.15);
+      }
+      playStrum(freqs, startTime, vol, dur = 0.52) {
+        if (!this.ctx) return;
+        freqs.forEach((freq, idx) => {
+          const t = startTime + idx * 0.016;
+          const osc = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator();
+          const lp = this.ctx.createBiquadFilter(), g = this.ctx.createGain(), g2 = this.ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t);
+          osc2.type = "sine"; osc2.frequency.setValueAtTime(freq * 2, t); g2.gain.value = 0.22;
+          lp.type = "lowpass"; lp.frequency.setValueAtTime(Math.min(5400, freq * 6.5), t);
+          lp.frequency.exponentialRampToValueAtTime(Math.max(900, freq * 2.1), t + dur);
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.009); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(lp); osc2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(this.bgmBus);
+          osc.start(t); osc2.start(t); osc.stop(t + dur + 0.03); osc2.stop(t + dur + 0.03);
+        });
+      }
+      playMarimba(freq, startTime, vol) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator(), over = this.ctx.createOscillator();
+        const g = this.ctx.createGain(), gOver = this.ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, startTime);
+        over.type = "triangle"; over.frequency.setValueAtTime(freq * 4, startTime);
+        gOver.gain.setValueAtTime(vol * 0.16, startTime); gOver.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.09);
+        g.gain.setValueAtTime(0.0001, startTime); g.gain.linearRampToValueAtTime(vol, startTime + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.42);
+        osc.connect(g); over.connect(gOver); gOver.connect(this.bgmBus); g.connect(this.bgmBus);
+        osc.start(startTime); over.start(startTime); osc.stop(startTime + 0.46); over.stop(startTime + 0.12);
+      }
+      playBass(freq, startTime, dur, vol) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator(), lp = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, startTime);
+        lp.type = "lowpass"; lp.frequency.value = 460;
+        g.gain.setValueAtTime(0.0001, startTime); g.gain.linearRampToValueAtTime(vol, startTime + 0.014); g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+        osc.connect(lp); lp.connect(g); g.connect(this.bgmBus); osc.start(startTime); osc.stop(startTime + dur + 0.03);
+      }
+      playKick(startTime, vol) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(135, startTime); osc.frequency.exponentialRampToValueAtTime(48, startTime + 0.095);
+        g.gain.setValueAtTime(vol, startTime); g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.16);
+        osc.connect(g); g.connect(this.bgmBus); osc.start(startTime); osc.stop(startTime + 0.18);
+      }
+      playClap(startTime, vol) {
+        if (!this.ctx) return;
+        [0, 0.011].forEach((offset, idx) => {
+          const t = startTime + offset, len = Math.floor(this.ctx.sampleRate * 0.075);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
+          const src = this.ctx.createBufferSource(); src.buffer = buf;
+          const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = idx === 0 ? 1850 : 2500; bp.Q.value = 1.4;
+          const g = this.ctx.createGain(); g.gain.setValueAtTime(vol * (idx === 0 ? 0.85 : 1), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+          src.connect(bp); bp.connect(g); g.connect(this.bgmBus); src.start(t);
+        });
+      }
+      playShaker(startTime, vol) {
+        if (!this.ctx) return;
+        const len = Math.floor(this.ctx.sampleRate * 0.04), buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const hp = this.ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5400;
+        const g = this.ctx.createGain(); g.gain.setValueAtTime(vol, startTime); g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.038);
+        src.connect(hp); hp.connect(g); g.connect(this.bgmBus); src.start(startTime);
+      }
+      startBGM() {
+        if (this.bgmTimer) return;
+        const bars = [
+          { bass: 98.00, bassUp: 196.00, chord: [293.66, 392.00, 493.88, 587.33], melody: [783.99, null, 880.00, 987.77, null, 1174.66, 987.77, 880.00] },
+          { bass: 92.50, bassUp: 185.00, chord: [293.66, 369.99, 440.00, 587.33], melody: [739.99, null, 880.00, 1174.66, null, 987.77, 880.00, 739.99] },
+          { bass: 82.41, bassUp: 164.81, chord: [329.63, 392.00, 493.88, 587.33], melody: [659.25, null, 783.99, 987.77, 1174.66, null, 987.77, 783.99] },
+          { bass: 130.81, bassUp: 196.00, chord: [261.63, 329.63, 392.00, 587.33], melody: [783.99, 880.00, 987.77, null, 1174.66, 987.77, 880.00, null] }
+        ];
+        const tickBgm = () => {
+          if (!this.enabled || !this.ctx || isPaused) return;
+          const t = this.ctx.currentTime + 0.025;
+          const bar = bars[Math.floor(this.step / 8) % bars.length], b = this.step % 8;
+          if (b === 0 || b === 4 || b === 5) this.playKick(t, b === 5 ? 0.14 : 0.22);
+          if (b === 2 || b === 6) this.playClap(t, 0.085);
+          this.playShaker(t, b % 2 === 0 ? 0.028 : 0.018);
+          if (b === 0) this.playBass(bar.bass, t, 0.45, 0.22);
+          else if (b === 3) this.playBass(bar.bassUp, t, 0.24, 0.14);
+          else if (b === 4) this.playBass(bar.bass, t, 0.42, 0.19);
+          else if (b === 7) this.playBass(bar.bassUp, t, 0.22, 0.13);
+          if (b === 0) this.playStrum(bar.chord, t, 0.048, 0.55);
+          else if (b === 3) this.playStrum(bar.chord, t, 0.036, 0.32);
+          else if (b === 6) this.playStrum(bar.chord, t, 0.042, 0.42);
+          if (bar.melody[b]) this.playMarimba(bar.melody[b], t, 0.068);
+          this.step++;
+        };
+        tickBgm();
+        this.bgmTimer = setInterval(tickBgm, 258);
+      }
+      stopBGM() { if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; } }
+      playTone(freq, delay, dur, vol, type = "sine", freqEnd = null) {
+        if (!this.enabled || !this.ctx) return;
+        const t = this.ctx.currentTime + delay, osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g); g.connect(this.sfxBus); osc.start(t); osc.stop(t + dur + 0.03);
+      }
+      playWhoosh() {
+        if (!this.enabled || !this.ctx) return;
+        const t = this.ctx.currentTime, len = Math.floor(this.ctx.sampleRate * 0.26);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass";
+        bp.frequency.setValueAtTime(340, t); bp.frequency.exponentialRampToValueAtTime(1150, t + 0.13); bp.frequency.exponentialRampToValueAtTime(440, t + 0.26);
+        const g = this.ctx.createGain(); g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+        src.connect(bp); bp.connect(g); g.connect(this.sfxBus); src.start(t);
+      }
+      clearSceneSfx() { this.sfxTimeouts.forEach((id) => clearTimeout(id)); this.sfxTimeouts = []; }
+      triggerSceneSfx(idx, withWhoosh = true) {
+        this.clearSceneSfx(); if (!this.enabled) return;
+        if (withWhoosh) this.playWhoosh();
+        const sched = (ms, fn) => this.sfxTimeouts.push(setTimeout(() => { if (this.enabled && !isPaused) fn(); }, ms));
+        if (idx === 0) {
+          sched(360, () => { this.playTone(783.99, 0, 0.22, 0.11); this.playTone(1046.5, 0.08, 0.35, 0.12); });
+        } else if (idx === 1) {
+          sched(360, () => [587.33, 739.99, 783.99, 987.77, 1174.66].forEach((f, i) => this.playTone(f, i * 0.045, 0.55, 0.085)));
+        } else if (idx === 2) {
+          sched(320, () => { this.playTone(587.33, 0, 0.2, 0.09, "triangle"); this.playTone(880, 0.08, 0.32, 0.1); });
+        } else if (idx === 3) {
+          sched(360, () => this.playTone(440, 0, 0.12, 0.11, "sine", 740));
+          sched(1380, () => { this.playTone(587.33, 0, 0.11, 0.1, "sine", 987.77); });
+        } else if (idx === 4) {
+          sched(380, () => [587.33, 783.99, 880, 987.77, 1567.98].forEach((f, i) => this.playTone(f, i * 0.045, 0.5, 0.075)));
+        }
+      }
+    }
+    const audio = new UpbeatPromoAudio();
+
+    // =========================================================================
+    // 2. HERO 5-SCENE MOTION VIDEO PLAYER (MATCHING ORIGINAL STORY ARC!)
+    // =========================================================================
+    const HERO_SCENES = [
+      { dur: 5400, label: "1 / 5 · Your Church's Connect Card", time: "First visit", caption: "Sam scans the bulletin QR code and checks the ministries that catch his eye—built around your church's strengths." },
+      { dur: 6600, label: "2 / 5 · Pastor's 1-Minute Video", time: "Sunday 11:01", caption: "Before Sam gets home, a one-minute hello from the pastor is waiting." },
+      { dur: 5600, label: "3 / 5 · Welcome Team To-Do List", time: "Monday", caption: "The welcome team already has a short to-do list and texts written out. Nobody has to remember." },
+      { dur: 5600, label: "4 / 5 · Photo / Video Ministry Note", time: "Thursday", caption: "A warm photo or YouTube clip shows your ministry in action—and tapping 'I'm interested' emails the leader." },
+      { dur: 5800, label: "5 / 5 · Welcome Back, Sam!", time: "Next Sunday", caption: "Next Sunday, Sam comes back—and someone already knows his name." }
+    ];
+
+    let currentScene = 1, elapsed = 0, isPaused = false, lastTs = null;
+    const playerRoot = document.getElementById("playerRoot");
+    const stageFrame = document.getElementById("stageFrame");
+    const sceneEls = Array.from(document.querySelectorAll(".scene-layer"));
+    const fills = Array.from(document.querySelectorAll(".seg-fill"));
+    const tracks = Array.from(document.querySelectorAll(".seg-track"));
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundPrompt = document.getElementById("soundPrompt");
+    const heroPlayAudioBtn = document.getElementById("heroPlayAudioBtn");
+
+    function updateSoundButtons() {
+      if (audio.enabled) {
+        soundToggleBtn.textContent = "🔊 Sound ON";
+        soundToggleBtn.classList.remove("accent"); soundToggleBtn.classList.add("active-dark");
+        soundPrompt.classList.add("hidden-pill");
+        heroPlayAudioBtn.textContent = "🔊 Playing with Music";
+      } else {
+        soundToggleBtn.textContent = "🔇 BGM + SFX";
+        soundToggleBtn.classList.add("accent"); soundToggleBtn.classList.remove("active-dark");
+        soundPrompt.classList.remove("hidden-pill");
+        heroPlayAudioBtn.textContent = "🔊 Watch Story with Music";
+      }
+    }
+    function toggleSound(forceOn = false) {
+      if (forceOn && audio.enabled) return;
+      if (!audio.enabled || forceOn) { audio.enable(); audio.triggerSceneSfx(currentScene, false); }
+      else { audio.disable(); }
+      updateSoundButtons();
+    }
+    soundToggleBtn.addEventListener("click", () => toggleSound(false));
+    soundPrompt.addEventListener("click", () => toggleSound(true));
+    heroPlayAudioBtn.addEventListener("click", () => { setPaused(false); toggleSound(true); goToScene(0, true); });
+
+    function goToScene(idx, withWhoosh = true) {
+      currentScene = ((idx % 5) + 5) % 5; elapsed = 0;
+      sceneEls.forEach((el, i) => { el.classList.remove("scene-active"); void el.offsetWidth; if (i === currentScene) el.classList.add("scene-active"); });
+      fills.forEach((f, i) => { f.style.width = i < currentScene ? "100%" : "0%"; });
+      document.getElementById("stageLabel").textContent = HERO_SCENES[currentScene].label;
+      document.getElementById("timePill").textContent = HERO_SCENES[currentScene].time;
+      document.getElementById("captionText").textContent = HERO_SCENES[currentScene].caption;
+      audio.triggerSceneSfx(currentScene, withWhoosh);
+    }
+    function setPaused(p) {
+      isPaused = p; playerRoot.classList.toggle("is-paused", isPaused);
+      document.getElementById("playPauseBtn").textContent = isPaused ? "▶" : "❚❚";
+      if (!isPaused) lastTs = performance.now();
+    }
+    document.getElementById("playPauseBtn").addEventListener("click", () => setPaused(!isPaused));
+    document.getElementById("restartBtn").addEventListener("click", () => { setPaused(false); goToScene(0, true); });
+    tracks.forEach((tr) => tr.addEventListener("click", () => goToScene(Number(tr.dataset.idx), true)));
+
+    const videoModal = document.getElementById("videoModal");
+    document.getElementById("openVideoBtn").addEventListener("click", () => { toggleSound(true); audio.setDuck(true); setPaused(true); videoModal.classList.add("open"); });
+    const closeVModal = () => { videoModal.classList.remove("open"); audio.setDuck(false); setPaused(false); };
+    document.getElementById("closeVideoBtn").addEventListener("click", closeVModal);
+    videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeVModal(); });
+
+    // 60fps Canvas VFX
+    const canvas = document.getElementById("vfxCanvas"), ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(stageFrame.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.round(stageFrame.clientHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas(); window.addEventListener("resize", resizeCanvas);
+    const motes = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random(), r: 1.3 + Math.random() * 2.3, vx: (Math.random() - 0.35) * 0.012, vy: -0.008 - Math.random() * 0.014, phase: Math.random() * 6.28 }));
+    const steam = Array.from({ length: 9 }, (_, i) => ({ t: i / 9, drift: (Math.random() - 0.5) * 14, size: 6.5 + Math.random() * 7 }));
+    let vfxTime = 0;
+
+    function drawSteam(ox, oy, dtSec) {
+      steam.forEach((p) => {
+        if (!isPaused) { p.t += dtSec * 0.36; if (p.t > 1) p.t -= 1; }
+        const y = oy - p.t * 36, x = ox + Math.sin(p.t * 5 + p.drift) * 5, r = p.size * (0.55 + p.t), a = Math.sin(p.t * Math.PI) * 0.25;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    function tick(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(80, ts - lastTs); lastTs = ts;
+      const dtSec = dt / 1000; if (!isPaused) vfxTime += dtSec;
+      const w = stageFrame.clientWidth, h = stageFrame.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const rayA = 0.06 + Math.sin(vfxTime * 1.1) * 0.025;
+      const g = ctx.createLinearGradient(w * 0.85, 0, w * 0.25, h);
+      g.addColorStop(0, `rgba(255,232,160,${rayA * 1.8})`); g.addColorStop(1, "rgba(255,232,160,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(w * 0.62, 0); ctx.lineTo(w * 0.96, 0); ctx.lineTo(w * 0.56, h); ctx.lineTo(w * 0.16, h); ctx.closePath(); ctx.fill();
+
+      motes.forEach((m) => {
+        if (!isPaused) { m.x += m.vx * dtSec; m.y += m.vy * dtSec; if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); } }
+        ctx.beginPath(); ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,248,220,${0.22 + 0.24 * Math.sin(vfxTime * 1.8 + m.phase)})`; ctx.fill();
+      });
+
+      if (currentScene === 0) {
+        for (let k = 0; k < 2; k++) {
+          const p = (vfxTime * 0.55 + k * 0.5) % 1;
+          ctx.beginPath(); ctx.arc(w * 0.545, h * 0.60, 8 + p * 38, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(242,100,48,${(1 - p) * 0.65})`; ctx.lineWidth = 2.3; ctx.stroke();
+        }
+      } else if (currentScene === 1) {
+        const px = w * 0.425, py = h * 0.455, r = 40 + Math.sin(vfxTime * 2.8) * 7;
+        const pg = ctx.createRadialGradient(px, py, 2, px, py, r);
+        pg.addColorStop(0, "rgba(180,240,255,0.36)"); pg.addColorStop(1, "rgba(255,238,195,0)");
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        drawSteam(w * 0.745, h * 0.76, dtSec);
+      } else if (currentScene === 2) {
+        drawSteam(w * 0.42, h * 0.54, dtSec);
+      } else if (currentScene === 3) {
+        drawSteam(w * 0.545, h * 0.73, dtSec);
+      }
+
+      if (!isPaused) {
+        elapsed += dt;
+        fills[currentScene].style.width = Math.min(100, (elapsed / HERO_SCENES[currentScene].dur) * 100) + "%";
+        if (elapsed >= HERO_SCENES[currentScene].dur) goToScene(currentScene + 1, true);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE TWO-WEEK TIMELINE (CUSTOMIZABLE TO ANY CHURCH'S MINISTRIES!)
+    // =========================================================================
+    const PROFILE_SCHEDULES = {
+      small: {
+        day4: {
+          short: "Small Groups",
+          media: "📸 Best with a warm group photo or 45s YouTube clip",
+          gTitle: "Small Groups — Mid-week Bible study & table fellowship",
+          gBody: "No Kids or Youth needed! Because Sam checked Small Groups, Day 4 shares two warm sentences about gathering around Scripture and coffee mid-week—with a real photo of your group and a single 'I'm interested' button.",
+          tTitle: "Sam tapped 'I'm interested'",
+          tBody: "The moment Sam taps that button, your small group coordinator gets a direct email with Sam's name and contact info to invite them personally."
+        },
+        day6: {
+          short: "Local Outreach",
+          media: "🎥 Great with a short YouTube clip or action photo",
+          gTitle: "Local Outreach — How our church loves the neighborhood",
+          gBody: "Day 6 highlights another unique strength Sam asked about—like your Saturday food pantry, community meal, or mercy team—with a warm photo in action and an 'I'm interested' button.",
+          tTitle: "Outreach leader notified on tap",
+          tBody: "Interest goes straight to the person leading that ministry—so Sam meets a passionate church member right away."
+        }
+      },
+      family: {
+        day4: {
+          short: "Kids ministry",
+          media: "📸 Best with a smiling photo of your kids check-in area",
+          gTitle: "Kids — A quick look + 'I'm interested' button",
+          gBody: "Because Sam checked Kids on the connect card, Day 4 shares two warm sentences about your kids ministry (plus a friendly photo or short YouTube hello) and a single 'I'm interested' button.",
+          tTitle: "Sam tapped 'I'm interested'",
+          tBody: "The moment Sam taps that button, your kids ministry leader gets a direct email with Sam's name and contact info to say hello."
+        },
+        day6: {
+          short: "Youth group",
+          media: "🎥 Great with a 30s YouTube clip or youth night photo",
+          gTitle: "Youth — What youth nights look like",
+          gBody: "Because Sam also checked Youth, Day 6 shares when youth group meets, a fun photo or short video clip, and a one-tap 'I'm interested' button.",
+          tTitle: "Youth leader notified on tap",
+          tBody: "No staff middleman needed—interest goes straight to your youth leader's inbox while Monday's summary keeps everyone in sync."
+        }
+      },
+      worship: {
+        day4: {
+          short: "Music & Choir",
+          media: "🎥 Best with a YouTube worship clip from a recent Sunday",
+          gTitle: "Worship & Choir — Lifting our voices together",
+          gBody: "Every church has its own heartbeat. Here Day 4 shares a favorite YouTube clip from Sunday worship and how newcomers can join the choir, worship team, or fellowship lunch.",
+          tTitle: "Music / Hospitality leader notified",
+          tBody: "When Sam taps 'I'm interested,' your choir director or worship leader gets a personal heads-up right away."
+        },
+        day6: {
+          short: "Coffee w/ Pastor",
+          media: "📸 Great with a warm photo of your pastor or coffee corner",
+          gTitle: "Coffee with the Pastor — Casual 20-minute hello",
+          gBody: "Perfect for smaller churches: Day 6 invites Sam to a relaxed, zero-pressure cup of coffee with the pastor or elders—with one tap to say 'Count me in.'",
+          tTitle: "Pastor gets a direct reply",
+          tBody: "Tapping 'I'm interested' notifies the pastor directly so setting up a Tuesday coffee takes 30 seconds."
+        }
+      }
+    };
+
+    let activeProf = "small";
+    let activeDay = 0;
+    const dayTabsEl = document.getElementById("dayTabs");
+    const miniGridEl = document.getElementById("miniScheduleGrid");
+    const profBtns = Array.from(document.querySelectorAll(".profile-tab"));
+
+    function buildTwoWeeksData() {
+      const p = PROFILE_SCHEDULES[activeProf];
+      return [
+        { day: "Day 0", short: "Welcome video", media: "▶ Best with a 60s Unlisted YouTube video", gTitle: "Welcome — A one-minute video from your pastor", gBody: "Within minutes of Sam filling out the connect card, a warm personal note signed by your pastor arrives with your 1-minute unlisted YouTube welcome video.", tTitle: "New guest alert & to-do list", tBody: "Your welcome team immediately receives an alert: text Sam, mail a handwritten card, and add Sam to your church database." },
+        { day: "Day 2", short: "This Sunday", media: "📸 Great with a photo of your entrance or coffee table", gTitle: "This Sunday — Times, parking, fellowship & coffee", gBody: "Sam gets the practical Sunday basics nobody thinks to explain: where to park, where to grab coffee, what to expect, and a friendly photo of your space.", tTitle: "Morning text ready to send", tBody: "Your designated text volunteer gets a pre-written friendly check-in message ready to tap and send from their own phone." },
+        { day: "Day 4", ...p.day4 },
+        { day: "Day 6", ...p.day6 },
+        { day: "Day 8", short: "How we serve", media: "📸 Best with a real photo from your town", gTitle: "How we serve — A short story from your town", gBody: "A brief, genuine story (with a favorite photo or short YouTube clip) of how your congregation loves and serves neighbors locally—written in your church's own voice.", tTitle: "Monday summary check", tBody: "Every Monday morning, your team gets a short summary of any recent guests not yet followed up or added to your database." },
+        { day: "Day 10", short: "Church home", media: "✉ Written in your tradition's exact words", gTitle: "Church home — Your membership & belonging steps", gBody: "Worded faithfully for your church tradition (baptism, communion, membership class, or coffee with the pastor) so Sam never has to guess how to belong.", tTitle: "Zero manual chasing", tBody: "Everything continues automatically from your church's Google account—even during Christmas, Easter, or a busy pastoral care week." },
+        { day: "Day 12", short: "2 questions", media: "💬 Replies come straight to your inbox", gTitle: "Two quick questions — What helped? What could be better?", gBody: "A humble, two-question check-in inviting honest feedback from fresh eyes after Sam's first two weeks.", tTitle: "Sam's answers come straight to you", tBody: "Replies land directly in a real church inbox so your pastor and welcome team hear directly from new guests." }
+      ];
+    }
+
+    function renderTwoWeeks() {
+      const list = buildTwoWeeksData();
+      dayTabsEl.innerHTML = list.map((d, i) =>
+        `<button type="button" class="day-tab ${i === activeDay ? "active" : ""}" onclick="selectDay(${i})">${d.day}</button>`
+      ).join("");
+
+      const cur = list[activeDay];
+      document.getElementById("twDayLabel").textContent = `${cur.day.toUpperCase()} · WHAT SAM GETS`;
+      document.getElementById("twMediaBadge").textContent = cur.media;
+      document.getElementById("twGuestTitle").textContent = cur.gTitle;
+      document.getElementById("twGuestBody").textContent = cur.gBody;
+      document.getElementById("twTeamTitle").textContent = cur.tTitle;
+      document.getElementById("twTeamBody").textContent = cur.tBody;
+
+      miniGridEl.innerHTML = list.map((d, i) => `
+        <div class="mini-day-card ${i === activeDay ? "active" : ""}" onclick="selectDay(${i})">
+          <div style="font-size:11.5px;font-weight:900;color:var(--coral);">${d.day}</div>
+          <div style="font-size:14px;font-weight:900;margin-top:2px;">${d.short}</div>
+        </div>
+      `).join("") + `
+        <div class="mini-day-card" style="background:#F3F8F8;cursor:default;">
+          <div style="font-size:11.5px;font-weight:900;color:var(--teal);">Your strengths</div>
+          <div style="font-size:13px;font-weight:800;margin-top:2px;">Plug in any ministries + photos &amp; YouTube clips</div>
+        </div>
+      `;
+    }
+    window.selectDay = function(idx) { activeDay = idx; renderTwoWeeks(); };
+    profBtns.forEach((btn) => btn.addEventListener("click", () => {
+      activeProf = btn.dataset.prof;
+      profBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      if (activeDay !== 2 && activeDay !== 3) activeDay = 2; // Jump to Day 4 so they immediately see the customized ministry!
+      renderTwoWeeks();
+    }));
+    renderTwoWeeks();
+
+    // =========================================================================
+    // 4. TRY-YOUR-CHURCH LIVE SANDBOX & 60-SECOND PASTOR VIDEO SCRIPT
+    // =========================================================================
+    let simStep = 0;
+    let selectedMinistries = ["Small Groups", "Local Outreach"];
+    const sbChurch = document.getElementById("sbChurch");
+    const sbPastor = document.getElementById("sbPastor");
+    const simBtns = Array.from(document.querySelectorAll(".sim-step-btn"));
+    const minChips = Array.from(document.querySelectorAll(".min-chip"));
+    const phoneBody = document.getElementById("phoneBody");
+
+    function syncMinChips() {
+      minChips.forEach((chip) => {
+        const m = chip.dataset.min;
+        const on = selectedMinistries.includes(m);
+        chip.classList.toggle("active", on);
+        chip.textContent = `${on ? "✓" : "+"} ${m}`;
+      });
+    }
+    minChips.forEach((chip) => chip.addEventListener("click", () => {
+      const m = chip.dataset.min;
+      if (selectedMinistries.includes(m)) {
+        if (selectedMinistries.length > 1) selectedMinistries = selectedMinistries.filter((x) => x !== m);
+      } else {
+        selectedMinistries.push(m);
+      }
+      syncMinChips();
+      renderSandbox();
+    }));
+
+    function renderSandbox() {
+      const ch = sbChurch.value.trim() || "Grace Community Church";
+      const pa = sbPastor.value.trim() || "Pastor Dan Miller";
+      const firstMin = selectedMinistries[0] || "Small Groups";
+      document.getElementById("phoneChurchBar").textContent = ch.slice(0, 18);
+
+      document.getElementById("scriptOutput").textContent =
+        `"Hi! I'm ${pa} at ${ch}. I just wanted to say thank you for visiting with us today. Walking into a new church for the first time is a big step, and we're truly glad you came. Over the next couple of weeks I'll send a few short notes—including ${selectedMinistries.join(" and ")}—and if you ever have a question, just hit reply. Hope to see you again soon!"`;
+
+      if (simStep === 0) {
+        document.getElementById("phoneTime").textContent = "Sun 10:40";
+        const chipsHtml = selectedMinistries.map((m) =>
+          `<span style="background:#FFF3D6;border:1.5px solid #1A1E3A;padding:3px 8px;border-radius:999px;">☑ ${m}</span>`
+        ).join("");
+        phoneBody.innerHTML = `
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#F26430;text-transform:uppercase;">${ch}</div>
+            <h4 style="margin:4px 0 8px;font-size:18px;font-weight:900;">Online Connect Card</h4>
+            <div class="sms-bubble" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:12px;font-weight:800;">Name: <span style="color:#4B5170;">Sam Carter</span></div>
+              <div style="font-size:12px;font-weight:800;">Email: <span style="color:#4B5170;">sam@example.com</span></div>
+              <div style="font-size:11.5px;font-weight:800;margin-top:2px;">Your church's ministry strengths:</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;">
+                ${chipsHtml}
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="setSim(1)" class="neo-btn neo-btn-primary" style="width:100%;padding:10px;font-size:13px;">Submit Connect Card →</button>
+        `;
+      } else if (simStep === 1) {
+        document.getElementById("phoneTime").textContent = "Sun 11:01";
+        phoneBody.innerHTML = `
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#F26430;text-transform:uppercase;">Video &amp; Photo Note · ${pa}</div>
+            <div class="sms-bubble" style="margin-top:8px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <img src="./assets/pastor_dan.jpg" style="width:42px;height:42px;border-radius:999px;object-fit:cover;border:2px solid #1A1E3A;" alt="Pastor" />
+                <div>
+                  <div style="font-size:13px;font-weight:900;">${pa}</div>
+                  <div style="font-size:11.5px;color:#4B5170;font-weight:600;">So glad you were with us, Sam!</div>
+                </div>
+              </div>
+              <div style="background:#1A1E3A;color:#fff;border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:800;display:flex;justify-content:space-between;">
+                <span>▶ Watch YouTube Welcome</span>
+                <span style="color:#F8C537;font-family:monospace;">1:02</span>
+              </div>
+              <div style="margin-top:8px;padding:7px 9px;background:#FFF8EE;border:1.5px dashed #1A1E3A;border-radius:8px;font-size:11px;font-weight:700;color:#1A1E3A;">
+                📸 + Warm photo / clip of <strong>${firstMin}</strong> + "I'm interested" button
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="setSim(2)" class="neo-btn neo-btn-primary" style="width:100%;padding:10px;font-size:13px;">See Morning Team Prompt →</button>
+        `;
+      } else {
+        document.getElementById("phoneTime").textContent = "Mon 8:00";
+        phoneBody.innerHTML = `
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#1294A0;text-transform:uppercase;">Welcome Team Email</div>
+            <div class="sms-bubble" style="margin-top:8px;background:#FFF8EE;">
+              <div style="font-size:13px;font-weight:900;margin-bottom:6px;">Ready-to-send text for Sam:</div>
+              <div style="font-size:12px;color:#3F4566;font-weight:600;line-height:1.45;background:#fff;padding:8px;border-radius:8px;border:1.5px solid #E6DFD2;">
+                "Hi Sam! This is Sarah at ${ch}. Loved having you Sunday—saw you checked ${firstMin}, happy to introduce you this week!"
+              </div>
+              <div style="margin-top:8px;font-size:11px;font-weight:800;color:#2EB67D;">✓ Sent from a real person's phone</div>
+            </div>
+          </div>
+          <button type="button" onclick="setSim(0)" class="neo-btn neo-btn-secondary" style="width:100%;padding:10px;font-size:13px;">↺ Back to Connect Card</button>
+        `;
+      }
+    }
+    window.setSim = function(idx) {
+      simStep = idx;
+      simBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+      renderSandbox();
+    };
+    simBtns.forEach((b) => b.addEventListener("click", () => window.setSim(Number(b.dataset.sim))));
+    [sbChurch, sbPastor].forEach((el) => el.addEventListener("input", renderSandbox));
+    renderSandbox();
+
+    document.getElementById("copyScriptBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("scriptOutput").textContent); } catch (_) {}
+      const btn = document.getElementById("copyScriptBtn");
+      btn.textContent = "✓ Copied!";
+      setTimeout(() => { btn.textContent = "📋 Copy"; }, 1600);
+    });
+
+    // =========================================================================
+    // 5. 3-YEAR SUBSCRIPTION SAVINGS SLIDER
+    // =========================================================================
+    const subSlider = document.getElementById("subSlider");
+    function updateSavings() {
+      const m = Number(subSlider.value);
+      const y1 = m * 12, y2 = m * 24, y3 = m * 36;
+      document.getElementById("subSliderLabel").textContent = `$${m} / month`;
+      document.getElementById("txtY1").textContent = `$${y1.toLocaleString()} vs $99`;
+      document.getElementById("txtY2").textContent = `$${y2.toLocaleString()} vs $99`;
+      document.getElementById("txtY3").textContent = `$${y3.toLocaleString()} vs $99`;
+      document.getElementById("threeYrSaved").textContent = `$${(y3 - 99).toLocaleString()} saved`;
+    }
+    subSlider.addEventListener("input", updateSavings);
+    updateSavings();
+
+    // =========================================================================
+    // 6. ALL 18 PASTOR & OFFICE MANAGER FAQS (3 CATEGORIES)
+    // =========================================================================
+    const FAQS = {
+      start: [
+        ["What if our church doesn't have a Kids or Youth group?", "Kids and Youth are only an example! Every church has its own strengths that draw new people in—whether that's mid-week Bible study, choir and music, a neighborhood food pantry, seniors fellowship, or simply coffee around a table with the pastor. We build your connect card and two-week notes around your real ministries—and adding a warm photo or short YouTube video makes each note even more welcoming."],
+        ["How long until it's running?", "Your part is about an hour in total: a 15-minute form, reading the preview, and a 15-minute install. We send the preview within a few business days of your form. Most of the calendar time is simply waiting on your pastor's welcome video."],
+        ["Who at our church should handle this?", "Whoever handles the church email and calendar—usually the office administrator or a pastor. If they can fill out a Google Form and follow numbered steps, they can do this."],
+        ["We don't have a welcome video.", "Most churches don't, yet. We send a simple 60-second script. Record it on a phone in good light, upload it to YouTube as 'Unlisted,' and send us the link. Until then, that note waits instead of going out half-finished."],
+        ["We're not tech people. Is that a problem?", "No. We build everything before you touch it. The install guide is a short list of steps with pictures. If anything looks different from the guide, reply to our email and we'll get you through it."],
+        ["Do we have to get on a call?", "No. Everything happens by email and a couple of short forms, on your schedule."],
+        ["What if we don't use Google?", "You'll need one Google account the church controls. A free Gmail account works and can send to about 100 guests a day—plenty for most small churches. Your other email stays just as it is."]
+      ],
+      guests: [
+        ["Will guests feel like they're getting spam?", "The notes are short, signed by your pastor, and written the way your church talks. Guests check a permission box first, hear from you about every other day for two weeks, and can reply 'stop' at any time."],
+        ["Can guests reply to the emails?", "Yes, and they should. Replies go to a real inbox at your church, so a question about Sunday school reaches a real person."],
+        ["Does it send text messages?", "It writes them for you. Each morning your text person gets the messages ready to tap and send from their own phone, so the text comes from a real person at your church."],
+        ["Will it fit our tradition?", "Yes. We word baptism, communion, and membership the way your church does. Tell us the words you always use, and the ones you never do."],
+        ["We only get a few guests a month. Is it worth it?", "For a small church, every guest counts more. The system makes sure none of them slip through, even in the busiest week of the year."],
+        ["What happens to our guests' information?", "It stays in your church's Google account, in a sheet only you can see. We don't keep a copy after setup, and nothing is sold or shared."]
+      ],
+      after: [
+        ["Do we pay again next year?", "No. It keeps running on your Google account for as long as you use it. If you want us to make changes later, they're $25 each, or you can change the wording yourself for free."],
+        ["Can we change the emails later?", "Yes. The wording lives in a simple spreadsheet tab. Change a sentence there and the next note uses it. No code."],
+        ["Can several people get the alerts?", "Yes. List as many email addresses as you like for new-guest alerts and the Monday summary, and a separate person for texts if you want."],
+        ["Does it connect to Planning Center or ServantKeeper?", "It doesn't sync with them directly. Instead, each new-guest alert reminds your team to add the person, and the Monday summary lists anyone not entered yet."],
+        ["When our ministries change, what then?", "Edit the Ministries tab, then click 'Update connect card choices.' The connect card and the notes follow along."],
+        ["What if we stop using it?", "There's nothing to cancel. Turn off the connect card and it stops. Your guest list stays safely in your sheet."]
+      ]
+    };
+
+    let activeFaqCat = "start";
+    const faqTabs = Array.from(document.querySelectorAll(".faq-tab"));
+    const faqContainer = document.getElementById("faqContainer");
+    function renderFaqs() {
+      faqContainer.innerHTML = FAQS[activeFaqCat].map(([q, a], idx) => `
+        <details class="faq-item" ${idx === 0 ? "open" : ""}>
+          <summary>${q}</summary>
+          <p>${a}</p>
+        </details>
+      `).join("");
+    }
+    faqTabs.forEach((btn) => btn.addEventListener("click", () => {
+      activeFaqCat = btn.dataset.fcat;
+      faqTabs.forEach((b) => b.classList.toggle("active", b === btn));
+      renderFaqs();
+    }));
+    renderFaqs();
+
+    // =========================================================================
+    // 7. STRIPE / INVOICE / CHECK CHECKOUT MODAL
+    // =========================================================================
+    const checkoutModal = document.getElementById("checkoutModal");
+    const checkoutMain = document.getElementById("checkoutMain");
+    const checkoutDone = document.getElementById("checkoutDone");
+    const stripeDirectBtn = document.getElementById("stripeDirectBtn");
+
+    document.querySelectorAll(".open-checkout-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (STRIPE_PAYMENT_LINK) {
+          window.open(STRIPE_PAYMENT_LINK, "_blank");
+          return;
+        }
+        checkoutMain.style.display = "block";
+        checkoutDone.style.display = "none";
+        checkoutModal.classList.add("open");
+      });
+    });
+
+    stripeDirectBtn.addEventListener("click", (e) => {
+      if (STRIPE_PAYMENT_LINK) {
+        stripeDirectBtn.href = STRIPE_PAYMENT_LINK;
+        return;
+      }
+      e.preventDefault();
+      document.getElementById("checkoutDoneMsg").textContent =
+        "Stripe Payment Link slot is ready! Paste your $99 Stripe Payment Link into STRIPE_PAYMENT_LINK at the top of landing.html (or submit your church email on the previous screen to test invoice requests).";
+      checkoutMain.style.display = "none";
+      checkoutDone.style.display = "block";
+    });
+
+    const closeCheckout = () => checkoutModal.classList.remove("open");
+    document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckout);
+    document.getElementById("checkoutBackBtn").addEventListener("click", closeCheckout);
+    checkoutModal.addEventListener("click", (e) => { if (e.target === checkoutModal) closeCheckout(); });
+
+    document.querySelectorAll(".open-invoice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (STRIPE_PAYMENT_LINK) stripeDirectBtn.href = STRIPE_PAYMENT_LINK;
+        stripeDirectBtn.target = "_blank";
+        checkoutMain.style.display = "block";
+        checkoutDone.style.display = "none";
+        checkoutModal.classList.add("open");
+      });
+    });
+
+    document.getElementById("invoiceForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ch = document.getElementById("invChurch").value.trim();
+      const em = document.getElementById("invEmail").value.trim();
+      const subject = encodeURIComponent(`Guest Welcome System ($99 Invoice / Check) — ${ch}`);
+      const body = encodeURIComponent(`Hi Pastor TK Lee,\n\nWe'd like to reserve a $99 Founding Church spot for ${ch} and pay by invoice / church check.\n\nReply email: ${em}\n`);
+      window.location.href = `mailto:ngmtogether@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById("checkoutDoneMsg").textContent =
+        `Your email app is opening a pre-addressed note to ngmtogether@gmail.com for ${ch} ($99 Founding Church Price).`;
+      checkoutMain.style.display = "none";
+      checkoutDone.style.display = "block";
+    });
+
+    // Boot directly on Scene 2 (Sunday 11:01 Pastor Dan hero scene!)
+    updateSoundButtons();
+    goToScene(1, false);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
