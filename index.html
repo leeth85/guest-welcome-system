@@ -527,6 +527,28 @@
     @media (max-width: 880px) { .price-layout { grid-template-columns: 1fr; } }
     .inc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
     @media (max-width: 640px) { .inc-grid { grid-template-columns: 1fr; } }
+    .bundle-banner {
+      margin-top: 28px; padding: 26px 28px; border-radius: 20px;
+      background: linear-gradient(135deg, #1A1E3A 0%, #262C52 100%);
+      color: #FFFFFF; border: 3px solid var(--ink); box-shadow: 6px 7px 0 var(--gold);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .bundle-banner .bundle-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; background: var(--gold); color: var(--ink);
+      font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .bundle-banner h3 { margin: 10px 0 6px; font-size: clamp(20px, 2.4vw, 25px); font-weight: 900; line-height: 1.2; color: #FFFFFF; }
+    .bundle-banner p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.86); line-height: 1.55; max-width: 650px; }
+    .bundle-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .modal-bundle-tip {
+      margin-top: 14px; padding: 11px 13px; border-radius: 12px;
+      background: #FFF8EE; border: 1.5px solid var(--ink);
+      font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.45;
+    }
+    .modal-bundle-tip a { color: var(--coral); font-weight: 900; text-decoration: underline; }
+    @media (max-width: 640px) { .bundle-banner { padding: 20px 18px; } }
+
     .guarantee-box {
       margin-top: 18px; padding: 13px 16px; border-radius: 12px;
       background: #FFFFFF; border: 2px solid var(--ink);
@@ -1313,6 +1335,25 @@
           </div>
         </div>
       </div>
+
+      <!-- SUNDAYKIT PLATFORM ANNUAL BUNDLE ($99 LIFETIME OFFER) -->
+      <div class="bundle-banner" id="sundaykit-bundle">
+        <div>
+          <span class="bundle-pill">✨ SundayKit All-In-One Bundle · Save $100 More</span>
+          <h3>Want Guest Welcome System for <span style="color:var(--gold);">$99</span> instead of $199?</h3>
+          <p>
+            Need a church website, mobile &amp; print Sunday bulletin, 1-click worship slides, YouTube sermon sync, and pew QR/NFC tools too? Join <strong>SundayKit Plus Annual ($200/yr — 2 months free)</strong> and unlock the Lifetime Guest Welcome System for just <strong>$99 one-time</strong> ($299 total for everything).
+          </p>
+        </div>
+        <div class="bundle-actions">
+          <a href="https://sundaykit-platform.vercel.app/pricing?billing=annual&addon=guest" target="_blank" rel="noopener" class="neo-btn neo-btn-primary">
+            Bundle with SundayKit Annual ($99) →
+          </a>
+          <a href="https://sundaykit-platform.vercel.app/" target="_blank" rel="noopener" class="neo-btn neo-btn-secondary">
+            Explore SundayKit Platform ↗
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1353,7 +1394,10 @@
 
   <footer>
     <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
-      <div style="font-weight:900;color:var(--ink);">Guest Welcome System · Pastor TK Lee</div>
+      <div style="font-weight:900;color:var(--ink);">
+        Guest Welcome System · Pastor TK Lee
+        <span style="font-weight:600;color:var(--ink-soft);"> · Part of <a href="https://sundaykit-platform.vercel.app/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:800;">SundayKit Platform ↗</a></span>
+      </div>
       <div>Questions first? Email <a href="mailto:ngmtogether@gmail.com" style="color:var(--coral);font-weight:800;">ngmtogether@gmail.com</a> and I'll write back myself.</div>
     </div>
   </footer>
@@ -1386,6 +1430,11 @@
           </div>
           <button type="submit" class="neo-btn neo-btn-secondary" style="width:100%;">Prepare $199 Invoice / Check Request →</button>
         </form>
+
+        <div class="modal-bundle-tip">
+          💡 <strong>Want Guest Welcome for $99 instead of $199?</strong> Pair it with <strong>SundayKit Plus Annual ($200/yr)</strong> (website + bulletins + slides + QR/NFC) and save $100 →
+          <a href="https://sundaykit-platform.vercel.app/pricing?billing=annual&addon=guest" target="_blank" rel="noopener">Bundle on SundayKit Platform ↗</a>
+        </div>
       </div>
       <div id="checkoutDone" style="display:none;text-align:left;padding:6px 0;">
         <div style="font-size:32px;margin-bottom:6px;text-align:center;">✉️</div>

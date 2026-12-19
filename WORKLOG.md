@@ -1,5 +1,14 @@
 # WORKLOG
 
+## 2026-12-19 (2차 — SundayKit Platform 연간 번들 `$99` 양방향 연결)
+- **사용한 도구**: Antigravity, Aside Browser, Stripe MCP
+- **바꾼 내용**:
+  - `index.html` 가격 섹션 하단에 **SundayKit Plus Annual (`$200/yr`) 번들 시 Guest Welcome System `$99` 할인(Save `$100`)** 배너 카드 추가 (`https://sundaykit-platform.vercel.app/pricing?billing=annual&addon=guest` 및 홈 연결)
+  - 결제 모달(`#checkoutModal`) 하단과 푸터에 SundayKit Platform 연동 링크 추가
+  - 모바일(`390px`)·데스크톱(`1440px`) 가로 넘침 `0px` 재검증 완료
+- **다음 할 일**:
+  - Stripe 대시보드(상품 `prod_ViPpA8F7TEUUg5`)에서 `$199` 일회성 가격 및 단독 구매용 결제 링크 생성 후 `index.html`의 `STRIPE_PAYMENT_LINK` 교체 (기존 `$99` 가격 `price_1UgyzwH2WobK8SpfcPAM4l21`은 SundayKit 연간 번들용 `STRIPE_PRICE_GUEST_ANNUAL`로 유지)
+
 ## 2026-12-19
 - **사용한 도구**: Antigravity, Aside Browser, Stripe MCP
 - **바꾼 내용**:
