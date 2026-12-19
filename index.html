@@ -28,6 +28,7 @@
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     .container {
@@ -149,6 +150,26 @@
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .nav-actions .neo-btn { padding: 9px 15px; font-size: 13.5px; }
     @media (max-width: 1020px) { .nav-links { display: none; } }
+    .nav-cta-short { display: none; }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 60px; gap: 8px; }
+      .logo { font-size: 14.5px; gap: 7px; }
+      .logo-mark { width: 28px; height: 28px; font-size: 13px; border-radius: 8px; }
+      .nav-actions .neo-btn { padding: 7px 11px; font-size: 12px; }
+      .nav-cta-full { display: none; }
+      .nav-cta-short { display: inline; }
+      .neo-btn { white-space: normal; text-align: center; }
+      .founding-note { flex-wrap: wrap; row-gap: 4px; }
+      .video-topbar { flex-wrap: wrap; }
+      .ui-stack { top: 8px; right: 8px; max-width: 72%; gap: 5px; }
+      .motion-card { width: auto !important; max-width: 230px; padding: 7px 10px; border-radius: 11px; }
+      .pill-chip { font-size: 10px; padding: 4px 8px; }
+      .caption-row { flex-direction: column; gap: 8px; }
+      .iphone { width: 100%; max-width: 316px; }
+      .year-row { grid-template-columns: 52px 1fr 94px; gap: 8px; font-size: 12px; }
+      .final-cta { padding: 36px 20px; }
+    }
 
     /* HERO */
     .hero {
@@ -504,6 +525,13 @@
     /* PRICING ($199 ONCE, REGULARLY $299) + 3-YEAR SAVINGS */
     .price-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px; align-items: stretch; }
     @media (max-width: 880px) { .price-layout { grid-template-columns: 1fr; } }
+    .inc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    @media (max-width: 640px) { .inc-grid { grid-template-columns: 1fr; } }
+    .guarantee-box {
+      margin-top: 18px; padding: 13px 16px; border-radius: 12px;
+      background: #FFFFFF; border: 2px solid var(--ink);
+      font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5;
+    }
     .inc-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; font-weight: 600; }
     .inc-yes li::before { content: "✓ "; color: var(--green); font-weight: 900; }
     .inc-no li { color: var(--ink-soft); }
@@ -579,8 +607,7 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a href="./studio.html" class="neo-btn neo-btn-secondary" title="Open Custom Promo Video Exporter">🎬 Studio</a>
-        <button type="button" class="neo-btn neo-btn-primary open-checkout-btn">Get started for $199 →</button>
+        <button type="button" class="neo-btn neo-btn-primary open-checkout-btn"><span class="nav-cta-full">Get started for $199 →</span><span class="nav-cta-short">Start · $199 →</span></button>
       </div>
     </div>
   </header>
@@ -665,7 +692,7 @@
                     ▶ Watch my welcome video · 1:02
                   </div>
                 </button>
-                <div class="pill-chip beat-2">👆 Click card to preview note</div>
+                <div class="pill-chip beat-2">👆 Click to watch a real 1-min church video</div>
               </div>
             </div>
 
@@ -894,8 +921,11 @@
 
       <div style="text-align:center;margin-top:26px;">
         <a href="./christ-umc.html" target="_blank" rel="noopener" class="neo-btn neo-btn-secondary">
-          ⛪ Open Christ UMC's Live "I'm New" Page →
+          ⛪ Try Christ UMC's Interactive "I'm New" Demo →
         </a>
+        <p style="margin:10px auto 0;max-width:560px;font-size:13px;color:var(--ink-soft);font-weight:600;">
+          Safe interactive demo — feel free to test the Connect Card &amp; Membership form. Demo submissions stay in your browser and are never sent to the church.
+        </p>
       </div>
     </div>
   </section>
@@ -950,7 +980,8 @@
 
       <p style="text-align:center;margin:20px auto 0;max-width:740px;font-size:13.5px;color:var(--ink-soft);font-weight:600;">
         <strong>Each morning:</strong> texts written out and ready to send · <strong>Each Monday:</strong> a short summary for the team.<br />
-        Never more than one note a day. Replying "stop" ends it. If Sam fills out the card again, Sam gets a short "Welcome back!" and your team hears about it.
+        Never more than one note a day. Replying "stop" ends it. If Sam fills out the card again, Sam gets a short "Welcome back!" and your team hears about it.<br />
+        <em>Timing is flexible:</em> send Day 0 within minutes or the next morning, and run a 2-week or 30-day cadence (like Christ UMC) to match your church.
       </p>
     </div>
   </section>
@@ -1215,7 +1246,7 @@
 
           <hr style="border:none;border-top:2px solid var(--line);margin:22px 0;" />
 
-          <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:20px;">
+          <div class="inc-grid">
             <div>
               <strong style="font-size:14px;text-transform:uppercase;letter-spacing:0.04em;">Included</strong>
               <ul class="inc-list inc-yes">
@@ -1236,6 +1267,9 @@
                 <li>Changes after 14 days ($25 each, or edit yourself free)</li>
               </ul>
             </div>
+          </div>
+          <div class="guarantee-box">
+            🛡️ <strong>Peace-of-Mind Setup Guarantee:</strong> I stay with your church by email until your system is live and tested. If it isn't running smoothly for your church, I'll refund your $199 in full.
           </div>
         </div>
 
@@ -1311,7 +1345,7 @@
         </p>
         <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
           <button type="button" class="neo-btn neo-btn-primary open-checkout-btn">Get started for $199 →</button>
-          <a href="./studio.html" class="neo-btn neo-btn-secondary">🎬 Open HD Promo Video Studio</a>
+          <button type="button" class="neo-btn neo-btn-secondary open-invoice-btn">📄 Request Invoice / Pay by Check</button>
         </div>
       </div>
     </div>
@@ -1325,39 +1359,45 @@
   </footer>
 
   <!-- STRIPE / INVOICE / CHECK CHECKOUT MODAL -->
-  <div id="checkoutModal">
-    <div class="neo-card" style="width:100%;max-width:460px;padding:28px;position:relative;">
-      <button id="closeCheckoutBtn" type="button" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;font-weight:900;cursor:pointer;">✕</button>
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="neo-card" style="width:100%;max-width:480px;padding:28px;position:relative;max-height:92vh;overflow-y:auto;">
+      <button id="closeCheckoutBtn" type="button" aria-label="Close checkout dialog" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;font-weight:900;cursor:pointer;">✕</button>
       <div id="checkoutMain">
         <span class="eyebrow" style="margin-bottom:10px;">Founding Church Spot · $199 Once (Reg. $299)</span>
-        <h3 style="margin:0 0 6px;font-size:22px;font-weight:900;">Start your Guest Welcome System</h3>
+        <h3 id="checkoutTitle" style="margin:0 0 6px;font-size:22px;font-weight:900;">Start your Guest Welcome System</h3>
         <p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-soft);font-weight:500;">
-          Pay $199 once online via Stripe (regularly $299 — Card, Apple Pay, or US Bank ACH), or request an invoice to pay by church check.
+          Pay $199 once securely online via Stripe (regularly $299), or request an invoice to pay by church check. Backed by our full setup guarantee.
         </p>
 
-        <a id="stripeDirectBtn" href="#stripe-checkout" class="neo-btn neo-btn-primary" style="width:100%;margin-bottom:14px;">
+        <a id="stripeDirectBtn" href="#stripe-checkout" target="_blank" rel="noopener" class="neo-btn neo-btn-primary" style="width:100%;margin-bottom:14px;">
           💳 Pay $199 One-Time via Stripe →
         </a>
 
-        <div style="text-align:center;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:12px;">— OR REQUEST AN INVOICE / PAY BY CHECK —</div>
+        <div style="text-align:center;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:12px;">— OR REQUEST AN INVOICE / PAY BY CHURCH CHECK —</div>
 
         <form id="invoiceForm" style="display:flex;flex-direction:column;gap:10px;">
           <div class="field">
-            <label>Church Name &amp; City/State</label>
+            <label for="invChurch">Church Name &amp; City/State</label>
             <input id="invChurch" type="text" required placeholder="e.g., Grace Church · Austin, TX" />
           </div>
           <div class="field">
-            <label>Your Name &amp; Church Email</label>
+            <label for="invEmail">Your Church Email</label>
             <input id="invEmail" type="email" required placeholder="office@yourchurch.org" />
           </div>
-          <button type="submit" class="neo-btn neo-btn-secondary" style="width:100%;">Request $199 Invoice / Check Instructions</button>
+          <button type="submit" class="neo-btn neo-btn-secondary" style="width:100%;">Prepare $199 Invoice / Check Request →</button>
         </form>
       </div>
-      <div id="checkoutDone" style="display:none;text-align:center;padding:12px 0;">
-        <div style="font-size:42px;margin-bottom:8px;">✉️</div>
-        <h3 style="margin:0 0 8px;font-size:21px;font-weight:900;">Pastor TK Lee has your note!</h3>
-        <p id="checkoutDoneMsg" style="margin:0 0 18px;font-size:14px;color:var(--ink-soft);font-weight:600;"></p>
-        <button type="button" id="checkoutBackBtn" class="neo-btn neo-btn-primary">Back to Page</button>
+      <div id="checkoutDone" style="display:none;text-align:left;padding:6px 0;">
+        <div style="font-size:32px;margin-bottom:6px;text-align:center;">✉️</div>
+        <h3 style="margin:0 0 8px;font-size:20px;font-weight:900;text-align:center;">One quick step to send your request</h3>
+        <p id="checkoutDoneMsg" style="margin:0 0 12px;font-size:13.5px;color:var(--ink-soft);font-weight:600;line-height:1.5;"></p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          <a id="gmailComposeBtn" href="#" target="_blank" rel="noopener" class="neo-btn neo-btn-primary" style="width:100%;font-size:14px;">📧 Open Pre-Filled Request in Gmail →</a>
+          <a id="mailtoFallbackBtn" href="#" class="neo-btn neo-btn-secondary" style="width:100%;font-size:14px;">✉️ Open in Default Email App</a>
+          <button type="button" id="copyInvoiceBtn" class="neo-btn neo-btn-secondary" style="width:100%;font-size:14px;">📋 Copy Message &amp; Email (ngmtogether@gmail.com)</button>
+        </div>
+        <pre id="invoicePreviewText" style="margin:0 0 14px;padding:10px 12px;background:#FFF8EE;border:1.5px solid var(--ink);border-radius:10px;font-family:inherit;font-size:12px;white-space:pre-wrap;color:var(--ink);line-height:1.45;"></pre>
+        <button type="button" id="checkoutBackBtn" class="neo-btn neo-btn-secondary" style="width:100%;font-size:13.5px;">← Back to Page</button>
       </div>
     </div>
   </div>
@@ -2012,16 +2052,26 @@
     const checkoutDone = document.getElementById("checkoutDone");
     const stripeDirectBtn = document.getElementById("stripeDirectBtn");
 
+    function openCheckoutModal(focusInvoice = false) {
+      if (STRIPE_PAYMENT_LINK) {
+        stripeDirectBtn.href = STRIPE_PAYMENT_LINK;
+        stripeDirectBtn.target = "_blank";
+        stripeDirectBtn.rel = "noopener";
+      }
+      checkoutMain.style.display = "block";
+      checkoutDone.style.display = "none";
+      checkoutModal.classList.add("open");
+      if (focusInvoice) {
+        setTimeout(() => document.getElementById("invChurch").focus(), 60);
+      }
+    }
+
     document.querySelectorAll(".open-checkout-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (STRIPE_PAYMENT_LINK) {
-          window.open(STRIPE_PAYMENT_LINK, "_blank");
-          return;
-        }
-        checkoutMain.style.display = "block";
-        checkoutDone.style.display = "none";
-        checkoutModal.classList.add("open");
-      });
+      btn.addEventListener("click", () => openCheckoutModal(false));
+    });
+
+    document.querySelectorAll(".open-invoice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openCheckoutModal(true));
     });
 
     stripeDirectBtn.addEventListener("click", (e) => {
@@ -2031,7 +2081,7 @@
       }
       e.preventDefault();
       document.getElementById("checkoutDoneMsg").textContent =
-        "Stripe Payment Link slot is ready! Paste your $199 Stripe Payment Link into STRIPE_PAYMENT_LINK at the top of landing.html (or submit your church email on the previous screen to test invoice requests).";
+        "Online Stripe checkout is temporarily being updated. Please use the invoice / check request options below or email ngmtogether@gmail.com directly.";
       checkoutMain.style.display = "none";
       checkoutDone.style.display = "block";
     });
@@ -2040,28 +2090,35 @@
     document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckout);
     document.getElementById("checkoutBackBtn").addEventListener("click", closeCheckout);
     checkoutModal.addEventListener("click", (e) => { if (e.target === checkoutModal) closeCheckout(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && checkoutModal.classList.contains("open")) closeCheckout(); });
 
-    document.querySelectorAll(".open-invoice-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (STRIPE_PAYMENT_LINK) stripeDirectBtn.href = STRIPE_PAYMENT_LINK;
-        stripeDirectBtn.target = "_blank";
-        checkoutMain.style.display = "block";
-        checkoutDone.style.display = "none";
-        checkoutModal.classList.add("open");
-      });
-    });
-
+    let lastInvoicePlain = "";
     document.getElementById("invoiceForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const ch = document.getElementById("invChurch").value.trim();
       const em = document.getElementById("invEmail").value.trim();
-      const subject = encodeURIComponent(`Guest Welcome System ($199 Invoice / Check) — ${ch}`);
-      const body = encodeURIComponent(`Hi Pastor TK Lee,\n\nWe'd like to reserve a $199 Founding Church spot (regularly $299) for ${ch} and pay by invoice / church check.\n\nReply email: ${em}\n`);
-      window.location.href = `mailto:ngmtogether@gmail.com?subject=${subject}&body=${body}`;
+      const rawSubject = `Guest Welcome System ($199 Invoice / Check) — ${ch}`;
+      const rawBody = `Hi Pastor TK Lee,\n\nWe'd like to reserve a $199 Founding Church spot (regularly $299) for ${ch} and pay by invoice / church check.\n\nReply email: ${em}`;
+      const subject = encodeURIComponent(rawSubject);
+      const body = encodeURIComponent(rawBody + "\n");
+      const mailtoUrl = `mailto:ngmtogether@gmail.com?subject=${subject}&body=${body}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ngmtogether@gmail.com&su=${subject}&body=${body}`;
+      lastInvoicePlain = `To: ngmtogether@gmail.com\nSubject: ${rawSubject}\n\n${rawBody}`;
+
+      document.getElementById("gmailComposeBtn").href = gmailUrl;
+      document.getElementById("mailtoFallbackBtn").href = mailtoUrl;
+      document.getElementById("invoicePreviewText").textContent = lastInvoicePlain;
       document.getElementById("checkoutDoneMsg").textContent =
-        `Your email app is opening a pre-addressed note to ngmtogether@gmail.com for ${ch} ($199 Founding Church Price, regularly $299).`;
+        `Choose Gmail, your default email app, or copy the message below to send your $199 invoice/check request for ${ch} to ngmtogether@gmail.com. Pastor TK Lee replies within 1 business day.`;
       checkoutMain.style.display = "none";
       checkoutDone.style.display = "block";
+    });
+
+    document.getElementById("copyInvoiceBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(lastInvoicePlain); } catch (_) {}
+      const btn = document.getElementById("copyInvoiceBtn");
+      btn.textContent = "✓ Copied! Paste into an email to ngmtogether@gmail.com";
+      setTimeout(() => { btn.textContent = "📋 Copy Message & Email (ngmtogether@gmail.com)"; }, 2600);
     });
 
     // Boot directly on Scene 2 (Sunday 11:01 Pastor Dan hero scene!)

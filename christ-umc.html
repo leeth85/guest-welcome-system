@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I'm New | Christ United Methodist Church</title>
+<title>Interactive Church Demo (Christ UMC) | Guest Welcome System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT@9..144,500,100&display=swap">
 <style>
@@ -36,6 +37,16 @@ section{padding:88px 0}
 .hero .video{flex:1 1 440px}
 .vid{aspect-ratio:16/9;background:#3A3633;border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none}
 .vid span{color:#D6D2CC;font-size:14px}
+.vfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.vplayer{display:block;width:100%;aspect-ratio:16/9;background:#2B1D1D;border-radius:10px;object-fit:cover}
+.vfig figcaption{font-size:14px;color:var(--muted);font-weight:600}
+.vwrap{position:relative}
+.unmute{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#A20000;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:600 15px Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.unmute:hover{background:#7f0000}
+.unmute.jane{background:#24597A}
+.unmute.jane:hover{background:#1C4761}
+.jfig .vplayer{border:3px solid #24597A}
+.jfig figcaption{color:#24597A}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 /* connect card */
 .connect .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
@@ -106,13 +117,6 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .mgrid ol li strong{display:block}
 .jvid{display:flex;align-items:center;gap:16px;background:#24597A;color:#fff;border-radius:8px;padding:18px 20px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.35}
 .jvid:hover{background:#1C4761}
-.vid-player-box{border-radius:8px;overflow:hidden;background:#141414;box-shadow:0 10px 28px rgba(20,20,20,.12);border:1px solid var(--line)}
-.vid-player-box video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#000}
-.vid-caption{padding:10px 14px;background:#fff;font-family:var(--label);font-size:13.5px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line)}
-.jvid-box{border:2px solid #24597A;border-radius:10px;overflow:hidden;background:#141414}
-.jvid-box video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#000}
-.jvid-caption{padding:11px 16px;background:#24597A;color:#fff;font-family:var(--label);font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
-
 .mgrid ol li{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px;line-height:1.55}
 .mgrid ol li strong{color:var(--ink);font-size:18px}
 .mform{max-width:760px;margin:40px 0 0;background:#fff;border:1px solid var(--line);border-top:4px solid #24597A;border-radius:8px;padding:28px}
@@ -136,9 +140,33 @@ footer h3{color:var(--ink);font-size:17px;margin-bottom:6px}
 footer a{color:var(--red)}
 footer div{display:flex;flex-direction:column;gap:2px}
 @media (max-width:640px){section{padding:64px 0}.card{padding:22px}.connect .intro{position:static}}
+
+.demo-bar{background:#1A1E3A;color:#fff;padding:10px 18px;font:600 13.5px/1.45 Montserrat,Arial,sans-serif;border-bottom:3px solid #F26430;position:sticky;top:0;z-index:50}
+.demo-bar-inner{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.demo-pill{display:inline-block;background:#F26430;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo-link{color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);white-space:nowrap}
+.demo-link:hover{background:rgba(255,255,255,.12);color:#fff}
+.demo-link-primary{background:#F26430;border-color:#F26430;color:#fff}
+.demo-link-primary:hover{background:#DE511D;color:#fff}
+.demo-note-box{margin-top:18px;max-width:780px;background:#fff;border:1.5px solid #24597A;border-left:5px solid #24597A;border-radius:8px;padding:14px 18px;font-size:14px;color:var(--ink);line-height:1.55}
+.demo-result{margin-top:18px;text-align:left;background:#F6FAFC;border:1.5px solid #24597A;border-radius:8px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.demo-result ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;color:var(--muted)}
+.demo-badge-inline{display:inline-block;background:#24597A;color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+
 </style>
 </head>
 <body>
+<div class="demo-bar" role="region" aria-label="Demo mode notice">
+<div class="demo-bar-inner">
+<div><span class="demo-pill">Safe Interactive Demo</span>Built for Christ UMC (Rockford, IL). Test the Connect Card &amp; Membership form freely—demo submissions stay in your browser and are never sent.</div>
+<div class="demo-actions">
+<a class="demo-link" href="./">← Back to Guest Welcome System</a>
+<a class="demo-link demo-link-primary" href="./#price">Get this for your church ($199) →</a>
+</div>
+</div>
+</div>
+
 
 <header>
 <div class="wrap">
@@ -158,22 +186,17 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <div class="text">
 <p class="eyebrow">Welcome</p>
 <h1>We're so glad you're here.</h1>
-<p class="lead">Whether it's your first Sunday or you've been coming for a while, we'd love to get to know you. Fill out our connect card and Pastor Caleb will send you a short hello.</p>
+<p class="lead">Whether it's your first Sunday or you've been coming for a while, we'd love to get to know you. Fill out our connect card and Pastor Caleb will send you a short hello the next morning.</p>
 <div class="row">
 <a class="btn btn-red" href="#connect">Fill out the connect card</a>
 <a class="btn btn-line" href="#next">What happens next?</a>
 </div>
 </div>
 <div class="video">
-<div class="vid-player-box">
-<video id="calebVid" controls playsinline preload="metadata" poster="https://leeth85.github.io/guest-welcome-system/assets/videos/caleb-poster.jpg">
-  <source src="https://leeth85.github.io/guest-welcome-system/assets/videos/caleb-welcome.mp4" type="video/mp4">
-</video>
-<div class="vid-caption">
-  <span>A welcome from Pastor Caleb Hong</span>
-  <span style="color:var(--red)">1:02</span>
-</div>
-</div>
+<figure class="vfig">
+<div class="vwrap"><video class="vplayer" id="calebv" poster="./assets/videos/caleb-poster.jpg" autoplay muted playsinline controls preload="auto" src="./assets/videos/caleb-welcome.mp4" aria-label="A welcome video from Pastor Caleb Hong"></video><button type="button" class="unmute" id="unmute"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Tap to hear Pastor Caleb</button></div>
+<figcaption>A welcome from Pastor Caleb Hong</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -237,9 +260,17 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <button class="btn btn-red" type="submit" id="send">Send my connect card</button>
 </form>
 <div class="thanks" id="thanks" role="status">
+<span class="demo-badge-inline">Demo Mode · Nothing Was Sent to Christ UMC</span>
 <h3>Thank you, <span id="tname"></span>!</h3>
-<p class="lead">Watch for a hello from Pastor Caleb in the next few minutes. If you chose email and don't see it, peek in your Promotions folder.</p>
-<p><a href="#next">See what happens next</a></p>
+<p class="lead">In a live church setup, your guest sees this screen immediately—and here is what fires automatically inside your church's Google account:</p>
+<div class="demo-result">
+<strong>Automated follow-up triggered for <span id="tdemoName"></span>:</strong>
+<ul id="tdemoList"></ul>
+</div>
+<div class="row" style="justify-content:center;margin-top:20px">
+<button class="btn btn-line" type="button" id="resetDemoBtn">Test the form again</button>
+<a class="btn btn-red" href="./#price">Get this for your church ($199 once) →</a>
+</div>
 </div>
 </div>
 </div>
@@ -249,14 +280,16 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <div class="wrap">
 <p class="eyebrow">What happens next</p>
 <h2>A few short notes over your first couple of weeks</h2>
-<p class="lead" style="margin-top:14px;max-width:760px">About one note every other day, by email, text, or both. Every note comes from a real person, so you can just reply. And you can reply STOP any time.</p>
+<p class="lead" style="margin-top:14px;max-width:760px">A few short notes over your first month, never more than one a day, by email, text, or both. Every note comes from a real person, so you can just reply. And you can reply STOP any time.</p>
+<div class="demo-note-box"><strong>Custom to your church:</strong> Christ UMC chose a next-morning welcome and a 30-day cadence. When we build your Guest Welcome System, we customize the timing (same-day within minutes or next morning, 2 weeks or 4 weeks) and every ministry track around your congregation.</div>
 <ol class="steps">
-<li><div class="card"><span class="day">Right away</span><h3>A welcome from Pastor Caleb</h3><p>A thank-you note and a one-minute video from our senior pastor.</p></div></li>
-<li><div class="card"><span class="day">Next</span><h3>What to expect on Sunday</h3><p>Service times, which door to use, what to wear, and what happens for kids.</p></div></li>
-<li><div class="card"><span class="day">Then</span><h3>The ministries you checked</h3><p>One note for each ministry you checked, with a short video. Tap "I'm interested" and the leader will reach out to you personally.</p></div></li>
-<li><div class="card"><span class="day">Then</span><h3>How we make a difference</h3><p>Short stories of our outreach programs in Rockford and around the world, and how to try one once.</p></div></li>
-<li class="jane"><div class="card"><span class="day">Then</span><h3>Making Christ UMC your home</h3><p>Clear, simple steps to membership, if and when you're ready.</p></div></li>
-<li><div class="card"><span class="day">Last</span><h3>Two quick questions</h3><p>One minute of honest feedback helps us welcome the next person better.</p></div></li>
+<li><div class="card"><span class="day">The next morning</span><h3>A welcome from Pastor Caleb</h3><p>A thank-you note, a one-minute video from our senior pastor, and the dates of the notes to come.</p></div></li>
+<li><div class="card"><span class="day">The Saturday before your next Sunday</span><h3>What to expect this Sunday</h3><p>Service times, which door to use, what to wear, what happens for kids, and coffee in the Fellowship Hall after worship.</p></div></li>
+<li><div class="card"><span class="day">The week after</span><h3>The ministries you checked</h3><p>One note every other day for each ministry you checked, with a short video. Tap "I'm interested" and the leader will reach out to you personally.</p></div></li>
+<li><div class="card"><span class="day">Then</span><h3>How we serve Rockford</h3><p>Short stories of Thanksgiving Baskets and the Layette Project, and how to try a project once.</p></div></li>
+<li><div class="card"><span class="day">About two weeks in</span><h3>Serving beyond Rockford</h3><p>A short story from our United Women in Faith and their work with G4G in Ghana.</p></div></li>
+<li class="jane"><div class="card"><span class="day">About three weeks in</span><h3>Making Christ UMC your home</h3><p>A video from Pastor Jane and clear, simple steps to membership, if and when you're ready.</p></div></li>
+<li><div class="card"><span class="day">About a month in</span><h3>Two quick questions</h3><p>One minute of honest feedback helps us welcome the next person better.</p></div></li>
 </ol>
 </div>
 </section>
@@ -280,10 +313,12 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <div class="videos">
 <a href="https://youtu.be/HwoVWqIneOk"><span class="tag">Kids</span><span class="vt">Vacation Bible School</span><span class="watch">Watch (3:36)</span></a>
 <a href="https://youtu.be/3hG6WCW9Sg0"><span class="tag">Youth</span><span class="vt">Workcamp</span><span class="watch">Watch (4:56)</span></a>
+<a href="https://www.youtube.com/watch?v=fMqrx144zVY"><span class="tag">Serving Others</span><span class="vt">Tender Loving Crafts (TLC)</span><span class="watch">Watch (3:36)</span></a>
+<a href="https://www.youtube.com/watch?v=JvcKzoiBEtk"><span class="tag">Discipleship</span><span class="vt">Discipleship Testimonies</span><span class="watch">Watch (5:12)</span></a>
 <a href="https://youtu.be/BA4Xw2MuoMY"><span class="tag">Serving Rockford</span><span class="vt">Thanksgiving Baskets</span><span class="watch">Watch (4:24)</span></a>
 <a href="https://youtu.be/nbbeJJYt7RA"><span class="tag">Serving Rockford</span><span class="vt">Christmas Angel Gifts</span><span class="watch">Watch (3:31)</span></a>
+<a href="https://www.youtube.com/watch?v=NGCR-Fp0mEE"><span class="tag">Serving Rockford</span><span class="vt">Layette Project</span><span class="watch">Watch (3:50)</span></a>
 <a href="https://youtu.be/AfR3BrWDt6U"><span class="tag">United Women in Faith</span><span class="vt">G4G Ghana</span><span class="watch">Watch (3:46)</span></a>
-<a href="https://youtu.be/ewvCy4xYI78"><span class="tag">Missions</span><span class="vt">Win-Win Ministry, Tanzania</span><span class="watch">Watch (3:26)</span></a>
 </div>
 </div>
 </section>
@@ -295,15 +330,10 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <p class="eyebrow">When you're ready</p>
 <h2>Making Christ UMC your home</h2>
 <p class="lead">Membership is how you say, "This is my church family." Members promise to support the church with their prayers, presence, gifts, service, and witness. Our New Member Class meets every two to three months.</p>
-<div class="jvid-box">
-<video id="janeVid" controls playsinline preload="metadata" poster="https://leeth85.github.io/guest-welcome-system/assets/videos/jane-poster.jpg">
-  <source src="https://leeth85.github.io/guest-welcome-system/assets/videos/jane-bradford-welcome.mp4" type="video/mp4">
-</video>
-<div class="jvid-caption">
-  <span>Why membership matters: Pastor Jane Bradford</span>
-  <span style="opacity:.88;font-size:13px">1:02</span>
-</div>
-</div>
+<figure class="vfig jfig">
+<div class="vwrap"><video class="vplayer" id="janev" poster="./assets/videos/jane-poster.jpg" muted playsinline controls preload="metadata" src="./assets/videos/jane-bradford-welcome.mp4#t=0.5" aria-label="Pastor Jane Bradford on why membership matters"></video><button type="button" class="unmute jane" id="unmutej"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Tap to hear Pastor Jane</button></div>
+<figcaption>Why membership matters: a message from Pastor Jane Bradford</figcaption>
+</figure>
 <div class="row"><button class="btn btn-red" type="button" id="mopen">I'm interested in membership</button></div>
 <p class="hint" style="font-size:15px">A short form opens right here and goes straight to Pastor Jane. She'll reach out personally within a few days. No commitment yet. Prefer email? Write to Pastor Jane at <a href="mailto:jbradford@christumc.cc">jbradford@christumc.cc</a>.</p>
 </div>
@@ -340,7 +370,15 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <p class="error" id="merr" role="alert"></p>
 <button class="btn btn-red" type="submit" id="msend">Send to Pastor Jane</button>
 </form>
-<div class="thanks" id="mthanks" role="status"><h3>Thank you!</h3><p class="lead">Pastor Jane will reach out to you in the next few days.</p></div>
+<div class="thanks" id="mthanks" role="status">
+<span class="demo-badge-inline">Demo Mode · Nothing Was Sent to Christ UMC</span>
+<h3>Thank you, <span id="mtname"></span>!</h3>
+<p class="lead">In a live church setup, this form emails your membership pastor or leader directly with the guest's chosen path (<span id="mtpath"></span>) and logs it in your private Google Sheet.</p>
+<div class="row" style="justify-content:center;margin-top:16px">
+<button class="btn btn-line" type="button" id="resetMDemoBtn">Reset demo form</button>
+<a class="btn btn-red" href="./#price">Get this for your church ($199 once) →</a>
+</div>
+</div>
 </div>
 
 <div class="faq">
@@ -378,9 +416,7 @@ footer div{display:flex;flex-direction:column;gap:2px}
 
 <script>
 (function(){
-var FORM='https://docs.google.com/forms/d/e/1FAIpQLSdY-0lpGgcEoe4F5Dz2yXp7mBLsZwED8UEiS2lmRQoriozSlg/formResponse';
-var E={first:'entry.563815682',last:'entry.1725727239',email:'entry.1154807075',phone:'entry.1854774922',contact:'entry.2030979660',address:'entry.1687137866',visit:'entry.1817723369',interest:'entry.961047980',kids:'entry.1435875209',heard:'entry.1349968761',prayer:'entry.304219223',consent:'entry.1856895984'};
-var CONSENT='Yes, Christ UMC may contact me the way I chose above. I can reply STOP at any time. Message and data rates may apply to texts.';
+// SAFE DEMO MODE: No live Google Form URLs. Submissions stay strictly in-browser.
 var f=document.getElementById('cc'),err=document.getElementById('err'),send=document.getElementById('send');
 var kidsBox=f.querySelector('input[value^="Kids"]');
 kidsBox.addEventListener('change',function(){document.getElementById('kidsfield').classList.toggle('hidden',!kidsBox.checked);});
@@ -396,30 +432,35 @@ if(!contacts.length){err.textContent='Please choose email, text, or both.';retur
 if(contacts.indexOf('Text messages')!==-1&&!v('phone')){err.textContent='Please add your mobile number so we can text you.';document.getElementById('phone').focus();return;}
 if(!visit){err.textContent='Please tell us if this is your first time.';return;}
 if(!document.getElementById('consent').checked){err.textContent='Please check the permission box so we can stay in touch.';return;}
-var p=new URLSearchParams();
-['first','last','email','phone','address','kids','heard','prayer'].forEach(function(k){if(v(k))p.append(E[k],v(k));});
-contacts.forEach(function(c){p.append(E.contact,c);});
-p.append(E.visit,visit.value);
-p.append(E.consent,CONSENT);
-f.querySelectorAll('input[name=interest]:checked').forEach(function(c){p.append(E.interest,c.value);});
-send.disabled=true;send.textContent='Sending...';
-fetch(FORM,{method:'POST',mode:'no-cors',body:p}).then(function(){
+var interests=[].slice.call(f.querySelectorAll('input[name=interest]:checked')).map(function(c){return c.value;});
 document.getElementById('tname').textContent=v('first');
+document.getElementById('tdemoName').textContent=v('first')+' '+v('last')+' ('+visit.value+')';
+var items=[
+  'Guest record saved privately in your church Google Sheet (contact via: '+contacts.join(' + ')+').',
+  'Personal welcome email + 1-minute pastor video queued for '+v('email')+'.',
+  'Welcome team alert sent with a short to-do list and ready-to-send morning text prompt.',
+  interests.length
+    ? 'Selected ministry tracks ('+interests.join(', ')+') queued with one-tap "I\'m interested" routing to each ministry leader.'
+    : 'General Sunday basics & church-home notes queued (no extra ministry emails unless checked).'
+];
+var ul=document.getElementById('tdemoList');
+ul.innerHTML='';
+items.forEach(function(txt){var li=document.createElement('li');li.textContent=txt;ul.appendChild(li);});
 f.style.display='none';document.getElementById('thanks').style.display='block';
-}).catch(function(){
-send.disabled=false;send.textContent='Send my connect card';
-err.textContent='Something went wrong. Please try again, or email info@christumc.cc.';
+document.getElementById('thanks').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
+document.getElementById('resetDemoBtn').addEventListener('click',function(){
+f.reset();
+document.getElementById('kidsfield').classList.add('hidden');
+err.textContent='';
+document.getElementById('thanks').style.display='none';
+f.style.display='flex';
 });
 })();
 
 (function(){
-var IFORM='https://docs.google.com/forms/d/e/1FAIpQLSdn4tkv5zb3tUXaytS-bT5OXhMXlcQINakgPjulTtT3_-PW7g';
-var IE={name:'entry.1718425723',email:'entry.169601162',ministry:'entry.1447549043',phone:'entry.1951493870',note:'entry.1769171738'};
-var ready=Object.keys(IE).every(function(k){return /^entry\.\d+$/.test(IE[k]);});
-var box=document.getElementById('mform'),mf=document.getElementById('mf'),me=document.getElementById('merr'),ms=document.getElementById('msend');
+var box=document.getElementById('mform'),mf=document.getElementById('mf'),me=document.getElementById('merr');
 document.getElementById('mopen').addEventListener('click',function(){
-if(!ready){window.open(IFORM+'/viewform','_blank');return;}
 box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('mname').focus();});
 function v(id){return document.getElementById(id).value.trim();}
 mf.addEventListener('submit',function(ev){
@@ -427,25 +468,30 @@ ev.preventDefault();me.textContent='';
 if(!v('mname')){me.textContent='Please add your name.';return;}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('memail'))){me.textContent='Please check your email address.';return;}
 var paths=[].slice.call(mf.querySelectorAll('input[name=mpath]:checked')).map(function(c){return c.value;});
-var note=[paths.length?'Wants to: '+paths.join(', '):'',v('mchurch')?'Previous church: '+v('mchurch'):'',v('mnote')].filter(Boolean).join(' | ');
-var p=new URLSearchParams();
-p.append(IE.name,v('mname'));p.append(IE.email,v('memail'));p.append(IE.ministry,'Membership');
-if(v('mphone'))p.append(IE.phone,v('mphone'));if(note)p.append(IE.note,note);
-ms.disabled=true;ms.textContent='Sending...';
-fetch(IFORM+'/formResponse',{method:'POST',mode:'no-cors',body:p}).then(function(){mf.style.display='none';document.getElementById('mthanks').style.display='block';})
-.catch(function(){ms.disabled=false;ms.textContent='Send to Pastor Jane';me.textContent='Something went wrong. Please try again, or email info@christumc.cc.';});
+document.getElementById('mtname').textContent=v('mname');
+document.getElementById('mtpath').textContent=paths.length?paths.join(', '):'General membership inquiry';
+mf.style.display='none';document.getElementById('mthanks').style.display='block';
+});
+document.getElementById('resetMDemoBtn').addEventListener('click',function(){
+mf.reset();me.textContent='';
+document.getElementById('mthanks').style.display='none';
+mf.style.display='flex';
 });
 })();
 </script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));e.preventDefault();if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});</script>
-<script>
-(function(){
-  var c=document.getElementById('calebVid'),j=document.getElementById('janeVid');
-  if(c&&j){
-    c.addEventListener('play',function(){if(!j.paused)j.pause();});
-    j.addEventListener('play',function(){if(!c.paused)c.pause();});
-  }
-})();
-</script>
+<script>document.querySelectorAll('video.vplayer').forEach(function(v){v.addEventListener('error',function(){var a=document.createElement('a');a.className='vid';a.href=v.currentSrc||v.getAttribute('src');a.target='_blank';a.rel='noopener';a.innerHTML='<svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#fff" stroke-width="2"/><path d="M26 21 45 32 26 43Z" fill="#fff"/></svg><span>Watch the video</span>';v.replaceWith(a);},true);});</script>
+<script>(function(){var v=document.getElementById('calebv'),b=document.getElementById('unmute');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=false;v.currentTime=0;v.play();b.remove();});
+v.addEventListener('volumechange',function(){if(!v.muted&&b.parentNode)b.remove();});
+v.addEventListener('ended',function(){if(b.parentNode)b.remove();});v.addEventListener('error',function(){if(b.parentNode)b.remove();},true);})();</script>
+<script>(function(){var v=document.getElementById('janev'),b=document.getElementById('unmutej');if(!v)return;
+var heard=false;
+if(b){b.addEventListener('click',function(){heard=true;v.muted=false;v.currentTime=0;v.play();b.remove();});
+v.addEventListener('volumechange',function(){if(!v.muted){heard=true;if(b.parentNode)b.remove();}});
+v.addEventListener('error',function(){if(b.parentNode)b.remove();},true);}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting&&e.intersectionRatio>=0.5){if(v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+else if(!heard&&!v.paused){v.pause();}});},{threshold:[0,0.5]}).observe(v);}})();</script>
+<script>(function(){var c=document.getElementById('calebv'),j=document.getElementById('janev');if(c&&j){c.addEventListener('play',function(){if(!j.paused)j.pause();});j.addEventListener('play',function(){if(!c.paused)c.pause();});}})();</script>
 </body>
 </html>

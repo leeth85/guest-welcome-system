@@ -1,5 +1,18 @@
 # WORKLOG
 
+## 2026-12-19
+- **사용한 도구**: Antigravity, Aside Browser, Stripe MCP
+- **바꾼 내용**:
+  - `christ-umc.html`을 최신 7단계(30일) 구성 기반의 **안전한 외부 시연용 데모 페이지**로 전면 교체 (라이브 Google Form 전송 완전 차단, 데모 결과 시뮬레이션 카드 및 랜딩 복귀 배너 추가; 팀원용 `christumc/index.html`은 미변경)
+  - `index.html` 모바일 가로 깨짐(`579px` → `375px` / `360px` 기준 `0px` 넘침) 전면 수정 및 `Included/Not included` 반응형 1단 전환 적용
+  - 외부 고객용 상단 네비게이션 및 하단 CTA에서 내부 제작 도구(`studio.html`) 링크 제거, 하단 CTA에 교회 체크/인보이스 버튼 추가
+  - 결제 버튼 클릭 시 Stripe 결제와 인보이스/체크 요청을 함께 고르는 모달로 통일하고, `mailto:` 무응답 위험을 막기 위해 Gmail 웹 바로가기 + 원클릭 복사 기능 추가
+  - 히어로 영상 안내 문구 정비, Christ UMC 데모 안내 문구 보강, `Peace-of-Mind Setup Guarantee` 추가
+  - `landing.html` 중복 소스를 `index.html` 자동 리디렉션 페이지로 단순화
+- **다음 할 일**:
+  - Stripe 라이브 계정에서 `$199` 원타임 결제 링크 생성 및 `index.html`의 `STRIPE_PAYMENT_LINK` 교체 (기존 `$99` 링크 비활성화 검토)
+  - Stripe 비즈니스 표시명(`Guest Welcome System`) 및 Pastor TK Lee 프로필 사진/소개 보강 검토
+
 ## 2026-12-13
 - **사용한 도구**: Antigravity
 - **바꾼 내용**:
