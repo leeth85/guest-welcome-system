@@ -195,17 +195,10 @@ footer div{display:flex;flex-direction:column;gap:2px}
 </div>
 <div class="two">
 <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
-<div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
 </div>
 <div class="field"><label for="address">Mailing address <span class="hint">(optional, so we can send you a note)</span></label><input id="address" name="address" type="text" autocomplete="street-address"></div>
 
-<fieldset>
-<legend class="legend">How should we stay in touch? <span class="req">*</span> <span class="hint">(choose one or both)</span></legend>
-<div class="choices">
-<label class="choice"><input type="checkbox" name="contact" value="Email" checked> Email</label>
-<label class="choice"><input type="checkbox" name="contact" value="Text messages"> Text messages</label>
-</div>
-</fieldset>
 
 <fieldset>
 <legend class="legend">Is this your first time with us? <span class="req">*</span></legend>
@@ -232,7 +225,7 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <div class="field hidden" id="kidsfield"><label for="kids">Kids' names and ages <span class="hint">(so our children's leaders can greet them by name)</span></label><input id="kids" name="kids" type="text"></div>
 <div class="field"><label for="heard">How did you hear about us?</label><input id="heard" name="heard" type="text"></div>
 <div class="field"><label for="prayer">How can we pray for you? <span class="hint">(only our pastors see this)</span></label><textarea id="prayer" name="prayer"></textarea></div>
-<label class="choice" style="align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5"><input type="checkbox" id="consent" style="margin-top:3px;flex:0 0 auto"> <span><b>Permission <span class="req">*</span></b><br>Yes, Christ UMC may contact me the way I chose above. I can reply STOP at any time. Message and data rates may apply to texts.</span></label>
+<label class="choice" style="align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5"><input type="checkbox" id="consent" style="margin-top:3px;flex:0 0 auto"> <span><b>Permission <span class="req">*</span></b><br>Yes, Christ UMC may email me. I can reply STOP at any time.</span></label>
 <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="error" id="err" role="alert"></p>
 <button class="btn btn-red" type="submit" id="send">Send my connect card</button>
@@ -250,7 +243,7 @@ footer div{display:flex;flex-direction:column;gap:2px}
 <div class="wrap">
 <p class="eyebrow">What happens next</p>
 <h2>A few short notes over your first couple of weeks</h2>
-<p class="lead" style="margin-top:14px;max-width:760px">A few short notes over your first month, never more than one a day, by email, text, or both. Every note comes from a real person, so you can just reply. And you can reply STOP any time.</p>
+<p class="lead" style="margin-top:14px;max-width:760px">A few short notes over your first month, never more than one a day, by email. Every note comes from a real person, so you can just reply. And you can reply STOP any time.</p>
 <ol class="steps">
 <li><div class="card"><span class="day">The next morning</span><h3>A welcome from Pastor Caleb</h3><p>A thank-you note, a one-minute video from our senior pastor, and the dates of the notes to come.</p></div></li>
 <li><div class="card"><span class="day">The Saturday before your next Sunday</span><h3>What to expect this Sunday</h3><p>Service times, which door to use, what to wear, what happens for kids, and coffee in the Fellowship Hall after worship.</p></div></li>
@@ -390,14 +383,11 @@ if(v('website'))return;
 var visit=f.querySelector('input[name=visit]:checked');
 if(!v('first')||!v('last')){err.textContent='Please add your first and last name.';return;}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){err.textContent='Please check your email address.';document.getElementById('email').focus();return;}
-var contacts=[].slice.call(f.querySelectorAll('input[name=contact]:checked')).map(function(c){return c.value;});
-if(!contacts.length){err.textContent='Please choose email, text, or both.';return;}
-if(contacts.indexOf('Text messages')!==-1&&!v('phone')){err.textContent='Please add your mobile number so we can text you.';document.getElementById('phone').focus();return;}
 if(!visit){err.textContent='Please tell us if this is your first time.';return;}
 if(!document.getElementById('consent').checked){err.textContent='Please check the permission box so we can stay in touch.';return;}
 var p=new URLSearchParams();
 ['first','last','email','phone','address','kids','heard','prayer'].forEach(function(k){if(v(k))p.append(E[k],v(k));});
-contacts.forEach(function(c){p.append(E.contact,c);});
+p.append(E.contact,'Email'); // the Google Form still asks; we only send email
 p.append(E.visit,visit.value);
 p.append(E.consent,CONSENT);
 f.querySelectorAll('input[name=interest]:checked').forEach(function(c){p.append(E.interest,c.value);});

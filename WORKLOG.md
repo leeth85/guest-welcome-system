@@ -1,5 +1,16 @@
 # WORKLOG
 
+## 2026-12-23 (판매 페이지 교체, $199 결제 연결, 문자 기능 제거)
+- **사용한 도구**: Claude (Playwright, Stripe, GitHub)
+- **바꾼 내용**:
+  - `index.html` 새 버전으로 교체. 실제 엔진이 만드는 환영 이메일 원문을 교회 이름을 넣어 읽어 보는 화면, 비교표, FAQ(HTML에 직접), 접근성 수정. 원본은 브랜치 `backup/2026-12-23`에 있음
+  - 단독 구매 결제 링크를 `$199`(`plink_1Uq2I0H2WobK8Spf1GfN9civ`)로 연결. `$99`는 SundayKit Plus 연간과 함께 살 때만 (가격 `price_1UgyzwH2WobK8SpfcPAM4l21`은 번들용이니 지우지 말 것)
+  - 문자(SMS) 안내와 선택지 제거: `index.html`, `christ-umc.html`, `christumc/index.html`, `christumc-wix-embed.html`. Christ UMC 구글 폼에는 연락 방법 질문이 남아 있어서 페이지가 항상 `Email`로 답을 보냄. 동의 문장(`CONSENT`)은 폼 선택지와 글자 하나까지 같아야 하므로 바꾸지 말 것
+  - `assets/web/`: 가벼운 그림 (원본은 `assets/`에 그대로)
+- **다음 할 일**:
+  - `index.html` 안의 `NOTES`는 엔진에서 뽑은 글. 엔진 문구를 바꾸면 다시 뽑아야 함
+  - 온라인 주보(`christ-umc-bulletin`)의 Connect Card에는 아직 문자 선택지가 있음
+
 ## 2026-12-19 (2차 — SundayKit Platform 연간 번들 `$99` 양방향 연결)
 - **사용한 도구**: Antigravity, Aside Browser, Stripe MCP
 - **바꾼 내용**:
