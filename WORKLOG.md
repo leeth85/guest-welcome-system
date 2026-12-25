@@ -1,5 +1,12 @@
 # WORKLOG
 
+## 2026-12-25 (문의·신청 메일 변경)
+- **사용한 도구**: Claude (GitHub)
+- **바꾼 내용**:
+  - `index.html`의 문의·신청 메일을 `ngmtogether@gmail.com`에서 `smallchurchtogether@gmail.com`으로 모두 교체 (푸터, 샘플 편지 안내, `$199` 청구서/체크 신청 창의 Gmail 버튼·메일 앱 버튼·복사 버튼). 바꾸기 전은 브랜치 `backup/2026-12-25`
+  - 신청 창은 직접 메일을 보내지 않음. 방문자의 Gmail이나 메일 앱에 글을 채워서 열어 주고, 보내기는 방문자가 누름
+  - `christ-umc.html`, `christumc/`, `christumc-wix-embed.html`의 메일은 Christ UMC 교회 주소라서 그대로 둠
+
 ## 2026-12-23 (판매 페이지 교체, $199 결제 연결, 문자 기능 제거)
 - **사용한 도구**: Claude (Playwright, Stripe, GitHub)
 - **바꾼 내용**:

@@ -1013,7 +1013,7 @@
         <div class="note-list" id="noteList" role="tablist" aria-label="Welcome notes"></div>
         <div class="mail" id="mailPanel" role="tabpanel" tabindex="0" aria-live="polite">
           <div class="mail-head"><strong id="mailSubject"></strong><span id="mailFrom"></span></div>
-          <div class="mail-body" id="mailBody"><noscript>Turn on JavaScript to read the sample notes, or email ngmtogether@gmail.com and I'll send them to you.</noscript></div>
+          <div class="mail-body" id="mailBody"><noscript>Turn on JavaScript to read the sample notes, or email smallchurchtogether@gmail.com and I'll send them to you.</noscript></div>
         </div>
         <div>
           <div class="side-note"><h3>Meanwhile, your team</h3><p id="mailTeam"></p></div>
@@ -1397,7 +1397,7 @@
         Guest Welcome System · Pastor TK Lee
         <span style="font-weight:600;color:var(--ink-soft);"> · Part of <a href="https://sundaykit-platform.vercel.app/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:800;">SundayKit Platform ↗</a></span>
       </div>
-      <div>Questions first? Email <a href="mailto:ngmtogether@gmail.com" style="color:var(--coral-deep);font-weight:800;">ngmtogether@gmail.com</a> and I'll write back myself.</div>
+      <div>Questions first? Email <a href="mailto:smallchurchtogether@gmail.com" style="color:var(--coral-deep);font-weight:800;">smallchurchtogether@gmail.com</a> and I'll write back myself.</div>
     </div>
   </footer>
 
@@ -1442,7 +1442,7 @@
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
           <a id="gmailComposeBtn" href="#" target="_blank" rel="noopener" class="neo-btn neo-btn-primary" style="width:100%;font-size:14px;">Open Pre-Filled Request in Gmail →</a>
           <a id="mailtoFallbackBtn" href="#" class="neo-btn neo-btn-secondary" style="width:100%;font-size:14px;">Open in Default Email App</a>
-          <button type="button" id="copyInvoiceBtn" class="neo-btn neo-btn-secondary" style="width:100%;font-size:14px;">Copy Message &amp; Email (ngmtogether@gmail.com)</button>
+          <button type="button" id="copyInvoiceBtn" class="neo-btn neo-btn-secondary" style="width:100%;font-size:14px;">Copy Message &amp; Email (smallchurchtogether@gmail.com)</button>
         </div>
         <pre id="invoicePreviewText" style="margin:0 0 14px;padding:10px 12px;background:#FFF8EE;border:1.5px solid var(--ink);border-radius:10px;font-family:inherit;font-size:12px;white-space:pre-wrap;color:var(--ink);line-height:1.45;"></pre>
         <button type="button" id="checkoutBackBtn" class="neo-btn neo-btn-secondary" style="width:100%;font-size:13.5px;">← Back to Page</button>
@@ -1935,20 +1935,20 @@
       const rawBody = `Hi Pastor TK Lee,\n\nWe'd like the Guest Welcome System for ${ch} at the $199 Founding Church Price and pay by invoice / church check.\n\nReply email: ${em}`;
       const subject = encodeURIComponent(rawSubject);
       const body = encodeURIComponent(rawBody + "\n");
-      const mailtoUrl = `mailto:ngmtogether@gmail.com?subject=${subject}&body=${body}`;
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ngmtogether@gmail.com&su=${subject}&body=${body}`;
-      lastInvoicePlain = `To: ngmtogether@gmail.com\nSubject: ${rawSubject}\n\n${rawBody}`;
+      const mailtoUrl = `mailto:smallchurchtogether@gmail.com?subject=${subject}&body=${body}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=smallchurchtogether@gmail.com&su=${subject}&body=${body}`;
+      lastInvoicePlain = `To: smallchurchtogether@gmail.com\nSubject: ${rawSubject}\n\n${rawBody}`;
 
       document.getElementById("gmailComposeBtn").href = gmailUrl;
       document.getElementById("mailtoFallbackBtn").href = mailtoUrl;
       document.getElementById("invoicePreviewText").textContent = lastInvoicePlain;
       document.getElementById("checkoutDoneMsg").textContent =
-        `Choose Gmail, your default email app, or copy the message below to send your $199 invoice/check request for ${ch} to ngmtogether@gmail.com. Pastor TK Lee replies within 1 business day.`;
+        `Choose Gmail, your default email app, or copy the message below to send your $199 invoice/check request for ${ch} to smallchurchtogether@gmail.com. Pastor TK Lee replies within 1 business day.`;
       checkoutMain.style.display = "none";
       checkoutDone.style.display = "block";
     });
 
-    $("copyInvoiceBtn").addEventListener("click", (e) => copyText(lastInvoicePlain, e.currentTarget, "Copy Message & Email (ngmtogether@gmail.com)"));
+    $("copyInvoiceBtn").addEventListener("click", (e) => copyText(lastInvoicePlain, e.currentTarget, "Copy Message & Email (smallchurchtogether@gmail.com)"));
 
     // Boot directly on Scene 2 (Sunday 11:01 Pastor Dan hero scene!)
     updateSoundButtons();
